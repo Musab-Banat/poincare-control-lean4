@@ -1,18 +1,19 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r7",
-  "timestamp": "2026-12-21T15:22:57+03:00",
+  "run_id": "poincare-control-2026-12-21-r8",
+  "timestamp": "2026-12-21T16:42:04+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
   "previous_pushed_commit_sha": "620b0d34b26a927ef305e27e0af0fa88441f2ecb",
+  "ci_status_note": "poincare-control-ci.yml is live on exp/poincare-control; pushing R8 into runs/poincare-control/ will automatically trigger CI run #2 on Lean 4.36.0",
   "commit_sha": "pending_push_via_hodge_github_session",
-  "ci_workflow_ready": "runs/poincare-control/poincare-control-ci.yml (install to .github/workflows/poincare-control-ci.yml on exp/poincare-control)",
   "lean_bricks": [
     {"file": "PoincareRicciBrick.lean", "lines": 269, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
     {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
     {"file": "PoincareS6FreeProductR5.lean", "lines": 158, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
     {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
+    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 100, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
   ],
   "score_history": {
     "R1": 4.2,
@@ -22,10 +23,11 @@
     "R5": 4.2,
     "R6": 4.3,
     "R7": 4.4,
-    "self_caught_errors_count": 13,
-    "r7_new_self_caught_caveats": [
-      "PoincareHamiltonReactionR7.lean proves inward-pointing algebraic cone invariants for the ODE vector field (Rm >= 0 and Ric >= 0), NOT Hamilton's Tensor Maximum Principle transferring ODE invariance to the parabolic PDE ∂_t M = ΔM + M^2 + M^#",
-      "All 5 Lean 4.36.0 bricks remain UNCOMPILED until poincare-control-ci.yml is activated on exp/poincare-control in GitHub Actions"
+    "R8": 4.5,
+    "self_caught_errors_count": 15,
+    "r8_new_self_caught_caveats": [
+      "PoincareNoZenoExtinctionR8.lean formalizes the discrete arithmetic counting bound N*eps <= V(0) + G_tot and discrete width extinction W(K) <= 0, assuming a priori positive volume drop eps > 0 and bounded cumulative growth G_tot; proving eps = c*h_min^3 > 0 without bootstrapping collapse remains in Perelman II §4-5",
+      "All 6 Lean 4.36.0 bricks (929 total lines) remain UNCOMPILED until GitHub Actions CI run #2 completes on exp/poincare-control"
     ]
   }
 }
