@@ -1,1 +1,32 @@
+name: Poincare Control Lean 4.36.0 CI
+
+on:
+  push:
+    branches:
+      - exp/poincare-control
+    paths:
+      - 'runs/poincare-control/**'
+  pull_request:
+    branches:
+      - exp/poincare-control
+    paths:
+      - 'runs/poincare-control/**'
+  workflow_dispatch:
+
+jobs:
+  verify-poincare-control:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exp/poincare-control
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run full Python + Lean 4.36.0 + Axiom Audit
+        run: |
+          chmod +x runs/poincare-control/verify_poincare_lean.sh
+          bash runs/poincare-control/verify_poincare_lean.sh
 
