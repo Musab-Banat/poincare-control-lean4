@@ -1,33 +1,34 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r12",
-  "timestamp": "2026-12-21T22:10:00+03:00",
+  "run_id": "poincare-control-2026-12-21-r13",
+  "timestamp": "2026-12-21T23:30:00+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
-  "ci_verified_commit_sha": "e105557",
-  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50877066916/job/157038636931",
-  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #29 PASS — 8/8 Lean 4.36.0 libraries, 51/51 theorems, {propext, Classical.choice, Quot.sound} only)",
+  "ci_verified_commit_sha": "c99fd5f",
+  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50891544140/job/157088797350",
+  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #36 PASS — 9/9 Lean 4.36.0 libraries, 60/60 theorems, {propext, Classical.choice, Quot.sound} only)",
   "parallel_subagent_tracks": [
-    "Path A (S2 Entropy & S1 Convexity Auditor): SymPy/NumPy verification of Perelman F/W integrands, Cigar Soliton (Sigma^2 x R) volume scaling (~pi^2 R^2 vs R^3) counterexample to F-only noncollapsing, and Hamilton-Ivey nonlinear convexity h''(x)=1/x>0",
-    "Path B (Lean 4.36.0 Brick Drafter): PoincarePerelmanSolitonConeR12.lean (8th brick, 8 theorems, first-try green CI #29 PASS)"
+    "Path A (S3-S4 Surgery & Neck Auditor): SymPy/NumPy verification of canonical epsilon-neck volume drop (conservative 2-ball cap 8/3*pi*r^3 vs exact 2-hemisphere 4/3*pi*r^3), Seifert-van Kampen pi_1=1 invariance under separating vs non-separating S^2 surgery, and S3/S4 dead ends",
+    "Path B (Lean 4.36.0 Brick Drafter): PoincareSurgeryNeckR13.lean (9th brick, 9 theorems, first-try green CI #36 PASS)"
   ],
   "lean_bricks": [
-    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "Poincare3DWeylPinchingR11.lean", "lines": 150, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincarePerelmanSolitonConeR12.lean", "lines": 209, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
+    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "Poincare3DWeylPinchingR11.lean", "lines": 150, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincarePerelmanSolitonConeR12.lean", "lines": 209, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareSurgeryNeckR13.lean", "lines": 149, "status": "COMPILED_CI36", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
   ],
   "strict_red_scale_score": {
     "policy": "2/5 while UNCOMPILED or CI failing; 3/5 after verified green CI for partial bricks; 4+/5 forbidden for partial reconstructions",
-    "R11_score": "3/5",
     "R12_score": "3/5",
-    "self_caught_errors_count": 22,
-    "r12_new_self_caught_fixes": [
-      "Caught and corrected 3D Cigar Soliton Sigma^2 x R ball volume scaling (quadratic ~pi^2 R^2 vs 2D Sigma^2 linear ~2*pi*R) during Path A SymPy/NumPy audit"
+    "R13_score": "3/5",
+    "self_caught_errors_count": 23,
+    "r13_new_self_caught_fixes": [
+      "Caught and documented exact distinction between two Euclidean hemispheres (4/3*pi*r^3, Delta V > 0 for eps < 6) vs conservative two-full-ball upper bound (8/3*pi*r^3, Delta V > 0 for eps < 3) covering gluing transition collars"
     ]
   }
 }
