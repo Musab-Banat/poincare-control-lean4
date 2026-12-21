@@ -1,44 +1,19 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r5",
-  "timestamp": "2026-12-21T13:00:43+03:00",
+  "run_id": "poincare-control-2026-12-21-r6",
+  "timestamp": "2026-12-21T14:48:36+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
-  "previous_pushed_commit_sha": "3422884140cdd4b447fb762e2088d10dba4de5e8",
+  "previous_pushed_commit_sha": "620b0d34b26a927ef305e27e0af0fa88441f2ecb",
   "commit_sha": "pending_push_via_hodge_github_session",
-  "literature_watch_r5": [
-    "arXiv:2609.00152v1 (30 Sep 2026): Lean 4 / Mathlib formalization of the Classical Seifert-van Kampen Groupoid Theorem via categorical pushouts",
-    "arXiv:2512.03175 (Dec 2025): Seifert-van Kampen via computational paths in Lean 4 (41,130 LOC, 107 modules, computing pi_1(S^1 v S^1) = Z*Z and pi_1(S^2) = 1)",
-    "Mathlib4 FreeProduct.Basic & spheres.konradvoelkel.com/lean/ (Nov 2026 roadmap)"
+  "literature_watch_r6": [
+    "arXiv:2609.35847 (25 Sep 2026): A constructive ATLAS of finite simple groups in Lean (noting constructively that a nontrivial perfect group cannot be abelian)"
   ],
   "lean_bricks": [
-    {
-      "file": "PoincareRicciBrick.lean",
-      "lines": 269,
-      "status": "UNCOMPILED",
-      "sorry": 0,
-      "native_decide": 0,
-      "bv_decide": 0,
-      "custom_axiom": 0
-    },
-    {
-      "file": "PoincareODEComparisonR4.lean",
-      "lines": 125,
-      "status": "UNCOMPILED",
-      "sorry": 0,
-      "native_decide": 0,
-      "bv_decide": 0,
-      "custom_axiom": 0
-    },
-    {
-      "file": "PoincareS6FreeProductR5.lean",
-      "lines": 146,
-      "status": "UNCOMPILED",
-      "sorry": 0,
-      "native_decide": 0,
-      "bv_decide": 0,
-      "custom_axiom": 0
-    }
+    {"file": "PoincareRicciBrick.lean", "lines": 269, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareS6FreeProductR5.lean", "lines": 158, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareA5PerfectR6.lean", "lines": 130, "status": "UNCOMPILED", "sorry": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
   ],
   "score_history": {
     "R1": 4.2,
@@ -46,10 +21,11 @@
     "R3": 4.0,
     "R4": 4.1,
     "R5": 4.2,
-    "self_caught_errors_count": 9,
-    "r5_new_self_caught_caveats": [
-      "PoincareS6FreeProductR5.lean proves the algebraic retraction property of free products and non-triviality of Z and Z/pZ, but does NOT construct the full free-product word group A * B or the topological Seifert-van Kampen theorem on M1 # M2 (which requires Mathlib4 FreeProduct & FundamentalGroupoid)",
-      "poincareHomologySphere_separates_H1_from_pi1 records the known invariants (|I*|=120, |H1|=1) as a specification rather than constructing the binary icosahedral group I* ⊂ SU(2) and proving [I*, I*] = I* from scratch"
+    "R6": 4.3,
+    "self_caught_errors_count": 11,
+    "r6_new_self_caught_caveats": [
+      "PoincareA5PerfectR6.lean proves A_5 = <s5, t5> is non-trivial and perfect (abelianization = 1), closing the R5 specification-only gap for A_5 = I*/{±1}, but does NOT yet construct the central extension 1 -> Z/2 -> I* -> A_5 -> 1 (order 120 in SU(2)) or prove |<s5, t5>| = 60 inside Lean (verified in Python)",
+      "All 4 Lean 4.36.0 files remain UNCOMPILED in this sandbox VM until run locally or in GitHub Actions CI"
     ]
   }
 }
