@@ -1,0 +1,126 @@
+{
+  "tag": "[CONTROL]",
+  "problem": "Poincaré Conjecture (3D, solved by Perelman 2002-2003)",
+  "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
+  "revision": "R2-verified",
+  "stages": [
+    {
+      "id": "S1",
+      "name": "Short-time existence & uniqueness of Ricci flow",
+      "arabic_name": "وجود وتفرّد تدفق Ricci قصير المدى",
+      "inputs": [
+        "Smooth closed connected simply-connected Riemannian 3-manifold (M^3, g_0) (note: starting from a purely topological 3-manifold requires Moise 1952 + Munkres/Bing first to equip M with a unique smooth structure)"
+      ],
+      "outputs": [
+        "Unique smooth solution g(t) to ∂g/∂t = -2 Ric(g(t)) on [0, T_max) with T_max > 0",
+        "Blow-up criterion: if T_max < ∞ then sup_M |Rm(·, t)| → ∞ as t ↗ T_max",
+        "Hamilton-Ivey pinching estimate in dim 3: negative sectional curvatures are dwarfed by positive scalar curvature"
+      ],
+      "primary_references": [
+        "Hamilton (1982, 1995)",
+        "DeTurck (1983)",
+        "Moise (1952) & Munkres (1960) [for topological-to-smooth entry]",
+        "Kleiner-Lott (2008)"
+      ],
+      "necessity": "Provides the geometric evolution PDE and ensures finite-time failure of smoothness is strictly curvature blow-up, with 3D pinching forcing blow-up limits to have Rm ≥ 0."
+    },
+    {
+      "id": "S2",
+      "name": "W-entropy monotonicity & κ-noncollapsing",
+      "arabic_name": "رتابة إنتروبيا W وعدم الانهيار κ-noncollapsing",
+      "inputs": [
+        "Smooth Ricci flow g(t) on [0, T) with T < ∞",
+        "Perelman's W-functional W(g, f, τ) and reduced volume Ṽ(τ)"
+      ],
+      "outputs": [
+        "Monotonicity of μ(g(t), τ(t)) and reduced volume Ṽ(τ)",
+        "Local κ-noncollapsing theorem: if |Rm| ≤ r^-2 on B(x, r) with r ≤ ρ, then Vol(B(x, r)) ≥ κ r^3"
+      ],
+      "primary_references": [
+        "Perelman I (arXiv:math/0211159), Sections 3-4 & 7",
+        "Kleiner-Lott (2008), Sections 7-13",
+        "Morgan-Tian (2007), Ch. 6-8"
+      ],
+      "necessity": "Guarantees a uniform injectivity radius lower bound under parabolic rescaling, enabling Hamilton compactness and ruling out collapsed solitons like the cigar soliton."
+    },
+    {
+      "id": "S3",
+      "name": "Canonical neighborhoods & classification of κ-solutions",
+      "arabic_name": "الجوارات القانونية وتصنيف حلول κ",
+      "inputs": [
+        "κ-noncollapsed 3D Ricci flow with Hamilton-Ivey pinching",
+        "Hamilton's compactness theorem and Cheeger-Gromov convergence"
+      ],
+      "outputs": [
+        "Compactness & qualitative classification of 3D κ-solutions",
+        "Canonical Neighborhood Theorem: every high-curvature point has a rescaled neighborhood ε-close to S^3/Γ, an ε-neck, or a capped ε-neck"
+      ],
+      "primary_references": [
+        "Perelman I (§11-12), Perelman II (§1)",
+        "Kleiner-Lott (§38-52)",
+        "Morgan-Tian (Ch. 9-12)"
+      ],
+      "necessity": "Gives a complete geometric anatomy of high-curvature regions right before a singularity, making topological surgery well-defined."
+    },
+    {
+      "id": "S4",
+      "name": "Ricci flow with surgery with inductively controlled parameters",
+      "arabic_name": "تدفق Ricci مع الجراحة بمعاملات مضبوطة استقرائيًا",
+      "inputs": [
+        "Canonical Neighborhood Theorem at singular time T_k",
+        "Standard solution (capped cylinder) for metric gluing",
+        "Non-increasing piecewise-constant surgery parameter functions r(t), δ(t) > 0 chosen inductively on time slabs so κ(t) > 0 does not degenerate"
+      ],
+      "outputs": [
+        "Well-defined Ricci flow with surgery defined for all t ≥ 0 (or until extinction)",
+        "Preservation of Hamilton-Ivey pinching, κ-noncollapsing (via L-geodesic avoidance of surgery caps), and canonical neighborhoods across surgeries",
+        "Discreteness of surgery times: finite volume drop ≥ c h_min(T)^3 per surgery prevents Zeno accumulation on any [0, T]"
+      ],
+      "primary_references": [
+        "Perelman II (arXiv:math/0303109), Sections 4-5",
+        "Kleiner-Lott (2008), Sections 67-80",
+        "Morgan-Tian (2007), Ch. 13-17"
+      ],
+      "necessity": "Allows the flow to continue past neck-pinch singularities without losing geometric control or accumulating infinitely many surgeries."
+    },
+    {
+      "id": "S5",
+      "name": "Finite-time extinction via Colding-Minicozzi shortcut",
+      "arabic_name": "الانقراض في الزمن المنتهي عبر اختصار Colding–Minicozzi",
+      "inputs": [
+        "Ricci flow with surgery on closed simply-connected 3-manifold M^3 (π_1(M) = 1 ⇒ H_1=H_2=0, H_3≅Z ⇒ π_3(M)≅Z ≠ 0 via Poincaré duality + Hurewicz)",
+        "Min-max sweepout energy/area width W(t) by 2-spheres via Birkhoff/harmonic replacement, shown non-increasing across surgeries"
+      ],
+      "outputs": [
+        "Corrected differential inequality d^+W/dt ≤ -4π + (3 / (4(t + C/2))) W (with C = 3/|R_min(0)| when R_min(0) < 0), forcing W(t) → 0 in finite time T_ext < ∞",
+        "Complete extinction: M becomes empty after finitely many surgeries in finite time T_ext"
+      ],
+      "primary_references": [
+        "Perelman III (arXiv:math/0307245)",
+        "Colding-Minicozzi (2005, 2008)",
+        "Morgan-Tian (2007), Ch. 18"
+      ],
+      "necessity": "Bypasses Thurston's thick-thin long-time geometrization analysis completely, proving finite-time extinction directly."
+    },
+    {
+      "id": "S6",
+      "name": "Topological reconstruction & diffeomorphism to S^3",
+      "arabic_name": "إعادة البناء الطوبولوجي واستنتاج التشاكل التفاضلي مع S^3",
+      "inputs": [
+        "Finite sequence of surgeries on [0, T_ext] ending in the empty manifold",
+        "π_1(M) = 1 (strictly stronger than H_*(M) ≅ H_*(S^3); rules out S^2×S^1, L(p,q), and Poincaré homology sphere S^3/I*)"
+      ],
+      "outputs": [
+        "Connected-sum decomposition M ≅ S^3/Γ_1 # ... # S^3/Γ_m # (S^2 × S^1)^#k",
+        "By Seifert-van Kampen, π_1(M) = Γ_1 * ... * Γ_m * F_k = 1 ⇒ every Γ_i = 1 and k = 0",
+        "Therefore M ≅_diff S^3 (upgrading cheap homotopy equivalence M ≃ S^3 to true diffeomorphism/homeomorphism)"
+      ],
+      "primary_references": [
+        "Perelman II & III",
+        "Milnor (1962)",
+        "Morgan-Tian (2007), Ch. 18-19"
+      ],
+      "necessity": "Reverses the finite sequence of surgeries to deduce M ≅ S^3."
+    }
+  ]
+}

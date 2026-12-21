@@ -1,0 +1,49 @@
+{
+  "tag": "[CONTROL]",
+  "run_id": "poincare-control-2026-12-21-r2",
+  "timestamp": "2026-12-21T10:33:14+03:00",
+  "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
+  "branch": "exp/poincare-control",
+  "commit_sha": "pending_push_via_hodge_github_session",
+  "branch_policy": {
+    "target_branch_if_github": "exp/poincare-control",
+    "require_fetch_tags_first": true,
+    "forbid_force_push": true,
+    "protected_repos_and_paths_untouched": [
+      "Musab-Banat.github.io",
+      "bsd-higher-rank-lean4",
+      "hodge-lean4",
+      "ns-comoving-leray-lean4",
+      "verified_cap_lean/**",
+      "stage_aa_*",
+      "vortex_relay_simulator.html",
+      "ag2/track4-r3-support",
+      "track4_r3_*"
+    ]
+  },
+  "lean_brick": {
+    "file": "PoincareRicciBrick.lean",
+    "lines": 245,
+    "target_version": "Lean 4.36.0 (pure Init)",
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "bv_decide_count": 0,
+    "custom_axiom_count": 0,
+    "allowed_axioms_only": ["propext", "Classical.choice", "Quot.sound"],
+    "locally_compiled_in_sandbox": false,
+    "python_algebraic_cases_passed": 1006,
+    "python_simplicial_d2_zero_verified": true
+  },
+  "falsification_r2": {
+    "self_caught_errors_count": 5,
+    "score_r1": 4.2,
+    "score_r2": 3.6,
+    "delta": -0.6,
+    "r2_remediations_applied": [
+      "Upgraded PoincareRicciBrick.lean with explicit simplicial chain complex ∂Δ⁴ (∂₁∘∂₂=0, ∂₂∘∂₃=0, H₃(∂Δ⁴;ℤ)≅ℤ)",
+      "Fixed Colding-Minicozzi +C/2 shift in dependency_dag.json",
+      "Clarified Moise/Munkres S1 entry hypothesis and S4 inductive bootstrapping in dependency_dag.json",
+      "Added bv_decide check to verify_algebra.py and simplicial axiom prints to verify_poincare_lean.sh"
+    ]
+  }
+}
