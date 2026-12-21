@@ -1,19 +1,21 @@
 /-
-  [CONTROL] PoincareRicciBrick.lean
+  [CONTROL] PoincareRicciBrick.lean (R3 Complete Algebraic + Full S³ Simplicial Homology)
   Honesty Gate: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
   Target: Pure Lean 4.36.0 (Core `Init` only — zero Mathlib4, zero custom axioms,
           strictly standard axioms {propext, Classical.choice, Quot.sound}).
   Contents:
-    Part A (Algebraic Ricci Flow Brick):
+    Part A (3D Algebraic Ricci Flow Brick):
       1. `ric_traceless_identity`:
            3 * |Ric|² - R² = (a - b)² + (b - c)² + (c - a)² + 6(d² + e² + f²)
       2. `ric_norm_sq_ge_third_R_sq`: R² ≤ 3 * |Ric|²
       3. `ric_equality_iff_einstein`: 3 * |Ric|² = R² ↔ isEinstein T
-    Part B (Simplicial Chain Complex of ∂Δ⁴ ≅ S³):
-      4. Explicit boundary maps d₁ : C₁ → C₀, d₂ : C₂ → C₁, d₃ : C₃ → C₂ over `Int`
-      5. `d1_comp_d2`: ∂₁ ∘ ∂₂ = 0
-      6. `d2_comp_d3`: ∂₂ ∘ ∂₃ = 0
-      7. `ker_d3_iff_multiple_of_fundamental`: H₃(∂Δ⁴; ℤ) = ker(∂₃) ≅ ℤ
+    Part B (Complete Integral Simplicial Homology of ∂Δ⁴ ≅ S³):
+      4. `d1_comp_d2`: ∂₁ ∘ ∂₂ = 0
+      5. `d2_comp_d3`: ∂₂ ∘ ∂₃ = 0
+      6. `im_d1_iff_aug_zero`: H₀(∂Δ⁴; ℤ) ≅ ℤ (im ∂₁ = ker ε)
+      7. `h1_trivial`: H₁(∂Δ⁴; ℤ) = 0 (ker ∂₁ = im ∂₂)
+      8. `h2_trivial`: H₂(∂Δ⁴; ℤ) = 0 (ker ∂₂ = im ∂₃)
+      9. `ker_d3_iff_multiple_of_fundamental`: H₃(∂Δ⁴; ℤ) = ker(∂₃) ≅ ℤ
 -/
 
 namespace PoincareControl
@@ -22,29 +24,24 @@ namespace PoincareControl
 -- Part A: 3D Ricci-vs-Scalar-Curvature Algebraic Brick
 -- ============================================================
 
-/-- A symmetric 3×3 tensor in an orthonormal frame (representing Ric_ij in dim = 3). -/
 structure Sym3 where
-  a : Int  -- Ric₁₁
-  b : Int  -- Ric₂₂
-  c : Int  -- Ric₃₃
-  d : Int  -- Ric₁₂ = Ric₂₁
-  e : Int  -- Ric₁₃ = Ric₃₁
-  f : Int  -- Ric₂₃ = Ric₃₂
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  e : Int
+  f : Int
   deriving Repr, DecidableEq
 
-/-- Scalar curvature R = tr(Ric) = a + b + c. -/
 def scalarCurv (T : Sym3) : Int :=
   T.a + T.b + T.c
 
-/-- Squared Frobenius norm |Ric|² = a² + b² + c² + 2(d² + e² + f²). -/
 def ricNormSq (T : Sym3) : Int :=
   T.a * T.a + T.b * T.b + T.c * T.c + 2 * (T.d * T.d + T.e * T.e + T.f * T.f)
 
-/-- Einstein condition in an orthonormal frame: Ric = λ · g. -/
 def isEinstein (T : Sym3) : Prop :=
   T.a = T.b ∧ T.b = T.c ∧ T.d = 0 ∧ T.e = 0 ∧ T.f = 0
 
-/-- Elementary non-negativity of squares in `Int` (pure core Lean 4). -/
 theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
   rcases Int.le_total 0 x with hx | hx
   · exact Int.mul_nonneg hx hx
@@ -53,7 +50,6 @@ theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
     rw [Int.neg_mul_neg] at hmul
     exact hmul
 
-/-- A square of an integer is zero iff the integer is zero. -/
 theorem int_sq_eq_zero_iff (x : Int) : x * x = 0 ↔ x = 0 := by
   constructor
   · intro h
@@ -88,7 +84,6 @@ private theorem expand_sum3_sq (a b c : Int) :
   have c3 : a * c = c * a := Int.mul_comm a c
   omega
 
-/-- Exact 3D traceless Ricci decomposition identity. -/
 theorem ric_traceless_identity (T : Sym3) :
     3 * ricNormSq T - scalarCurv T * scalarCurv T =
       (T.a - T.b) * (T.a - T.b) +
@@ -102,7 +97,6 @@ theorem ric_traceless_identity (T : Sym3) :
   have hca := expand_sub_sq T.c T.a
   omega
 
-/-- Main 3D algebraic inequality: R² ≤ 3 |Ric|². -/
 theorem ric_norm_sq_ge_third_R_sq (T : Sym3) :
     scalarCurv T * scalarCurv T ≤ 3 * ricNormSq T := by
   have hid := ric_traceless_identity T
@@ -114,7 +108,6 @@ theorem ric_norm_sq_ge_third_R_sq (T : Sym3) :
   have h6 := int_sq_nonneg T.f
   omega
 
-/-- Rigidity / Einstein characterization: 3 |Ric|² = R² ↔ isEinstein T. -/
 theorem ric_equality_iff_einstein (T : Sym3) :
     3 * ricNormSq T = scalarCurv T * scalarCurv T ↔ isEinstein T := by
   unfold isEinstein
@@ -146,7 +139,7 @@ theorem ric_equality_iff_einstein (T : Sym3) :
     omega
 
 -- ============================================================
--- Part B: Simplicial Chain Complex of ∂Δ⁴ ≅ S³ (∂² = 0, H₃ ≅ ℤ)
+-- Part B: Complete Integral Simplicial Homology of ∂Δ⁴ ≅ S³
 -- ============================================================
 
 structure Chain0 where
@@ -173,7 +166,9 @@ def Chain1.zero : Chain1 := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩
 def Chain2.zero : Chain2 := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩
 def Chain3.zero : Chain3 := ⟨0, 0, 0, 0, 0⟩
 
-/-- Boundary operator ∂₁ : C₁(∂Δ⁴) → C₀(∂Δ⁴). -/
+def aug (v : Chain0) : Int :=
+  v.v0 + v.v1 + v.v2 + v.v3 + v.v4
+
 def d1 (x : Chain1) : Chain0 where
   v0 := -x.e01 - x.e02 - x.e03 - x.e04
   v1 := x.e01 - x.e12 - x.e13 - x.e14
@@ -181,7 +176,6 @@ def d1 (x : Chain1) : Chain0 where
   v3 := x.e03 + x.e13 + x.e23 - x.e34
   v4 := x.e04 + x.e14 + x.e24 + x.e34
 
-/-- Boundary operator ∂₂ : C₂(∂Δ⁴) → C₁(∂Δ⁴). -/
 def d2 (x : Chain2) : Chain1 where
   e01 := x.f012 + x.f013 + x.f014
   e02 := -x.f012 + x.f023 + x.f024
@@ -194,7 +188,6 @@ def d2 (x : Chain2) : Chain1 where
   e24 := x.f024 + x.f124 - x.f234
   e34 := x.f034 + x.f134 + x.f234
 
-/-- Boundary operator ∂₃ : C₃(∂Δ⁴) → C₂(∂Δ⁴). -/
 def d3 (x : Chain3) : Chain2 where
   f012 := -x.t0123 - x.t0124
   f013 := x.t0123 - x.t0134
@@ -207,29 +200,60 @@ def d3 (x : Chain3) : Chain2 where
   f134 := x.t0134 - x.t1234
   f234 := x.t0234 + x.t1234
 
-/-- Chain complex identity ∂₁ ∘ ∂₂ = 0 on ∂Δ⁴. -/
 theorem d1_comp_d2 (x : Chain2) : d1 (d2 x) = Chain0.zero := by
   cases x
   simp only [d1, d2, Chain0.zero]
   congr 1 <;> omega
 
-/-- Chain complex identity ∂₂ ∘ ∂₃ = 0 on ∂Δ⁴. -/
 theorem d2_comp_d3 (x : Chain3) : d2 (d3 x) = Chain1.zero := by
   cases x
   simp only [d2, d3, Chain1.zero]
   congr 1 <;> omega
 
-/-- Fundamental 3-cycle of ∂Δ⁴ ≅ S³. -/
+/-- H₀(∂Δ⁴; ℤ) ≅ ℤ: a 0-chain is in im(∂₁) iff its augmentation sum is 0. -/
+theorem im_d1_iff_aug_zero (v : Chain0) :
+    (∃ e : Chain1, d1 e = v) ↔ aug v = 0 := by
+  cases v with
+  | mk v0 v1 v2 v3 v4 =>
+    simp only [aug]
+    constructor
+    · rintro ⟨e, he⟩
+      cases e
+      simp only [d1, Chain0.mk.injEq] at he
+      omega
+    · intro h
+      refine ⟨⟨v1, v2, v3, v4, 0, 0, 0, 0, 0, 0⟩, ?_⟩
+      simp only [d1, Chain0.mk.injEq]
+      omega
+
+/-- H₁(∂Δ⁴; ℤ) = 0: every 1-cycle is a 1-boundary (cone over vertex 0). -/
+theorem h1_trivial (e : Chain1) (h : d1 e = Chain0.zero) :
+    ∃ f : Chain2, d2 f = e := by
+  cases e with
+  | mk e01 e02 e03 e04 e12 e13 e14 e23 e24 e34 =>
+    simp only [d1, Chain0.zero, Chain0.mk.injEq] at h
+    refine ⟨⟨e12, e13, e14, e23, e24, e34, 0, 0, 0, 0⟩, ?_⟩
+    simp only [d2, Chain1.mk.injEq]
+    omega
+
+/-- H₂(∂Δ⁴; ℤ) = 0: every 2-cycle is a 2-boundary (cone over vertex 0). -/
+theorem h2_trivial (f : Chain2) (h : d2 f = Chain1.zero) :
+    ∃ t : Chain3, d3 t = f := by
+  cases f with
+  | mk f012 f013 f014 f023 f024 f034 f123 f124 f134 f234 =>
+    simp only [d2, Chain1.zero, Chain1.mk.injEq] at h
+    refine ⟨⟨f123, f124, f134, f234, 0⟩, ?_⟩
+    simp only [d3, Chain2.mk.injEq]
+    omega
+
 def fundamentalCycle3 : Chain3 := ⟨1, -1, 1, -1, 1⟩
 
-/-- Scalar multiplication on C₃(∂Δ⁴). -/
 def scale3 (k : Int) (x : Chain3) : Chain3 :=
   ⟨k * x.t0123, k * x.t0124, k * x.t0134, k * x.t0234, k * x.t1234⟩
 
 theorem fundamentalCycle3_is_cycle : d3 fundamentalCycle3 = Chain2.zero := rfl
 
-/-- Exact computation of H₃(∂Δ⁴; ℤ) = ker(∂₃) ≅ ℤ:
-    a 3-chain is a 3-cycle iff it is an integer multiple of the fundamental cycle. -/
+/-- H₃(∂Δ⁴; ℤ) = ker(∂₃) ≅ ℤ. -/
 theorem ker_d3_iff_multiple_of_fundamental (y : Chain3) :
     d3 y = Chain2.zero ↔ ∃ k : Int, y = scale3 k fundamentalCycle3 := by
   cases y with
