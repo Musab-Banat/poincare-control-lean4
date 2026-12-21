@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.7.0"
+version = "0.8.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -7,7 +7,8 @@ defaultTargets = [
   "PoincareA5PerfectR6",
   "PoincareHamiltonReactionR7",
   "PoincareNoZenoExtinctionR8",
-  "Poincare3DWeylPinchingR11"
+  "Poincare3DWeylPinchingR11",
+  "PoincarePerelmanSolitonConeR12"
 ]
 
 [[lean_lib]]
@@ -37,3 +38,7 @@ roots = ["PoincareNoZenoExtinctionR8"]
 [[lean_lib]]
 name = "Poincare3DWeylPinchingR11"
 roots = ["Poincare3DWeylPinchingR11"]
+
+[[lean_lib]]
+name = "PoincarePerelmanSolitonConeR12"
+roots = ["PoincarePerelmanSolitonConeR12"]
