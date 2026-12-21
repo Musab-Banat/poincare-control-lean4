@@ -17,13 +17,13 @@
 namespace PoincareControlR11
 
 /-- First principal Ricci eigenvalue in 3D: `r1 = m + n`. -/
-def ric1 (l m n : Int) : Int := m + n
+def ric1 (_l m n : Int) : Int := m + n
 
 /-- Second principal Ricci eigenvalue in 3D: `r2 = l + n`. -/
-def ric2 (l m n : Int) : Int := l + n
+def ric2 (l _m n : Int) : Int := l + n
 
 /-- Third principal Ricci eigenvalue in 3D: `r3 = l + m`. -/
-def ric3 (l m n : Int) : Int := l + m
+def ric3 (l m _n : Int) : Int := l + m
 
 /-- Scalar curvature in 3D: `R = 2 * (l + m + n)`. -/
 def scal (l m n : Int) : Int := 2 * (l + m + n)
@@ -98,7 +98,7 @@ private theorem sq_sub (a b : Int) :
 private theorem sq_two_mul (x : Int) :
     (2 * x) * (2 * x) = 4 * (x * x) := by
   have h2 : 2 * x = x + x := by omega
-  rw [h2, Int.add_mul, Int.mul_add, Int.mul_add]
+  rw [h2, Int.add_mul, Int.mul_add]
   omega
 
 private theorem sq_add3 (a b c : Int) :
