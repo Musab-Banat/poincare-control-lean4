@@ -71,7 +71,7 @@ theorem ZGroup_not_trivial : ¬ IsTrivialGroup ZGroup := by
 
 theorem no_retraction_Z_from_trivial {P : SimpleGroup} (hP : IsTrivialGroup P) :
     ¬ Nonempty (HasRetraction ZGroup P) := by
-  rintro ⟨hR⟩
+  intro ⟨hR⟩
   exact ZGroup_not_trivial (trivial_of_retraction_from_trivial hP hR)
 
 -- ============================================================
@@ -115,7 +115,7 @@ theorem ZModGroup_not_trivial (p : Nat) (hp : 2 ≤ p) :
 
 theorem no_retraction_ZMod_from_trivial {P : SimpleGroup} (p : Nat) (hp : 2 ≤ p)
     (hP : IsTrivialGroup P) : ¬ Nonempty (HasRetraction (ZModGroup p hp) P) := by
-  rintro ⟨hR⟩
+  intro ⟨hR⟩
   exact ZModGroup_not_trivial p hp (trivial_of_retraction_from_trivial hP hR)
 
 -- ============================================================

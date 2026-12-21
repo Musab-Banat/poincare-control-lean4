@@ -22,9 +22,10 @@ def dMu  (l m n : Int) : Int := m * m + l * n
 def dNu  (l m n : Int) : Int := n * n + l * m
 
 private theorem sq_nonneg (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with hx | hx
-  · exact Int.mul_nonneg hx hx
-  · have hneg : 0 ≤ -x := by omega
+  cases Int.le_total 0 x with
+  | inl hx => exact Int.mul_nonneg hx hx
+  | inr hx =>
+    have hneg : 0 ≤ -x := by omega
     have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hneg hneg
     rw [Int.neg_mul_neg] at hmul
     exact hmul

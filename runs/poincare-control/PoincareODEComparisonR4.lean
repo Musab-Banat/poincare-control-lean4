@@ -15,17 +15,19 @@
 namespace PoincareControlR4
 
 private theorem sq_nonneg (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with hx | hx
-  · exact Int.mul_nonneg hx hx
-  · have hneg : 0 ≤ -x := by omega
+  cases Int.le_total 0 x with
+  | inl hx => exact Int.mul_nonneg hx hx
+  | inr hx =>
+    have hneg : 0 ≤ -x := by omega
     have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hneg hneg
     rw [Int.neg_mul_neg] at hmul
     exact hmul
 
 private theorem le_of_pos_mul_le (k a b : Int) (hk : 0 < k) (h : k * a ≤ k * b) : a ≤ b := by
-  rcases Int.le_total a b with hab | hba
-  · exact hab
-  · by_cases heq : a = b
+  cases Int.le_total a b with
+  | inl hab => exact hab
+  | inr hba =>
+    by_cases heq : a = b
     · omega
     · have hlt : 0 < a - b := by omega
       have hpos : 0 < k * (a - b) := Int.mul_pos hk hlt
@@ -80,7 +82,7 @@ theorem hamilton_discrete_comparison (p q : Int) (hp : 0 ≤ p) (hq : 0 < q)
   induction k with
   | zero => exact ⟨hy0, h0⟩
   | succ k ih =>
-    rcases ih with ⟨hyk, hle⟩
+    have ⟨hyk, hle⟩ := ih
     have hy_mono : y k ≤ y (k + 1) := by
       have hsub : 3 * q * y k + 2 * p * (y k * y k) ≤ 3 * q * y (k + 1) := by
         have := hy_step k

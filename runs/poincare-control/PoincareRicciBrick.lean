@@ -43,9 +43,10 @@ def isEinstein (T : Sym3) : Prop :=
   T.a = T.b ∧ T.b = T.c ∧ T.d = 0 ∧ T.e = 0 ∧ T.f = 0
 
 theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with hx | hx
-  · exact Int.mul_nonneg hx hx
-  · have hneg : 0 ≤ -x := by omega
+  cases Int.le_total 0 x with
+  | inl hx => exact Int.mul_nonneg hx hx
+  | inr hx =>
+    have hneg : 0 ≤ -x := by omega
     have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hneg hneg
     rw [Int.neg_mul_neg] at hmul
     exact hmul
@@ -53,7 +54,7 @@ theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
 theorem int_sq_eq_zero_iff (x : Int) : x * x = 0 ↔ x = 0 := by
   constructor
   · intro h
-    rcases Int.mul_eq_zero.mp h with hx | hx <;> exact hx
+    cases Int.mul_eq_zero.mp h with | inl hx => exact hx | inr hx => exact hx
   · intro h
     rw [h]
     rfl
@@ -131,7 +132,7 @@ theorem ric_equality_iff_einstein (T : Sym3) :
     have he : T.e = 0 := (int_sq_eq_zero_iff T.e).mp hz5
     have hf : T.f = 0 := (int_sq_eq_zero_iff T.f).mp hz6
     exact ⟨by omega, by omega, hd, he, hf⟩
-  · rintro ⟨hab, hbc, hd, he, hf⟩
+  · intro ⟨hab, hbc, hd, he, hf⟩
     have hca : T.c - T.a = 0 := by omega
     have hab0 : T.a - T.b = 0 := by omega
     have hbc0 : T.b - T.c = 0 := by omega
@@ -217,7 +218,7 @@ theorem im_d1_iff_aug_zero (v : Chain0) :
   | mk v0 v1 v2 v3 v4 =>
     simp only [aug]
     constructor
-    · rintro ⟨e, he⟩
+    · intro ⟨e, he⟩
       cases e
       simp only [d1, Chain0.mk.injEq] at he
       omega
@@ -263,7 +264,7 @@ theorem ker_d3_iff_multiple_of_fundamental (y : Chain3) :
     · intro h
       refine ⟨a, ?_⟩
       omega
-    · rintro ⟨k, hk⟩
+    · intro ⟨k, hk⟩
       omega
 
 end PoincareControl
