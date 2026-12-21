@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R13)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R14)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck & static audit =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG & static audit =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,9 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 9 R13 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 10 R14 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
@@ -28,6 +28,7 @@ else
   lean -o Poincare3DWeylPinchingR11.olean Poincare3DWeylPinchingR11.lean
   lean -o PoincarePerelmanSolitonConeR12.olean PoincarePerelmanSolitonConeR12.lean
   lean -o PoincareSurgeryNeckR13.olean PoincareSurgeryNeckR13.lean
+  lean -o PoincareReducedVolBridgeR14.olean PoincareReducedVolBridgeR14.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
@@ -44,6 +45,7 @@ import PoincareNoZenoExtinctionR8
 import Poincare3DWeylPinchingR11
 import PoincarePerelmanSolitonConeR12
 import PoincareSurgeryNeckR13
+import PoincareReducedVolBridgeR14
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -104,6 +106,14 @@ import PoincareSurgeryNeckR13
 #print axioms PoincareControlR13.neckVolRemoved_mono_length
 #print axioms PoincareControlR13.cap_glue_preserves_pinching
 #print axioms PoincareControlR13.surgery_count_bound_from_neck
+#print axioms PoincareControlR14.reduced_vol_antitone
+#print axioms PoincareControlR14.reduced_vol_antitone_le
+#print axioms PoincareControlR14.reduced_vol_surgery_avoidance
+#print axioms PoincareControlR14.kappa_noncollapsing_from_reduced_vol
+#print axioms PoincareControlR14.dag_chain_sound
+#print axioms PoincareControlR14.allStagesVerified_iff
+#print axioms PoincareControlR14.missing_s2_blocks_dag
+#print axioms PoincareControlR14.missing_s4_blocks_dag
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -118,4 +128,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 9 Poincare Control Lean 4.36.0 bricks (R13, 60 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 10 Poincare Control Lean 4.36.0 bricks (R14, 68 theorems) verified cleanly =="
