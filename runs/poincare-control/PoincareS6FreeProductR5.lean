@@ -66,12 +66,12 @@ def ZGroup : SimpleGroup where
 
 theorem ZGroup_not_trivial : ¬ IsTrivialGroup ZGroup := by
   intro h
-  have h1 : (1 : Int) = 0 := h 1
+  have h1 : (1 : Int) = 0 := h (1 : Int)
   omega
 
 theorem no_retraction_Z_from_trivial {P : SimpleGroup} (hP : IsTrivialGroup P) :
     ¬ Nonempty (HasRetraction ZGroup P) := by
-  intro ⟨hR⟩
+  rintro ⟨hR⟩
   exact ZGroup_not_trivial (trivial_of_retraction_from_trivial hP hR)
 
 -- ============================================================
@@ -101,21 +101,21 @@ def ZModGroup (p : Nat) (hp : 2 ≤ p) : SimpleGroup where
   mul_left_inv := fun x => by
     apply Fin.ext
     by_cases hx : x.val = 0
-    · simp only [dif_pos hx, hx, Nat.add_zero, Nat.zero_mod]
-    · simp only [dif_neg hx]
+    · simp [hx]
+    · simp [hx]
       have hle : x.val ≤ p := Nat.le_of_lt x.isLt
       rw [Nat.sub_add_cancel hle, Nat.mod_self]
 
 theorem ZModGroup_not_trivial (p : Nat) (hp : 2 ≤ p) :
     ¬ IsTrivialGroup (ZModGroup p hp) := by
   intro h
-  have h1 : (⟨1, by omega⟩ : Fin p) = ⟨0, by omega⟩ := h ⟨1, by omega⟩
+  have h1 : (⟨1, by omega⟩ : Fin p) = ⟨0, by omega⟩ := h (⟨1, by omega⟩ : Fin p)
   have hval : (1 : Nat) = 0 := congrArg Fin.val h1
   omega
 
 theorem no_retraction_ZMod_from_trivial {P : SimpleGroup} (p : Nat) (hp : 2 ≤ p)
     (hP : IsTrivialGroup P) : ¬ Nonempty (HasRetraction (ZModGroup p hp) P) := by
-  intro ⟨hR⟩
+  rintro ⟨hR⟩
   exact ZModGroup_not_trivial p hp (trivial_of_retraction_from_trivial hP hR)
 
 -- ============================================================

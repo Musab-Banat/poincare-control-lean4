@@ -43,10 +43,9 @@ def isEinstein (T : Sym3) : Prop :=
   T.a = T.b ∧ T.b = T.c ∧ T.d = 0 ∧ T.e = 0 ∧ T.f = 0
 
 theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
-  cases Int.le_total 0 x with
-  | inl hx => exact Int.mul_nonneg hx hx
-  | inr hx =>
-    have hneg : 0 ≤ -x := by omega
+  rcases Int.le_total 0 x with hx | hx
+  · exact Int.mul_nonneg hx hx
+  · have hneg : 0 ≤ -x := by omega
     have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hneg hneg
     rw [Int.neg_mul_neg] at hmul
     exact hmul
@@ -54,7 +53,7 @@ theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
 theorem int_sq_eq_zero_iff (x : Int) : x * x = 0 ↔ x = 0 := by
   constructor
   · intro h
-    cases Int.mul_eq_zero.mp h with | inl hx => exact hx | inr hx => exact hx
+    rcases Int.mul_eq_zero.mp h with hx | hx <;> exact hx
   · intro h
     rw [h]
     rfl
@@ -132,7 +131,7 @@ theorem ric_equality_iff_einstein (T : Sym3) :
     have he : T.e = 0 := (int_sq_eq_zero_iff T.e).mp hz5
     have hf : T.f = 0 := (int_sq_eq_zero_iff T.f).mp hz6
     exact ⟨by omega, by omega, hd, he, hf⟩
-  · intro ⟨hab, hbc, hd, he, hf⟩
+  · rintro ⟨hab, hbc, hd, he, hf⟩
     have hca : T.c - T.a = 0 := by omega
     have hab0 : T.a - T.b = 0 := by omega
     have hbc0 : T.b - T.c = 0 := by omega
@@ -144,22 +143,45 @@ theorem ric_equality_iff_einstein (T : Sym3) :
 -- ============================================================
 
 structure Chain0 where
-  v0 : Int; v1 : Int; v2 : Int; v3 : Int; v4 : Int
+  v0 : Int
+  v1 : Int
+  v2 : Int
+  v3 : Int
+  v4 : Int
   deriving Repr, DecidableEq
 
 structure Chain1 where
-  e01 : Int; e02 : Int; e03 : Int; e04 : Int
-  e12 : Int; e13 : Int; e14 : Int
-  e23 : Int; e24 : Int; e34 : Int
+  e01 : Int
+  e02 : Int
+  e03 : Int
+  e04 : Int
+  e12 : Int
+  e13 : Int
+  e14 : Int
+  e23 : Int
+  e24 : Int
+  e34 : Int
   deriving Repr, DecidableEq
 
 structure Chain2 where
-  f012 : Int; f013 : Int; f014 : Int; f023 : Int; f024 : Int
-  f034 : Int; f123 : Int; f124 : Int; f134 : Int; f234 : Int
+  f012 : Int
+  f013 : Int
+  f014 : Int
+  f023 : Int
+  f024 : Int
+  f034 : Int
+  f123 : Int
+  f124 : Int
+  f134 : Int
+  f234 : Int
   deriving Repr, DecidableEq
 
 structure Chain3 where
-  t0123 : Int; t0124 : Int; t0134 : Int; t0234 : Int; t1234 : Int
+  t0123 : Int
+  t0124 : Int
+  t0134 : Int
+  t0234 : Int
+  t1234 : Int
   deriving Repr, DecidableEq
 
 def Chain0.zero : Chain0 := ⟨0, 0, 0, 0, 0⟩
@@ -218,7 +240,7 @@ theorem im_d1_iff_aug_zero (v : Chain0) :
   | mk v0 v1 v2 v3 v4 =>
     simp only [aug]
     constructor
-    · intro ⟨e, he⟩
+    · rintro ⟨e, he⟩
       cases e
       simp only [d1, Chain0.mk.injEq] at he
       omega
@@ -264,7 +286,7 @@ theorem ker_d3_iff_multiple_of_fundamental (y : Chain3) :
     · intro h
       refine ⟨a, ?_⟩
       omega
-    · intro ⟨k, hk⟩
+    · rintro ⟨k, hk⟩
       omega
 
 end PoincareControl
