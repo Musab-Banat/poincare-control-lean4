@@ -1,31 +1,31 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r9",
-  "timestamp": "2026-12-21T18:45:00+03:00",
+  "run_id": "poincare-control-2026-12-21-r10",
+  "timestamp": "2026-12-21T19:18:00+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
-  "ci_verified_commit_sha": "422baaa",
-  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50832701216",
-  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #7 PASS — 6/6 Lean 4.36.0 libraries, 31/31 theorems, {propext, Classical.choice, Quot.sound} only)",
+  "previous_ci_verified_commit_sha": "6a5321500a630df187e1b474f5d6306325a47693",
+  "previous_ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50838937786",
+  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #11 PASS — 6/6 Lean 4.36.0 libraries, 31/31 theorems, {propext, Classical.choice, Quot.sound} only)",
   "lean_bricks": [
-    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI7", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI7", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI7", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI7", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI7", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI7", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
+    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
   ],
-  "r9_deliverables": [
-    "glassbox_controversies_r9.md (Perelman II Thm 7.4, surgery parameter non-circularity, Perelman III vs Colding-Minicozzi 2008 sweepout width, 2006 credit/completeness & 3D Moise smooth structure)",
-    "dependency_dag.json (R9-ci7-verified: mapped all 6 CI-verified Lean bricks and explicit remaining analytic/PDE gaps per stage S1-S6)"
+  "r10_deliverables": [
+    "kleiner_lott_vs_morgan_tian_r10.md (S2-S5 comparison matrix: Kleiner-Lott 2008 vs Morgan-Tian 2007/2015, Qi S. Zhang 2009 uniform Sobolev inequality, Kleiner-Lott 2017 / Bamler-Kleiner 2022 singular Ricci flows)",
+    "README.md (updated to green CI status, 6/6 Lean 4.36.0 bricks, 31/31 theorems, R9/R10 dossiers)"
   ],
   "strict_red_scale_score": {
     "policy": "2/5 while UNCOMPILED or CI failing; 3/5 after verified green CI for partial bricks; 4+/5 forbidden for partial reconstructions",
-    "R8_pre_ci_green": "2/5",
-    "R9_post_ci7_green": "3/5",
-    "self_caught_errors_count": 19,
-    "r9_new_self_caught_fixes": [
-      "Harmonized Colding-Minicozzi (2008, arXiv:0707.0108) extinction inequality constant C = 3/(2|R_min(0)|) matching d^+W/dt <= -4*pi + 3/(4(t+C))*W(g(t)) and separated Perelman III curve-shortening from Colding-Minicozzi Birkhoff/harmonic sweepouts"
+    "R9_score": "3/5",
+    "R10_score": "3/5",
+    "self_caught_errors_count": 20,
+    "r10_new_self_caught_fixes": [
+      "Explicitly distinguished Perelman III loop-width term (-2*pi, corrected in Morgan-Tian 2015 erratum for Ch. 19) from Colding-Minicozzi 2008 2-sphere sweepout width term (-4*pi from Gauss-Bonnet)"
     ]
   }
 }
