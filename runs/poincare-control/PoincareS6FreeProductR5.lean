@@ -103,8 +103,6 @@ def ZModGroup (p : Nat) (hp : 2 ≤ p) : SimpleGroup where
     by_cases hx : x.val = 0
     · simp [hx]
     · simp [hx]
-      have hle : x.val ≤ p := Nat.le_of_lt x.isLt
-      rw [Nat.sub_add_cancel hle, Nat.mod_self]
 
 theorem ZModGroup_not_trivial (p : Nat) (hp : 2 ≤ p) :
     ¬ IsTrivialGroup (ZModGroup p hp) := by
