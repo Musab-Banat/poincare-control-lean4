@@ -1,31 +1,33 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r10",
-  "timestamp": "2026-12-21T19:18:00+03:00",
+  "run_id": "poincare-control-2026-12-21-r11",
+  "timestamp": "2026-12-21T21:25:00+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
-  "previous_ci_verified_commit_sha": "6a5321500a630df187e1b474f5d6306325a47693",
-  "previous_ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50838937786",
-  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #11 PASS — 6/6 Lean 4.36.0 libraries, 31/31 theorems, {propext, Classical.choice, Quot.sound} only)",
-  "lean_bricks": [
-    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI7_PLUS", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
+  "ci_verified_commit_sha": "caa14ef",
+  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50868966021/job/157010473661",
+  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #22 PASS — 7/7 Lean 4.36.0 libraries, 43/43 theorems, {propext, Classical.choice, Quot.sound} only)",
+  "parallel_subagent_tracks": [
+    "Path A (Mathlib4 Bridge Analyst): Upstream Mathlib4 vs external Lean formalizations gap table + CategoryTheory.Limits.VanKampen trap",
+    "Path B (Edge-Case & Counterexample Auditor): Exact Colding-Minicozzi closed-form T_ext(W0,C), aspherical failure (T^3/hyperbolic), and dim-4 Einstein counterexample S^2(1)xS^2(1)",
+    "Path C (Lean 4.36.0 Brick Drafter): Poincare3DWeylPinchingR11.lean (7th brick, 12 theorems, compiled & axiom-verified on CI #22)"
   ],
-  "r10_deliverables": [
-    "kleiner_lott_vs_morgan_tian_r10.md (S2-S5 comparison matrix: Kleiner-Lott 2008 vs Morgan-Tian 2007/2015, Qi S. Zhang 2009 uniform Sobolev inequality, Kleiner-Lott 2017 / Bamler-Kleiner 2022 singular Ricci flows)",
-    "README.md (updated to green CI status, 6/6 Lean 4.36.0 bricks, 31/31 theorems, R9/R10 dossiers)"
+  "lean_bricks": [
+    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "Poincare3DWeylPinchingR11.lean", "lines": 150, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
   ],
   "strict_red_scale_score": {
     "policy": "2/5 while UNCOMPILED or CI failing; 3/5 after verified green CI for partial bricks; 4+/5 forbidden for partial reconstructions",
-    "R9_score": "3/5",
     "R10_score": "3/5",
-    "self_caught_errors_count": 20,
-    "r10_new_self_caught_fixes": [
-      "Explicitly distinguished Perelman III loop-width term (-2*pi, corrected in Morgan-Tian 2015 erratum for Ch. 19) from Colding-Minicozzi 2008 2-sphere sweepout width term (-4*pi from Gauss-Bonnet)"
+    "R11_score": "3/5",
+    "self_caught_errors_count": 21,
+    "r11_new_self_caught_fixes": [
+      "Fixed duplicate Int.mul_add rewrite in sq_two_mul and 3 unused-binder warnings in Poincare3DWeylPinchingR11.lean (CI #21 -> CI #22 PASS)"
     ]
   }
 }
