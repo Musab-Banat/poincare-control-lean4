@@ -1,0 +1,15 @@
+name = "poincare_control"
+version = "0.3.0"
+defaultTargets = ["PoincareRicciBrick", "PoincareODEComparisonR4", "PoincareS6FreeProductR5"]
+
+[[lean_lib]]
+name = "PoincareRicciBrick"
+roots = ["PoincareRicciBrick"]
+
+[[lean_lib]]
+name = "PoincareODEComparisonR4"
+roots = ["PoincareODEComparisonR4"]
+
+[[lean_lib]]
+name = "PoincareS6FreeProductR5"
+roots = ["PoincareS6FreeProductR5"]
