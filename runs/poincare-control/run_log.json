@@ -1,49 +1,44 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r2",
-  "timestamp": "2026-12-21T10:33:14+03:00",
+  "run_id": "poincare-control-2026-12-21-r4",
+  "timestamp": "2026-12-21T12:50:35+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
   "commit_sha": "pending_push_via_hodge_github_session",
-  "branch_policy": {
-    "target_branch_if_github": "exp/poincare-control",
-    "require_fetch_tags_first": true,
-    "forbid_force_push": true,
-    "protected_repos_and_paths_untouched": [
-      "Musab-Banat.github.io",
-      "bsd-higher-rank-lean4",
-      "hodge-lean4",
-      "ns-comoving-leray-lean4",
-      "verified_cap_lean/**",
-      "stage_aa_*",
-      "vortex_relay_simulator.html",
-      "ag2/track4-r3-support",
-      "track4_r3_*"
-    ]
-  },
-  "lean_brick": {
-    "file": "PoincareRicciBrick.lean",
-    "lines": 245,
-    "target_version": "Lean 4.36.0 (pure Init)",
-    "sorry_count": 0,
-    "native_decide_count": 0,
-    "bv_decide_count": 0,
-    "custom_axiom_count": 0,
-    "allowed_axioms_only": ["propext", "Classical.choice", "Quot.sound"],
-    "locally_compiled_in_sandbox": false,
-    "python_algebraic_cases_passed": 1006,
-    "python_simplicial_d2_zero_verified": true
-  },
-  "falsification_r2": {
-    "self_caught_errors_count": 5,
-    "score_r1": 4.2,
-    "score_r2": 3.6,
-    "delta": -0.6,
-    "r2_remediations_applied": [
-      "Upgraded PoincareRicciBrick.lean with explicit simplicial chain complex ∂Δ⁴ (∂₁∘∂₂=0, ∂₂∘∂₃=0, H₃(∂Δ⁴;ℤ)≅ℤ)",
-      "Fixed Colding-Minicozzi +C/2 shift in dependency_dag.json",
-      "Clarified Moise/Munkres S1 entry hypothesis and S4 inductive bootstrapping in dependency_dag.json",
-      "Added bv_decide check to verify_algebra.py and simplicial axiom prints to verify_poincare_lean.sh"
+  "literature_watch_2026": [
+    "frenzymath/Poincare-Conjecture & arXiv:2610.08329v1 (Oct 2026): AI-assisted Lean 4 formalization (~3.2M LOC) following Morgan-Tian, passing Comparator with standard axioms only",
+    "korbonits/ricci-flow-blueprint (2026): Lean 4 / Mathlib master blueprint for Hamilton 1982 using merged Mathlib PR #36845 (leviCivitaConnection)",
+    "arXiv:2612.19932v1 (12 Dec 2026): Finite extinction time of Ricci flow (Colding-Minicozzi width inequality) & strong-coupling scales of 2D non-linear sigma-model RG flows"
+  ],
+  "lean_bricks": [
+    {
+      "file": "PoincareRicciBrick.lean",
+      "lines": 269,
+      "status": "UNCOMPILED",
+      "sorry": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareODEComparisonR4.lean",
+      "lines": 122,
+      "status": "UNCOMPILED",
+      "sorry": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    }
+  ],
+  "score_history": {
+    "R1": 4.2,
+    "R2": 3.6,
+    "R3": 4.0,
+    "R4": 4.1,
+    "self_caught_errors_count": 7,
+    "r4_new_self_caught_caveats": [
+      "Explicit Euler discrete Riccati stays finite at every step k (grows unboundedly) whereas continuous dy/dt = (2/3)y^2 blows up at finite T* = 3/(2 y_0); discrete blow-up is threshold-crossing, not finite-time pole",
+      "Still UNCOMPILED in sandbox VM (no lean/lake binary); exact Mathlib4 landscape updated to reflect merged PR #36845 (leviCivitaConnection) and external frenzymath/Poincare-Conjecture"
     ]
   }
 }
