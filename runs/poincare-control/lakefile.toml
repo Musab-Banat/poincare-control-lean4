@@ -1,11 +1,12 @@
 name = "poincare_control"
-version = "0.5.0"
+version = "0.6.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
   "PoincareS6FreeProductR5",
   "PoincareA5PerfectR6",
-  "PoincareHamiltonReactionR7"
+  "PoincareHamiltonReactionR7",
+  "PoincareNoZenoExtinctionR8"
 ]
 
 [[lean_lib]]
@@ -27,3 +28,7 @@ roots = ["PoincareA5PerfectR6"]
 [[lean_lib]]
 name = "PoincareHamiltonReactionR7"
 roots = ["PoincareHamiltonReactionR7"]
+
+[[lean_lib]]
+name = "PoincareNoZenoExtinctionR8"
+roots = ["PoincareNoZenoExtinctionR8"]
