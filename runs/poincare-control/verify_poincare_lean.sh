@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R5)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R7)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6 & static audit =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton & static audit =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,23 +15,27 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building R5 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 5 R7 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
   lean -o PoincareS6FreeProductR5.olean PoincareS6FreeProductR5.lean
+  lean -o PoincareA5PerfectR6.olean PoincareA5PerfectR6.lean
+  lean -o PoincareHamiltonReactionR7.olean PoincareHamiltonReactionR7.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
-trap 'rm -f "$TMP_AUDIT" "$DIR/PoincareRicciBrick.olean" "$DIR/PoincareODEComparisonR4.olean" "$DIR/PoincareS6FreeProductR5.olean"' EXIT
+trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
 cat > "$TMP_AUDIT" << 'EOF'
 import PoincareRicciBrick
 import PoincareODEComparisonR4
 import PoincareS6FreeProductR5
+import PoincareA5PerfectR6
+import PoincareHamiltonReactionR7
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -50,6 +54,15 @@ import PoincareS6FreeProductR5
 #print axioms PoincareControlR5.no_retraction_ZMod_from_trivial
 #print axioms PoincareControlR5.poincareHomologySphere_separates_H1_from_pi1
 #print axioms PoincareControlR5.poincare_s6_summand_collapse
+#print axioms PoincareControlR6.hom_kills_commutator
+#print axioms PoincareControlR6.hom_kills_A5_generated
+#print axioms PoincareControlR6.A5_nontrivial_and_perfect
+#print axioms PoincareControlR7.nonneg_curvature_cone_inward
+#print axioms PoincareControlR7.ricci_nonneg_ordered_inward
+#print axioms PoincareControlR7.gap_mu_nu_identity
+#print axioms PoincareControlR7.gap_lam_nu_identity
+#print axioms PoincareControlR7.scalar_reaction_bridge_identity
+#print axioms PoincareControlR7.scalar_reaction_lower_bound
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -64,4 +77,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 3 Poincare Control Lean 4.36.0 bricks (R5) verified cleanly =="
+echo "== [CONTROL] PASS: All 5 Poincare Control Lean 4.36.0 bricks (R7) verified cleanly =="
