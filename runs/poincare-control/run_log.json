@@ -1,33 +1,33 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-21-r11",
-  "timestamp": "2026-12-21T21:25:00+03:00",
+  "run_id": "poincare-control-2026-12-21-r12",
+  "timestamp": "2026-12-21T22:10:00+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
-  "ci_verified_commit_sha": "caa14ef",
-  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50868966021/job/157010473661",
-  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #22 PASS — 7/7 Lean 4.36.0 libraries, 43/43 theorems, {propext, Classical.choice, Quot.sound} only)",
+  "ci_verified_commit_sha": "e105557",
+  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50877066916/job/157038636931",
+  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #29 PASS — 8/8 Lean 4.36.0 libraries, 51/51 theorems, {propext, Classical.choice, Quot.sound} only)",
   "parallel_subagent_tracks": [
-    "Path A (Mathlib4 Bridge Analyst): Upstream Mathlib4 vs external Lean formalizations gap table + CategoryTheory.Limits.VanKampen trap",
-    "Path B (Edge-Case & Counterexample Auditor): Exact Colding-Minicozzi closed-form T_ext(W0,C), aspherical failure (T^3/hyperbolic), and dim-4 Einstein counterexample S^2(1)xS^2(1)",
-    "Path C (Lean 4.36.0 Brick Drafter): Poincare3DWeylPinchingR11.lean (7th brick, 12 theorems, compiled & axiom-verified on CI #22)"
+    "Path A (S2 Entropy & S1 Convexity Auditor): SymPy/NumPy verification of Perelman F/W integrands, Cigar Soliton (Sigma^2 x R) volume scaling (~pi^2 R^2 vs R^3) counterexample to F-only noncollapsing, and Hamilton-Ivey nonlinear convexity h''(x)=1/x>0",
+    "Path B (Lean 4.36.0 Brick Drafter): PoincarePerelmanSolitonConeR12.lean (8th brick, 8 theorems, first-try green CI #29 PASS)"
   ],
   "lean_bricks": [
-    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "Poincare3DWeylPinchingR11.lean", "lines": 150, "status": "COMPILED_CI22", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
+    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "Poincare3DWeylPinchingR11.lean", "lines": 150, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
+    {"file": "PoincarePerelmanSolitonConeR12.lean", "lines": 209, "status": "COMPILED_CI29", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
   ],
   "strict_red_scale_score": {
     "policy": "2/5 while UNCOMPILED or CI failing; 3/5 after verified green CI for partial bricks; 4+/5 forbidden for partial reconstructions",
-    "R10_score": "3/5",
     "R11_score": "3/5",
-    "self_caught_errors_count": 21,
-    "r11_new_self_caught_fixes": [
-      "Fixed duplicate Int.mul_add rewrite in sq_two_mul and 3 unused-binder warnings in Poincare3DWeylPinchingR11.lean (CI #21 -> CI #22 PASS)"
+    "R12_score": "3/5",
+    "self_caught_errors_count": 22,
+    "r12_new_self_caught_fixes": [
+      "Caught and corrected 3D Cigar Soliton Sigma^2 x R ball volume scaling (quadratic ~pi^2 R^2 vs 2D Sigma^2 linear ~2*pi*R) during Path A SymPy/NumPy audit"
     ]
   }
 }
