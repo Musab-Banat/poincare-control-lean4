@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.18.0"
+version = "0.19.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -18,7 +18,8 @@ defaultTargets = [
   "PoincareScalarMinSurgeryR19",
   "PoincareSurgeryParamsR20",
   "PoincareExtinctionBoundsR21",
-  "PoincareConnectedSumR22"
+  "PoincareConnectedSumR22",
+  "PoincareHamiltonIveyR23"
 ]
 
 [[lean_lib]]
@@ -91,3 +92,6 @@ roots = ["PoincareExtinctionBoundsR21"]
 [[lean_lib]]
 name = "PoincareConnectedSumR22"
 roots = ["PoincareConnectedSumR22"]
+[[lean_lib]]
+name = "PoincareHamiltonIveyR23"
+roots = ["PoincareHamiltonIveyR23"]
