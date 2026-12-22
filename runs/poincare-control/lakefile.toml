@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.12.0"
+version = "0.13.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -12,7 +12,8 @@ defaultTargets = [
   "PoincareSurgeryNeckR13",
   "PoincareReducedVolBridgeR14",
   "PoincarePrimeExtinctionR15",
-  "PoincareKappaSolutionR16"
+  "PoincareKappaSolutionR16",
+  "PoincareCanonicalNbhdR17"
 ]
 
 [[lean_lib]]
@@ -62,3 +63,7 @@ roots = ["PoincarePrimeExtinctionR15"]
 [[lean_lib]]
 name = "PoincareKappaSolutionR16"
 roots = ["PoincareKappaSolutionR16"]
+
+[[lean_lib]]
+name = "PoincareCanonicalNbhdR17"
+roots = ["PoincareCanonicalNbhdR17"]
