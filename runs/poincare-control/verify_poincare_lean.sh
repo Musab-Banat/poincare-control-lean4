@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R18)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R19)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction & static audit =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction, ScalarMinSurgery & static audit =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,9 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 14 R18 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 15 R19 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
@@ -33,6 +33,7 @@ else
   lean -o PoincareKappaSolutionR16.olean PoincareKappaSolutionR16.lean
   lean -o PoincareCanonicalNbhdR17.olean PoincareCanonicalNbhdR17.lean
   lean -o PoincareGaussianDensityR18.olean PoincareGaussianDensityR18.lean
+  lean -o PoincareScalarMinSurgeryR19.olean PoincareScalarMinSurgeryR19.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
@@ -54,6 +55,7 @@ import PoincarePrimeExtinctionR15
 import PoincareKappaSolutionR16
 import PoincareCanonicalNbhdR17
 import PoincareGaussianDensityR18
+import PoincareScalarMinSurgeryR19
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -154,6 +156,14 @@ import PoincareGaussianDensityR18
 #print axioms PoincareControlR18.bishop_gromov_ratio_antitone
 #print axioms PoincareControlR18.kappa_lower_bound_preserved_by_mu
 #print axioms PoincareControlR18.noncollapsing_3d_scale_invariant
+#print axioms PoincareControlR19.surgeryMin_ge_rmin
+#print axioms PoincareControlR19.surgeryMin_nonneg_of_nonneg
+#print axioms PoincareControlR19.rmin_ricci_lower_step
+#print axioms PoincareControlR19.rmin_chain_monotone
+#print axioms PoincareControlR19.vol_drop_across_surgery
+#print axioms PoincareControlR19.vol_upper_bound_preserved_by_surgery
+#print axioms PoincareControlR19.normalized_vol_antitone
+#print axioms PoincareControlR19.normalized_vol_surgery_strict_drop
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -168,4 +178,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 14 Poincare Control Lean 4.36.0 bricks (R18, 100 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 15 Poincare Control Lean 4.36.0 bricks (R19, 108 theorems) verified cleanly =="
