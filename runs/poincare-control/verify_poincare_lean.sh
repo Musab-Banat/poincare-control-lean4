@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R27-hygiene-and-bridge)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R29-s4-s2-bridge)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (23 Lean libs) =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (24 Lean libs) =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,16 +15,16 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 23 R27 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
+echo "== [CONTROL] 3/4: Building all 24 R29 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29
 else
-  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27; do
+  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29; do
     LEAN_PATH="$DIR" lean -o "$f.olean" "$f.lean"
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 186/186 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 190/190 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -52,6 +52,7 @@ import PoincareShiEstimatesR24
 import PoincareHarnackLYHR25
 import PoincareLDistanceR26
 import PoincareConnectedSumBridgeR27
+import PoincareSurgeryBudgetBridgeR29
 #print axioms PoincareControl.int_sq_nonneg
 #print axioms PoincareControl.int_sq_eq_zero_iff
 #print axioms PoincareControl.ric_traceless_identity
@@ -238,6 +239,10 @@ import PoincareConnectedSumBridgeR27
 #print axioms PoincareControlR27.no_s2xs1_factor_when_pi1_trivial
 #print axioms PoincareControlR27.no_lens_factor_when_pi1_trivial
 #print axioms PoincareControlR27.noncircular_s6_collapse
+#print axioms PoincareControlR29.neck_floor_bounds_surgery_count
+#print axioms PoincareControlR29.surgery_count_bounds_error_budget
+#print axioms PoincareControlR29.s4_to_s2_reduced_vol_envelope
+#print axioms PoincareControlR29.s4_to_s2_noncollapsing_preserved
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -282,4 +287,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 23 Poincare Control Lean 4.36.0 bricks (R27-hygiene-and-bridge, 186/186 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 24 Poincare Control Lean 4.36.0 bricks (R29-s4-s2-bridge, 190/190 theorems) verified cleanly =="
