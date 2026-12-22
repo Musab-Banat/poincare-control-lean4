@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R21)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R22)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction, ScalarMinSurgery, SurgeryParams, ExtinctionBounds & static audit =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction, ScalarMinSurgery, SurgeryParams, ExtinctionBounds, ConnectedSum & static audit =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,9 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 17 R21 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 18 R22 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
@@ -36,6 +36,7 @@ else
   lean -o PoincareScalarMinSurgeryR19.olean PoincareScalarMinSurgeryR19.lean
   lean -o PoincareSurgeryParamsR20.olean PoincareSurgeryParamsR20.lean
   lean -o PoincareExtinctionBoundsR21.olean PoincareExtinctionBoundsR21.lean
+  lean -o PoincareConnectedSumR22.olean PoincareConnectedSumR22.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
@@ -60,6 +61,7 @@ import PoincareGaussianDensityR18
 import PoincareScalarMinSurgeryR19
 import PoincareSurgeryParamsR20
 import PoincareExtinctionBoundsR21
+import PoincareConnectedSumR22
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -184,6 +186,14 @@ import PoincareExtinctionBoundsR21
 #print axioms PoincareControlR21.double_base_pow4_eq_sixteen
 #print axioms PoincareControlR21.double_rate_sixteen_bound
 #print axioms PoincareControlR21.sweepout_pos_requires_nontrivial_pi3
+#print axioms PoincareControlR22.s3Unit_pi1Trivial
+#print axioms PoincareControlR22.allOnes_append
+#print axioms PoincareControlR22.connSum_pi1Trivial_iff
+#print axioms PoincareControlR22.connSum_s3_preserves
+#print axioms PoincareControlR22.addHandle_breaks_pi1Trivial
+#print axioms PoincareControlR22.nontrivial_quotient_breaks_pi1Trivial
+#print axioms PoincareControlR22.totalSummands_connSum
+#print axioms PoincareControlR22.pi1Trivial_collapse_to_s3
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -198,4 +208,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 17 Poincare Control Lean 4.36.0 bricks (R21, 124 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 18 Poincare Control Lean 4.36.0 bricks (R22, 132 theorems) verified cleanly =="
