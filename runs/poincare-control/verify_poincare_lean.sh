@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R26)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R27-hygiene-and-bridge)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction, ScalarMinSurgery, SurgeryParams, ExtinctionBounds, ConnectedSum, HamiltonIvey, ShiEstimates, HarnackLYH, LDistance & static audit =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (23 Lean libs) =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,35 +15,16 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 22 R26 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 23 R27 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27
 else
-  lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
-  lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
-  lean -o PoincareS6FreeProductR5.olean PoincareS6FreeProductR5.lean
-  lean -o PoincareA5PerfectR6.olean PoincareA5PerfectR6.lean
-  lean -o PoincareHamiltonReactionR7.olean PoincareHamiltonReactionR7.lean
-  lean -o PoincareNoZenoExtinctionR8.olean PoincareNoZenoExtinctionR8.lean
-  lean -o Poincare3DWeylPinchingR11.olean Poincare3DWeylPinchingR11.lean
-  lean -o PoincarePerelmanSolitonConeR12.olean PoincarePerelmanSolitonConeR12.lean
-  lean -o PoincareSurgeryNeckR13.olean PoincareSurgeryNeckR13.lean
-  lean -o PoincareReducedVolBridgeR14.olean PoincareReducedVolBridgeR14.lean
-  lean -o PoincarePrimeExtinctionR15.olean PoincarePrimeExtinctionR15.lean
-  lean -o PoincareKappaSolutionR16.olean PoincareKappaSolutionR16.lean
-  lean -o PoincareCanonicalNbhdR17.olean PoincareCanonicalNbhdR17.lean
-  lean -o PoincareGaussianDensityR18.olean PoincareGaussianDensityR18.lean
-  lean -o PoincareScalarMinSurgeryR19.olean PoincareScalarMinSurgeryR19.lean
-  lean -o PoincareSurgeryParamsR20.olean PoincareSurgeryParamsR20.lean
-  lean -o PoincareExtinctionBoundsR21.olean PoincareExtinctionBoundsR21.lean
-  lean -o PoincareConnectedSumR22.olean PoincareConnectedSumR22.lean
-  lean -o PoincareHamiltonIveyR23.olean PoincareHamiltonIveyR23.lean
-  lean -o PoincareShiEstimatesR24.olean PoincareShiEstimatesR24.lean
-  lean -o PoincareHarnackLYHR25.olean PoincareHarnackLYHR25.lean
-  lean -o PoincareLDistanceR26.olean PoincareLDistanceR26.lean
+  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27; do
+    LEAN_PATH="$DIR" lean -o "$f.olean" "$f.lean"
+  done
 fi
 
-echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 186/186 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -70,6 +51,9 @@ import PoincareHamiltonIveyR23
 import PoincareShiEstimatesR24
 import PoincareHarnackLYHR25
 import PoincareLDistanceR26
+import PoincareConnectedSumBridgeR27
+#print axioms PoincareControl.int_sq_nonneg
+#print axioms PoincareControl.int_sq_eq_zero_iff
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -78,17 +62,30 @@ import PoincareLDistanceR26
 #print axioms PoincareControl.im_d1_iff_aug_zero
 #print axioms PoincareControl.h1_trivial
 #print axioms PoincareControl.h2_trivial
+#print axioms PoincareControl.fundamentalCycle3_is_cycle
 #print axioms PoincareControl.ker_d3_iff_multiple_of_fundamental
 #print axioms PoincareControlR4.hamilton_step_monotone
 #print axioms PoincareControlR4.hamilton_lower_bound_preserved
 #print axioms PoincareControlR4.hamilton_discrete_comparison
 #print axioms PoincareControlR4.hamilton_unit_step_unbounded
 #print axioms PoincareControlR5.trivial_of_retraction_from_trivial
+#print axioms PoincareControlR5.ZGroup_not_trivial
 #print axioms PoincareControlR5.no_retraction_Z_from_trivial
+#print axioms PoincareControlR5.ZModGroup_not_trivial
 #print axioms PoincareControlR5.no_retraction_ZMod_from_trivial
 #print axioms PoincareControlR5.poincareHomologySphere_separates_H1_from_pi1
 #print axioms PoincareControlR5.poincare_s6_summand_collapse
+#print axioms PoincareControlR6.u1_inv_right
+#print axioms PoincareControlR6.v1_inv_right
+#print axioms PoincareControlR6.s5_is_commutator
+#print axioms PoincareControlR6.u2_inv_right
+#print axioms PoincareControlR6.v2_inv_right
+#print axioms PoincareControlR6.t5_is_commutator
+#print axioms PoincareControlR6.s5_ne_id5
+#print axioms PoincareControlR6.t5_ne_id5
 #print axioms PoincareControlR6.hom_kills_commutator
+#print axioms PoincareControlR6.hom_kills_s5
+#print axioms PoincareControlR6.hom_kills_t5
 #print axioms PoincareControlR6.hom_kills_A5_generated
 #print axioms PoincareControlR6.A5_nontrivial_and_perfect
 #print axioms PoincareControlR7.nonneg_curvature_cone_inward
@@ -97,6 +94,7 @@ import PoincareLDistanceR26
 #print axioms PoincareControlR7.gap_lam_nu_identity
 #print axioms PoincareControlR7.scalar_reaction_bridge_identity
 #print axioms PoincareControlR7.scalar_reaction_lower_bound
+#print axioms PoincareControlR8.volume_drop_with_growth_induction
 #print axioms PoincareControlR8.no_zeno_with_inter_surgery_growth
 #print axioms PoincareControlR8.colding_minicozzi_width_decay
 #print axioms PoincareControlR8.colding_minicozzi_finite_extinction
@@ -133,6 +131,8 @@ import PoincareLDistanceR26
 #print axioms PoincareControlR14.reduced_vol_antitone
 #print axioms PoincareControlR14.reduced_vol_antitone_le
 #print axioms PoincareControlR14.reduced_vol_surgery_avoidance
+#print axioms PoincareControlR14.reduced_vol_eps_surgery_bound
+#print axioms PoincareControlR14.reduced_vol_finite_budget_noncollapsing
 #print axioms PoincareControlR14.kappa_noncollapsing_from_reduced_vol
 #print axioms PoincareControlR14.dag_chain_sound
 #print axioms PoincareControlR14.allStagesVerified_iff
@@ -234,6 +234,10 @@ import PoincareLDistanceR26
 #print axioms PoincareControlR26.lbar_euclidean_equality
 #print axioms PoincareControlR26.lbar_shrinking_s3_equality
 #print axioms PoincareControlR26.jacobian_weighted_antitone
+#print axioms PoincareControlR27.free_product_retraction_kills_factors
+#print axioms PoincareControlR27.no_s2xs1_factor_when_pi1_trivial
+#print axioms PoincareControlR27.no_lens_factor_when_pi1_trivial
+#print axioms PoincareControlR27.noncircular_s6_collapse
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -243,9 +247,39 @@ else
 fi
 echo "$AXIOM_OUT"
 
-if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
-  echo "FAIL: Forbidden axiom detected!" >&2
-  exit 1
-fi
+python3 - "$AXIOM_OUT" "$TMP_AUDIT" << 'PYEOF'
+import re, sys
+out, audit_file = sys.argv[1], sys.argv[2]
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+expected = sum(1 for ln in open(audit_file, encoding="utf-8") if ln.startswith("#print axioms "))
 
-echo "== [CONTROL] PASS: All 22 Poincare Control Lean 4.36.0 bricks (R26, 164 theorems) verified cleanly =="
+bad = []
+checked = 0
+for line in out.splitlines():
+    if any(tok in line for tok in ("_native.", "Lean.reduceBool", "Lean.ofReduceBool", "sorryAx", "trustCompiler")):
+        bad.append(f"Forbidden token in line: {line}")
+    m = re.search(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
+    if m:
+        thm, ax_raw = m.group(1), m.group(2).strip()
+        axs = {a.strip() for a in ax_raw.split(",") if a.strip()}
+        extra = axs - ALLOWED
+        if extra:
+            bad.append(f"{thm}: non-standard axioms {sorted(extra)}")
+        checked += 1
+    elif "does not depend on any axioms" in line:
+        checked += 1
+
+if bad:
+    print("FAIL: STRICT AXIOM WHITELIST VIOLATION:", file=sys.stderr)
+    for b in bad:
+        print("  -", b, file=sys.stderr)
+    sys.exit(1)
+
+if checked != expected:
+    print(f"FAIL: Expected {expected} axiom-checked theorems, got {checked}", file=sys.stderr)
+    sys.exit(1)
+
+print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
+PYEOF
+
+echo "== [CONTROL] PASS: All 23 Poincare Control Lean 4.36.0 bricks (R27-hygiene-and-bridge, 186/186 theorems) verified cleanly =="
