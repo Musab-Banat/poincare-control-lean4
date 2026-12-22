@@ -1,37 +1,324 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-22-r15",
-  "timestamp": "2026-12-22T02:23:00+03:00",
+  "run_id": "poincare-control-2026-12-22-r28",
+  "timestamp": "2026-12-22T20:56:00+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
-  "ci_verified_commit_sha": "2ee54bd",
-  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/50924022815/job/157199547167",
-  "ci_status": "COMPILED & AXIOM-VERIFIED (CI #47 PASS — 11/11 Lean 4.36.0 libraries, 76/76 theorems, {propext, Classical.choice, Quot.sound} only)",
+  "ci_verified_commit_sha": "dac90d7",
+  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/51126990630",
+  "ci_status": "COMPILED & STRICT-WHITELIST AXIOM-VERIFIED (CI #90 PASS — 23/23 Lean 4.36.0 libraries, 186/186 theorems, {propext, Classical.choice, Quot.sound} ONLY, real cross-import R27->R5)",
   "parallel_subagent_tracks": [
-    "R14 Path A+B (verified CI #43): Perelman reduced volume Vtilde=1 on R^3 vs 2*sqrt(pi)*exp(-3/2)=0.7909758 on S^3(tau) + Kleiner-Lott §77-79 post-surgery kappa-noncollapsing + PoincareReducedVolBridgeR14.lean (8 theorems)",
-    "R15 Path A+B (verified CI #47): Colding-Minicozzi width ODE critical-exponent audit (alpha=3/4 vs alpha=1 vs alpha>1 threshold 4*pi*c/(alpha-1), SymPy+RK4) + Kneser-Milnor/Grushko prime collapse + PoincarePrimeExtinctionR15.lean (8 theorems)"
+    "R26 Path A (completed): Stage S2/S3 Perelman L-length, reduced distance l(q,tau_bar), auxiliary L_bar differential inequality dL_bar/dtau + Delta L_bar <= 2n, SymPy/NumPy verification on flat R^3 and shrinking S^3 (err <= 8.88e-16), and weighted Jacobian monotonicity for V_tilde",
+    "R26 Path B (verified CI #83): Standalone 22nd Lean 4.36.0 brick PoincareLDistanceR26.lean (8 theorems, 164 total theorems, pure Init-only, 11th consecutive first-try green CI)"
   ],
   "lean_bricks": [
-    {"file": "PoincareRicciBrick.lean", "lines": 292, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareODEComparisonR4.lean", "lines": 125, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareS6FreeProductR5.lean", "lines": 156, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareA5PerfectR6.lean", "lines": 142, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareHamiltonReactionR7.lean", "lines": 135, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareNoZenoExtinctionR8.lean", "lines": 99, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "Poincare3DWeylPinchingR11.lean", "lines": 150, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincarePerelmanSolitonConeR12.lean", "lines": 209, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareSurgeryNeckR13.lean", "lines": 149, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincareReducedVolBridgeR14.lean", "lines": 112, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0},
-    {"file": "PoincarePrimeExtinctionR15.lean", "lines": 96, "status": "COMPILED_CI47", "sorry": 0, "admit": 0, "native_decide": 0, "bv_decide": 0, "custom_axiom": 0}
+    {
+      "file": "PoincareRicciBrick.lean",
+      "lines": 292,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareODEComparisonR4.lean",
+      "lines": 125,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareS6FreeProductR5.lean",
+      "lines": 156,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareA5PerfectR6.lean",
+      "lines": 142,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareHamiltonReactionR7.lean",
+      "lines": 135,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareNoZenoExtinctionR8.lean",
+      "lines": 99,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "Poincare3DWeylPinchingR11.lean",
+      "lines": 150,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincarePerelmanSolitonConeR12.lean",
+      "lines": 209,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareSurgeryNeckR13.lean",
+      "lines": 149,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareReducedVolBridgeR14.lean",
+      "lines": 112,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincarePrimeExtinctionR15.lean",
+      "lines": 96,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareKappaSolutionR16.lean",
+      "lines": 138,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareCanonicalNbhdR17.lean",
+      "lines": 118,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareGaussianDensityR18.lean",
+      "lines": 91,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareScalarMinSurgeryR19.lean",
+      "lines": 70,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareSurgeryParamsR20.lean",
+      "lines": 96,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareExtinctionBoundsR21.lean",
+      "lines": 87,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareConnectedSumR22.lean",
+      "lines": 117,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareHamiltonIveyR23.lean",
+      "lines": 68,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareShiEstimatesR24.lean",
+      "lines": 69,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareHarnackLYHR25.lean",
+      "lines": 83,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    },
+    {
+      "file": "PoincareLDistanceR26.lean",
+      "lines": 70,
+      "status": "COMPILED_CI83",
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "custom_axiom": 0
+    }
   ],
   "strict_red_scale_score": {
     "policy": "2/5 while UNCOMPILED or CI failing; 3/5 after verified green CI for partial bricks; 4+/5 forbidden for partial reconstructions",
-    "R14_score": "3/5",
-    "R15_score": "3/5",
-    "self_caught_errors_count": 24,
-    "r14_r15_highlights": [
-      "Corrected shrinking S^3(tau) reduced-volume upper bound 2*sqrt(pi)*exp(-3/2) rounding from ~0.7911 to exact 0.790975823216498 (~0.7910 < 1)",
-      "Established sharp critical exponent alpha=1 in Colding-Minicozzi width ODE dW/dt = -4*pi + alpha/(t+c)*W (global extinction for alpha<=1 vs non-extinction threshold W_0 >= 4*pi*c/(alpha-1) for alpha>1)"
+    "R17_score": "3/5",
+    "R18_score": "3/5",
+    "self_caught_errors_count": 25,
+    "r18_highlights": [
+      "Milestone: Compiled 14th Lean 4.36.0 brick PoincareGaussianDensityR18.lean (8 theorems) on first try, reaching 100/100 verified theorems (CI #59 PASS @ 1e07751)",
+      "Verified 3D Euclidean Gaussian normalization, exact W-entropy scale invariance, and Bishop-Gromov volume ratio Phi(theta)=3(2*theta-sin(2*theta))/(4*theta^3) strictly decreasing to 3/(2*pi^2) ~ 0.151982 on S^3(r)",
+      "Documented why Bishop-Gromov yields only an upper volume bound (<= 4*pi/3) under Ric >= 0 while Perelman mu(g,tau)/W supplies the missing lower kappa-noncollapsing bound"
+    ],
+    "R19_score": "3/5",
+    "r19_highlights": [
+      "Compiled 15th Lean 4.36.0 brick PoincareScalarMinSurgeryR19.lean (8 theorems) on first try, reaching 108/108 verified theorems (CI #62 PASS @ c9a2394, 4th consecutive first-try green round)",
+      "Verified R_min(t) lower barrier ODE y'(t)=(2/3)y(t)^2, universal bound R_min(t) > -3/(2t), and normalized volume V_hat(t)=V(t)(t+c)^(-3/2) antitone on smooth intervals with strict drop across surgeries",
+      "Recorded 2 new Stage S4 dead-ends ([DEAD-END | S4-Rmin], [DEAD-END | S4-Vol]) bringing LEMMAS_VERIFIED.md to 108 theorems and 25 dead-ends"
+    ],
+    "R20_score": "3/5",
+    "r20_highlights": [
+      "Compiled 16th Lean 4.36.0 brick PoincareSurgeryParamsR20.lean (8 theorems) on first try, reaching 116/116 verified theorems (CI #65 PASS @ e993e1b, 5th consecutive first-try green round)",
+      "Verified 3-tier surgery parameter hierarchy 0 < h(t) << delta(t)*r(t) and explicit No-Zeno surgery count ceiling N(T) <= floor(V_max(T)/(c_0*h_min^3)) with SymPy/Decimal audit and zeta(3) Zeno counterexample",
+      "Recorded 2 new Stage S4 dead-ends ([DEAD-END | S4-Param], [DEAD-END | S4-Cutoff]) bringing LEMMAS_VERIFIED.md to 116 theorems and 27 dead-ends"
+    ],
+    "R21_score": "3/5",
+    "r21_highlights": [
+      "Compiled 17th Lean 4.36.0 brick PoincareExtinctionBoundsR21.lean (8 theorems) on first try, reaching 124/124 verified theorems (CI #68 PASS @ f5aa154, 6th consecutive first-try green round)",
+      "Self-caught error #25: Corrected two wrong Colding-Minicozzi arXiv IDs (math/0501325, math/0509647) to the true primary papers math/0308090 (JAMS 2005) and 0707.0108 (Geom. Topol. 12, 2008), plus verified Morgan-Tian §19.2 correction (arXiv:1512.00699)",
+      "Recorded 2 new Stage S5 dead-ends ([DEAD-END | S5-Sweep], [DEAD-END | S5-Ratio]) bringing LEMMAS_VERIFIED.md to 124 theorems and 29 dead-ends"
+    ],
+    "R22_score": "3/5",
+    "r22_highlights": [
+      "Compiled 18th Lean 4.36.0 brick PoincareConnectedSumR22.lean (8 theorems) on first try, reaching 132/132 verified theorems (CI #71 PASS @ c65413f, 7th consecutive first-try green round)",
+      "Verified Stage S6 topological reconstruction graph model across 5 concrete 3-manifolds (S^3, S^2 x S^1, L(5,1), S^3/I^*, (S^3/Z_2)#(S^2 x S^1)) and documented Smale (1959) vs Milnor (1956) smooth gluing boundary",
+      "Recorded 2 new Stage S6 dead-ends ([DEAD-END | S6-Glue], [DEAD-END | S6-NonSep]) bringing LEMMAS_VERIFIED.md to 132 theorems and 31 dead-ends"
+    ],
+    "R23_score": "3/5",
+    "r23_highlights": [
+      "Compiled 19th Lean 4.36.0 brick PoincareHamiltonIveyR23.lean (8 theorems) on first try, reaching 140/140 verified theorems (CI #74 PASS @ 042b342, 8th consecutive first-try green round)",
+      "Verified Hamilton-Ivey boundary convexity f''(X)=1/X>0, logarithmic blow-up decay phi(X,0)=0.040599 at X=10^12, and 3D-only Weyl-vanishing scope boundary vs n >= 4 (S^2(1) x H^2(-1))",
+      "Recorded 2 new Stage S1 dead-ends ([DEAD-END | S1-HI-4D], [DEAD-END | S1-HI-Rate]) bringing LEMMAS_VERIFIED.md to 140 theorems and 33 dead-ends"
+    ],
+    "R24_score": "3/5",
+    "r24_highlights": [
+      "20-Library Milestone: Compiled 20th Lean 4.36.0 brick PoincareShiEstimatesR24.lean (8 theorems) on first try, reaching 148/148 verified theorems (CI #77 PASS @ c5b9e0a, 9th consecutive first-try green round)",
+      "Verified Bernstein-Bando-Shi auxiliary damping threshold beta >= (1+c_1*K*t)/2 via SymPy and local scaling dominance (1/t at short times vs 1/r^2 on small balls) for K=1, m in {1,2,3}",
+      "Recorded 2 new Stage S2 dead-ends ([DEAD-END | S2-Shi-Global], [DEAD-END | S2-Shi-t0]) bringing LEMMAS_VERIFIED.md to 148 theorems and 35 dead-ends"
+    ],
+    "R25_score": "3/5",
+    "r25_highlights": [
+      "10th Consecutive First-Try Green Round: Compiled 21st Lean 4.36.0 brick PoincareHarnackLYHR25.lean (8 theorems) on first try, reaching 156/156 verified theorems (CI #80 PASS @ 7a0aa4c)",
+      "Verified Hamilton (1993) Trace Harnack quadratic minimization V*=-(1/2)Ric^(-1)(nabla R) and Perelman (2002, I §9 Cor. 9.3) exact Euclidean Gaussian identity tau*(2*Delta f - |nabla f|^2) + f - 3 = 0 via SymPy",
+      "Recorded 2 new Stage S2/S3 dead-ends ([DEAD-END | S2-Harnack-Neg], [DEAD-END | S2-Harnack-FiniteT]) bringing LEMMAS_VERIFIED.md to 156 theorems and 37 dead-ends"
+    ],
+    "R26_score": "3/5",
+    "r26_highlights": [
+      "11th Consecutive First-Try Green Round: Compiled 22nd Lean 4.36.0 brick PoincareLDistanceR26.lean (8 theorems) on first try, reaching 164/164 verified theorems (CI #83 PASS @ ec61d16)",
+      "Verified Perelman I §7 differential inequality dL_bar/dtau + Delta L_bar <= 2n (n=3 -> l_min <= 3/2) with exact SymPy/NumPy equality on flat R^3 (L_bar=|x|^2, V_tilde=1) and shrinking S^3 (L_bar=6*tau_bar, l=3/2) to machine precision (err <= 8.88e-16)",
+      "Recorded 2 new Stage S2/S3 dead-ends ([DEAD-END | S2-L-Sign], [DEAD-END | S2-L-Smooth]) bringing LEMMAS_VERIFIED.md to 164 theorems and 39 dead-ends"
+    ],
+    "R27_score": "3/5",
+    "policy_note": "Restored to 3/5 after CI #90 passed green on strict whitelist {propext, Classical.choice, Quot.sound} with 186/186 coverage and real cross-import R27->R5.",
+    "r27_batch1_commits": [
+      "846383f",
+      "97746e1",
+      "806a348"
+    ],
+    "r27_batch2_blocked": [
+      "PoincareHarnackLYHR25.lean",
+      "lakefile.toml",
+      "verify_poincare_lean.sh",
+      "LEMMAS_VERIFIED.md",
+      "dependency_dag.json",
+      "MANIFEST.sha256"
+    ],
+    "r27_commits": [
+      "846383f",
+      "97746e1",
+      "806a348",
+      "b18b6df",
+      "2b726a0",
+      "ea97ab8",
+      "6f19c23"
+    ],
+    "R28_score": "3/5",
+    "r28_highlights": [
+      "Step 7 mandatory pre-push static gate PASSED: 23 Lean files, 0 orphans, 0 banned tokens (comment-stripped), 186/186 #print axioms exact match, lean-toolchain v4.36.0, 51/51 MANIFEST.sha256 verified",
+      "Synced dependency_dag.json on GitHub (exp/poincare-control) from R9-ci7-verified to R27-hygiene-and-bridge (commit dac90d7)"
     ]
   }
 }
