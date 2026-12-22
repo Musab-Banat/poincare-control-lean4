@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.16.0"
+version = "0.17.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -16,7 +16,8 @@ defaultTargets = [
   "PoincareCanonicalNbhdR17",
   "PoincareGaussianDensityR18",
   "PoincareScalarMinSurgeryR19",
-  "PoincareSurgeryParamsR20"
+  "PoincareSurgeryParamsR20",
+  "PoincareExtinctionBoundsR21"
 ]
 
 [[lean_lib]]
@@ -82,3 +83,7 @@ roots = ["PoincareScalarMinSurgeryR19"]
 [[lean_lib]]
 name = "PoincareSurgeryParamsR20"
 roots = ["PoincareSurgeryParamsR20"]
+
+[[lean_lib]]
+name = "PoincareExtinctionBoundsR21"
+roots = ["PoincareExtinctionBoundsR21"]
