@@ -269,3 +269,22 @@
 - **`[DEAD-END | RT-OrphanLean]` رفع أي ملف `.lean` دون تسجيله في `lakefile.toml` و`verify_poincare_lean.sh`** ← مرفوض؛ يخلق ملفًا يتيمًا خارج فحص البناء والمسلمات ويكسر بوابة Step 7.
 - **`[DEAD-END | RT-IntOfNat-Omega]` استخدام `Int.ofNat` مع `omega` في الاستقراء من `Nat` إلى `Int`** ← مرفوض (تسبب بعطل CI #85 في R27)؛ البديل المعتمد هو `(k : Int)` مع `Int.natCast_succ` أو دالة مساعدة `private def natMul` مع `change` و`omega`.
 - **`[DEAD-END | RT-StackOnRedCI]` مراكمة التزامات جديدة فوق CI فاشل** ← مرفوض؛ يجب إصلاح أي فشل في CI والتحقق من عودته إلى الأخضر قبل دفع أي لبنة أو تحديث جديد.
+
+---
+
+## 5. تحديث الجسر العابر الثالث (`R30-s5-s6-bridge` — نهاية مسار بوانكاريه S5↔S6)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R30-s5-s6-bridge` (المبرهنات `#175–#178`؛ إجمالي 194 مبرهنة على 25 مكتبة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 175 | `PoincareControlR30.extinction_implies_pi3_nontrivial_and_finite_bound` | `{pi3_trivial : Prop} {W : Int} (htriv) (hpos) (u v g) {b1 b2} (hb) (h0) (hu) (hv) (T) (hT) : ¬ pi3_trivial ∧ u T ≤ 0` | `PoincareExtinctionS6BridgeR30.lean` | `PASS (CI #99)` | غير تافه (**استيراد عابر مزدوج `R21 + R27 → R5`**؛ يستدعي `sweepout_pos_requires_nontrivial_pi3` و`extinction_barrier_comparison` و`sharper_rate_earlier_extinction`) |
+| 176 | `PoincareControlR30.extinct_simply_connected_kills_handles_and_lenses` | `(u) (T) (hExt) {P} (hP) (d) (hHandleGivesZ) (hOrderGivesZMod) (hNoZero) : u T ≤ 0 ∧ d.handleCount = 0 ∧ (∀ n ∈ d.sphericalOrders, ¬(2 ≤ n) ∧ n ≠ 0)` | `PoincareExtinctionS6BridgeR30.lean` | `PASS (CI #99)` | غير تافه (**جسر فعلي S5→S6**؛ يستدعي `no_s2xs1_factor_when_pi1_trivial` و`no_lens_factor_when_pi1_trivial` عبر `R27 → R5`) |
+| 177 | `PoincareControlR30.s5_to_s6_poincare_endgame_collapse` | `(u v g) {b1 b2} (hb) (h0) (hu) (hv) (T) (hT) {P} (hP) (d) (hHandleGivesZ) (hOrderGivesZMod) (hNoZero) : u T ≤ 0 ∧ allSummandsAreS3 d` | `PoincareExtinctionS6BridgeR30.lean` | `PASS (CI #99)` | غير تافه (**جسر النهاية الكامل S5→S6**؛ يربط `R21` و`R27` و`R5` بسلسلة اعتمادية من خطوتين) |
+| 178 | `PoincareControlR30.colding_minicozzi_4pi_preserves_s6_collapse` | `{x T1 T2 : Int} (h1) (h2) {P} (hP) (d) (hHandleGivesZ) (hOrderGivesZMod) (hNoZero) : T1 ≤ 16 * T2 ∧ allSummandsAreS3 d` | `PoincareExtinctionS6BridgeR30.lean` | `PASS (CI #99)` | غير تافه (يربط قيد النسبة الرباعية $T_1 \le 16\,T_2$ في `R21` بانهيار `S6` غير الدائري في `R27`) |
+
+### ب. عوائق الجسر `S5↔S6` المرفوضة (`R30`)
+- **`[DEAD-END | S5-S6-Pi1OnlyOnce]` افتراض أن شرط $\pi_1(M)=1$ يُستخدم مرة واحدة فقط في نهاية `S6` لإسقاط عوامل $S^3/\Gamma_i$ ومقابض $S^2	imes S^1$** ← مرفوض؛ الشرط ضروري أيضًا داخل `S5` لضمان مسح غير تافه ($W_0 > 0$ مع $\pi_3(M) 
+eq 0$ أو مسح حلقات Perelman III) يدفع الفناء في زمن محدود.
+- **`[DEAD-END | S5-S6-AsphericalExtinct]` محاولة تطبيق جسر الفناء `S5→S6` على المتشعبات ثلاثية الأبعاد اللاكروية المغلقة ($T^3$، $H^3/\Gamma$) لتجاوز تفكيك Thurston وانهيار Perelman II §7.4** ← مرفوض؛ انعدام $\pi_3(M)=0$ يُلغي المسح غير التافه ويستمر تدفق ريتشي لكل $t \in [0,\infty)$ ($g_{T^3}(t)=g_0$، و$g_{H^3/\Gamma}(t)=(1+4t)g_0$).

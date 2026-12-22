@@ -2,7 +2,7 @@
   "tag": "[CONTROL]",
   "problem": "Poincaré Conjecture (3D, solved by Perelman 2002-2003)",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
-  "revision": "R29-s4-s2-bridge",
+  "revision": "R30-s5-s6-bridge",
   "poincare_only_shortcut": "Colding-Minicozzi (2005/2008) and Perelman III bypass Thurston thick-thin long-time decomposition and Perelman II Theorem 7.4 collapsing completely via finite-time extinction.",
   "stages": [
     {
@@ -127,7 +127,8 @@
       ],
       "lean_bricks_verified": [
         "PoincarePrimeExtinctionR15.lean (8 thms)",
-        "PoincareExtinctionBoundsR21.lean (8 thms)"
+        "PoincareExtinctionBoundsR21.lean (8 thms)",
+        "PoincareExtinctionS6BridgeR30.lean (4 thms — REAL 2-hop cross-import of R21 + R27 -> R5)"
       ],
       "remaining_analytic_gap": "Birkhoff/harmonic replacement existence of good sweepouts and surgery-crossing width monotonicity.",
       "primary_references": [
@@ -152,7 +153,8 @@
         "PoincareS6FreeProductR5.lean (7 thms)",
         "PoincareA5PerfectR6.lean (13 thms)",
         "PoincareConnectedSumR22.lean (8 thms — marked definitional helper)",
-        "PoincareConnectedSumBridgeR27.lean (4 thms — REAL cross-import of PoincareS6FreeProductR5 breaking circularity)"
+        "PoincareConnectedSumBridgeR27.lean (4 thms — REAL cross-import of PoincareS6FreeProductR5 breaking circularity)",
+        "PoincareExtinctionS6BridgeR30.lean (4 thms — REAL 2-hop cross-import of R21 + R27 -> R5)"
       ],
       "remaining_analytic_gap": "Topological Seifert-van Kampen for connected sums and smooth surgery reversal reconstructing M ≅_diff S^3.",
       "primary_references": [
