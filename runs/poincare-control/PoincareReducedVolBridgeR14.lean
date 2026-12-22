@@ -51,6 +51,42 @@ theorem reduced_vol_surgery_avoidance
     exact hk
   exact reduced_vol_antitone V hmono
 
+/-- R27: Non-zero surgery error budget replacement for `err k = 0`.
+    If each surgery introduces at most `eps` upward error, cumulative drift after
+    `k` steps is bounded by `k * eps`. -/
+theorem reduced_vol_eps_surgery_bound
+    (V err : Nat → Int)
+    (eps : Int)
+    (hstep : ∀ k, V (k + 1) ≤ V k + err k)
+    (herr : ∀ k, err k ≤ eps) :
+    ∀ k, V k ≤ V 0 + Int.ofNat k * eps := by
+  intro k
+  induction k with
+  | zero =>
+    have h0 : V 0 ≤ V 0 + Int.ofNat 0 * eps := by
+      change V 0 ≤ V 0 + 0 * eps
+      rw [Int.zero_mul, Int.add_zero]
+      exact Int.le_refl (V 0)
+    exact h0
+  | succ k ih =>
+    have hs : V (k + 1) ≤ V k + eps := Int.le_trans (hstep k) (by
+      have he := herr k
+      omega)
+    have hsucc : Int.ofNat (k + 1) * eps = Int.ofNat k * eps + eps := by
+      have hcast : Int.ofNat (k + 1) = Int.ofNat k + 1 := by omega
+      rw [hcast, Int.add_mul, Int.one_mul]
+    rw [hsucc]
+    omega
+
+/-- R27: Finite total error budget preserves a uniform upper/noncollapsing envelope. -/
+theorem reduced_vol_finite_budget_noncollapsing
+    {V0 Vk N eps budget : Int}
+    (hbound : Vk ≤ V0 + N * eps)
+    (hbudget : N * eps ≤ budget) :
+    Vk ≤ V0 + budget := by
+  omega
+
+
 theorem kappa_noncollapsing_from_reduced_vol
     (vol r3 kappa Vtilde : Int)
     (hr3 : 0 ≤ r3)
