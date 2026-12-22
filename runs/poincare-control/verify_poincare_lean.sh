@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R17)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R18)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,9 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 13 R17 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 14 R18 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
@@ -32,6 +32,7 @@ else
   lean -o PoincarePrimeExtinctionR15.olean PoincarePrimeExtinctionR15.lean
   lean -o PoincareKappaSolutionR16.olean PoincareKappaSolutionR16.lean
   lean -o PoincareCanonicalNbhdR17.olean PoincareCanonicalNbhdR17.lean
+  lean -o PoincareGaussianDensityR18.olean PoincareGaussianDensityR18.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
@@ -52,6 +53,7 @@ import PoincareReducedVolBridgeR14
 import PoincarePrimeExtinctionR15
 import PoincareKappaSolutionR16
 import PoincareCanonicalNbhdR17
+import PoincareGaussianDensityR18
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -144,6 +146,14 @@ import PoincareCanonicalNbhdR17
 #print axioms PoincareControlR17.neck_radius_scale_invariant
 #print axioms PoincareControlR17.grad_bound_scale_invariant
 #print axioms PoincareControlR17.dt_bound_scale_invariant
+#print axioms PoincareControlR18.w_integrand_scale_invariant
+#print axioms PoincareControlR18.mu_monotone_nondecreasing
+#print axioms PoincareControlR18.mu_monotone_le
+#print axioms PoincareControlR18.volume_ratio_two_sided_bracket
+#print axioms PoincareControlR18.volume_ratio_kappa_le_omega
+#print axioms PoincareControlR18.bishop_gromov_ratio_antitone
+#print axioms PoincareControlR18.kappa_lower_bound_preserved_by_mu
+#print axioms PoincareControlR18.noncollapsing_3d_scale_invariant
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -158,4 +168,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 13 Poincare Control Lean 4.36.0 bricks (R17, 92 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 14 Poincare Control Lean 4.36.0 bricks (R18, 100 theorems) verified cleanly =="
