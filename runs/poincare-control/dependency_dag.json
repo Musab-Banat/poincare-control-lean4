@@ -2,7 +2,7 @@
   "tag": "[CONTROL]",
   "problem": "Poincaré Conjecture (3D, solved by Perelman 2002-2003)",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
-  "revision": "R9-ci7-verified",
+  "revision": "R27-hygiene-and-bridge",
   "poincare_only_shortcut": "Colding-Minicozzi (2005/2008) and Perelman III bypass Thurston thick-thin long-time decomposition and Perelman II Theorem 7.4 collapsing completely via finite-time extinction.",
   "stages": [
     {
@@ -10,47 +10,46 @@
       "name": "Short-time existence & uniqueness of Ricci flow",
       "arabic_name": "وجود وتفرّد تدفق Ricci قصير المدى",
       "inputs": [
-        "Smooth closed connected simply-connected Riemannian 3-manifold (M^3, g_0) (starting from a purely topological 3-manifold requires Moise 1952 + Munkres/Bing to equip M with a unique smooth structure; this fails in dim 4/7)"
+        "Smooth closed connected simply-connected Riemannian 3-manifold (M^3, g_0) (Moise 1952 + Munkres/Bing in dim 3)"
       ],
       "outputs": [
         "Unique smooth solution g(t) to ∂g/∂t = -2 Ric(g(t)) on [0, T_max) with T_max > 0",
         "Blow-up criterion: if T_max < ∞ then sup_M |Rm(·, t)| → ∞ as t ↗ T_max",
-        "Hamilton-Ivey pinching estimate in dim 3: negative sectional curvatures are dwarfed by positive scalar curvature"
+        "Hamilton-Ivey pinching estimate in dim 3"
       ],
-      "lean_bricks_verified_ci7": [
-        "PoincareRicciBrick.lean (ric_traceless_identity, ric_norm_sq_ge_third_R_sq, ric_equality_iff_einstein)",
-        "PoincareODEComparisonR4.lean (hamilton_step_monotone, hamilton_lower_bound_preserved, hamilton_discrete_comparison, hamilton_unit_step_unbounded)",
-        "PoincareHamiltonReactionR7.lean (nonneg_curvature_cone_inward, ricci_nonneg_ordered_inward, scalar_reaction_bridge_identity, scalar_reaction_lower_bound)"
+      "lean_bricks_verified": [
+        "PoincareRicciBrick.lean (12 thms)",
+        "PoincareODEComparisonR4.lean (4 thms)",
+        "PoincareHamiltonReactionR7.lean (6 thms)",
+        "Poincare3DWeylPinchingR11.lean (12 thms)",
+        "PoincareHamiltonIveyR23.lean (8 thms; R27 removed dead _hK)"
       ],
       "remaining_analytic_gap": "DeTurck parabolic PDE short-time existence/uniqueness and Hamilton's 3D tensor maximum principle.",
-      "primary_references": [
-        "Hamilton (1982, 1995)",
-        "DeTurck (1983)",
-        "Moise (1952) & Munkres (1960)",
-        "Kleiner-Lott (2008)"
-      ],
-      "necessity": "Provides the geometric evolution PDE and ensures finite-time failure of smoothness is strictly curvature blow-up, with 3D pinching forcing blow-up limits to have Rm ≥ 0."
+      "primary_references": ["Hamilton (1982, 1995)", "DeTurck (1983)", "Moise (1952) & Munkres (1960)", "Kleiner-Lott (2008)"]
     },
     {
       "id": "S2",
-      "name": "W-entropy monotonicity & κ-noncollapsing",
-      "arabic_name": "رتابة إنتروبيا W وعدم الانهيار κ-noncollapsing",
+      "name": "W-entropy monotonicity, Shi estimates, Harnack, L-distance & κ-noncollapsing",
+      "arabic_name": "رتابة إنتروبيا W وتقديرات شي وهارناك والمسافة المختزلة وعدم الانهيار",
       "inputs": [
         "Smooth Ricci flow g(t) on [0, T) with T < ∞",
-        "Perelman's W-functional W(g, f, τ) and reduced volume Ṽ(τ)"
+        "Perelman's W-functional W(g, f, τ), L-distance, and reduced volume Ṽ(τ)"
       ],
       "outputs": [
-        "Monotonicity of μ(g(t), τ(t)) and reduced volume Ṽ(τ)",
-        "Local κ-noncollapsing theorem: if |Rm| ≤ r^-2 on B(x, r) with r ≤ ρ, then Vol(B(x, r)) ≥ κ r^3"
+        "Monotonicity of μ(g(t), τ(t)), W-entropy, and reduced volume Ṽ(τ)",
+        "Shi local/global derivative estimates, Hamilton/Perelman Harnack, L-distance barrier inequality",
+        "Local κ-noncollapsing theorem"
       ],
-      "lean_bricks_verified_ci7": [],
-      "remaining_analytic_gap": "Log-Sobolev / W-entropy monotonicity PDE derivation and reduced-distance L-geodesic analysis.",
-      "primary_references": [
-        "Perelman I (arXiv:math/0211159), Sections 3-4 & 7",
-        "Kleiner-Lott (2008), Sections 7-13",
-        "Morgan-Tian (2007), Ch. 6-8"
+      "lean_bricks_verified": [
+        "PoincarePerelmanSolitonConeR12.lean (8 thms)",
+        "PoincareReducedVolBridgeR14.lean (10 thms; R27 added non-zero eps surgery error budget)",
+        "PoincareGaussianDensityR18.lean (8 thms)",
+        "PoincareShiEstimatesR24.lean (8 thms)",
+        "PoincareHarnackLYHR25.lean (8 thms; R27 removed dead _dt/_hdt)",
+        "PoincareLDistanceR26.lean (8 thms)"
       ],
-      "necessity": "Guarantees a uniform injectivity radius lower bound under parabolic rescaling, enabling Hamilton compactness and ruling out collapsed solitons like the cigar soliton."
+      "remaining_analytic_gap": "PDE derivations of W-entropy, Shi maximum principle, Harnack, and L-geodesic cut-locus barrier analysis.",
+      "primary_references": ["Perelman I (arXiv:math/0211159)", "Hamilton (1993 JDG 37)", "Shi (1989 JDG 30)", "Kleiner-Lott (2008)"]
     },
     {
       "id": "S3",
@@ -62,16 +61,14 @@
       ],
       "outputs": [
         "Compactness & qualitative classification of 3D κ-solutions",
-        "Canonical Neighborhood Theorem: every high-curvature point has a rescaled neighborhood ε-close to S^3/Γ, an ε-neck, or a capped ε-neck"
+        "Canonical Neighborhood Theorem: ε-close to S^3/Γ, ε-neck, or capped ε-neck"
       ],
-      "lean_bricks_verified_ci7": [],
+      "lean_bricks_verified": [
+        "PoincareKappaSolutionR16.lean (8 thms)",
+        "PoincareCanonicalNbhdR17.lean (8 thms)"
+      ],
       "remaining_analytic_gap": "Cheeger-Gromov compactness for Ricci flows and qualitative classification of ancient 3D κ-solutions.",
-      "primary_references": [
-        "Perelman I (§11-12), Perelman II (§1)",
-        "Kleiner-Lott (§38-52)",
-        "Morgan-Tian (Ch. 9-12)"
-      ],
-      "necessity": "Gives a complete geometric anatomy of high-curvature regions right before a singularity, making topological surgery well-defined."
+      "primary_references": ["Perelman I (§11-12)", "Perelman II (§1)", "Kleiner-Lott (§38-52)", "Morgan-Tian (Ch. 9-12)"]
     },
     {
       "id": "S4",
@@ -80,73 +77,60 @@
       "inputs": [
         "Canonical Neighborhood Theorem at singular time T_k",
         "Standard solution (capped cylinder) for metric gluing",
-        "Non-increasing piecewise-constant surgery parameter functions r(t), δ(t) > 0 chosen inductively on time slabs so κ(t) > 0 does not degenerate"
+        "Non-increasing piecewise-constant surgery parameter hierarchy 0 < h(t) << δ(t)*r(t)"
       ],
       "outputs": [
-        "Well-defined Ricci flow with surgery defined for all t ≥ 0 (or until extinction)",
-        "Preservation of Hamilton-Ivey pinching, κ-noncollapsing (via L-geodesic avoidance of surgery caps), and canonical neighborhoods across surgeries",
-        "Discreteness of surgery times: finite volume drop ≥ c h_min(T)^3 per surgery prevents Zeno accumulation on any [0, T]"
+        "Well-defined Ricci flow with surgery until extinction",
+        "Universal R_min(t) lower barrier, normalized volume V̂(t) monotonicity, finite surgery count N(T)"
       ],
-      "lean_bricks_verified_ci7": [
-        "PoincareNoZenoExtinctionR8.lean (volume_drop_with_growth_induction, no_zeno_with_inter_surgery_growth)"
+      "lean_bricks_verified": [
+        "PoincareNoZenoExtinctionR8.lean (5 thms)",
+        "PoincareSurgeryNeckR13.lean (9 thms)",
+        "PoincareScalarMinSurgeryR19.lean (8 thms)",
+        "PoincareSurgeryParamsR20.lean (8 thms)"
       ],
-      "remaining_analytic_gap": "Non-circular inductive choice of (r(t), δ(t), κ(t)), L-geodesic cap avoidance (Kleiner-Lott §67-80; Morgan-Tian Ch. 13-17), and geometric proof of ε = c h_min(T)^3 > 0.",
-      "primary_references": [
-        "Perelman II (arXiv:math/0303109), Sections 4-5",
-        "Kleiner-Lott (2008), Sections 67-80",
-        "Morgan-Tian (2007), Ch. 13-17"
-      ],
-      "necessity": "Allows the flow to continue past neck-pinch singularities without losing geometric control or accumulating infinitely many surgeries."
+      "remaining_analytic_gap": "Non-circular inductive choice of (r(t), δ(t), κ(t)) and L-geodesic cap avoidance.",
+      "primary_references": ["Perelman II (arXiv:math/0303109)", "Kleiner-Lott (2008, §§67-80)", "Morgan-Tian (2007, Ch. 13-17)"]
     },
     {
       "id": "S5",
-      "name": "Finite-time extinction via Colding-Minicozzi shortcut (bypassing Perelman II Thm 7.4)",
-      "arabic_name": "الانقراض في الزمن المنتهي عبر اختصار Colding–Minicozzi (متجاوزًا Thm 7.4)",
+      "name": "Finite-time extinction via Colding-Minicozzi shortcut",
+      "arabic_name": "الانقراض في الزمن المنتهي عبر اختصار Colding–Minicozzi",
       "inputs": [
-        "Ricci flow with surgery on closed orientable prime non-aspherical 3-manifold M^3 (for homotopy 3-spheres, π_1(M)=1 ⇒ π_3(M)≅Z ≠ 0)",
-        "Colding-Minicozzi min-max 2-sphere sweepout width W(g(t)) via Birkhoff/harmonic replacement (alternative to Perelman III minimal-disk / Altschuler-Grayson curve shortening)"
+        "Ricci flow with surgery on closed orientable prime non-aspherical 3-manifold M^3",
+        "Colding-Minicozzi min-max 2-sphere sweepout width W(g(t))"
       ],
       "outputs": [
-        "Differential inequality d^+W/dt ≤ -4π + (3 / (4(t + C))) W(g(t)) with C = 3 / (2 |R_min(0)|) when R_min(0) < 0 (-4π from Gauss-Bonnet; 3/(4(t+C)) from R_min(t) ≥ -3/(2(t+C)))",
-        "Preservation of the width inequality across surgeries (positive scalar curvature on surgery regions, no upward width jump)",
+        "d^+W/dt ≤ -4π + (3/(4(t+C))) W(g(t)) (-4π from Gauss-Bonnet χ(S^2)=2)",
         "Complete extinction in finite time T_ext < ∞"
       ],
-      "lean_bricks_verified_ci7": [
-        "PoincareNoZenoExtinctionR8.lean (colding_minicozzi_width_decay, colding_minicozzi_finite_extinction, colding_minicozzi_extinction_by_bound)"
+      "lean_bricks_verified": [
+        "PoincarePrimeExtinctionR15.lean (8 thms)",
+        "PoincareExtinctionBoundsR21.lean (8 thms)"
       ],
-      "remaining_analytic_gap": "Birkhoff/harmonic replacement existence of good sweepouts, Gauss-Bonnet area-variation bound, and surgery-crossing width monotonicity.",
-      "primary_references": [
-        "Perelman III (arXiv:math/0307245)",
-        "Colding-Minicozzi (2005; Geometry & Topology 12 (2008), arXiv:0707.0108)",
-        "Morgan-Tian (2007), Ch. 18"
-      ],
-      "necessity": "Bypasses Thurston's thick-thin long-time geometrization analysis and Perelman II Theorem 7.4 completely, proving finite-time extinction directly."
+      "remaining_analytic_gap": "Birkhoff/harmonic replacement existence of good sweepouts and surgery-crossing width monotonicity.",
+      "primary_references": ["Perelman III (arXiv:math/0307245)", "Colding-Minicozzi (2005 math/0308090; 2008 0707.0108)", "Morgan-Tian (2015 erratum 1512.00699)"]
     },
     {
       "id": "S6",
       "name": "Topological reconstruction & diffeomorphism to S^3",
       "arabic_name": "إعادة البناء الطوبولوجي واستنتاج التشاكل التفاضلي مع S^3",
       "inputs": [
-        "Finite sequence of surgeries on [0, T_ext] ending in the empty manifold",
-        "π_1(M) = 1 (strictly stronger than H_*(M) ≅ H_*(S^3); rules out S^2×S^1, L(p,q), and Poincaré homology sphere S^3/I*)"
+        "Finite sequence of surgeries ending in the empty manifold",
+        "π_1(M) = 1 (strictly stronger than H_*(M) ≅ H_*(S^3))"
       ],
       "outputs": [
-        "Connected-sum decomposition M ≅ S^3/Γ_1 # ... # S^3/Γ_m # (S^2 × S^1)^#k",
-        "By Seifert-van Kampen, π_1(M) = Γ_1 * ... * Γ_m * F_k = 1 ⇒ every Γ_i = 1 and k = 0",
-        "Therefore M ≅_diff S^3 (upgrading cheap homotopy equivalence M ≃ S^3 to true diffeomorphism/homeomorphism)"
+        "Connected-sum decomposition collapse via Seifert-van Kampen free-product retractions",
+        "M ≅_diff S^3 (Smale 1959 π_0(Diff^+(S^2))=1)"
       ],
-      "lean_bricks_verified_ci7": [
-        "PoincareRicciBrick.lean (im_d1_iff_aug_zero, h1_trivial, h2_trivial, ker_d3_iff_multiple_of_fundamental)",
-        "PoincareS6FreeProductR5.lean (no_retraction_Z_from_trivial, no_retraction_ZMod_from_trivial, poincareHomologySphere_separates_H1_from_pi1, poincare_s6_summand_collapse)",
-        "PoincareA5PerfectR6.lean (hom_kills_commutator, hom_kills_A5_generated, A5_nontrivial_and_perfect)"
+      "lean_bricks_verified": [
+        "PoincareS6FreeProductR5.lean (7 thms)",
+        "PoincareA5PerfectR6.lean (13 thms)",
+        "PoincareConnectedSumR22.lean (8 thms — marked definitional helper)",
+        "PoincareConnectedSumBridgeR27.lean (4 thms — REAL cross-import of PoincareS6FreeProductR5 breaking circularity)"
       ],
       "remaining_analytic_gap": "Topological Seifert-van Kampen for connected sums and smooth surgery reversal reconstructing M ≅_diff S^3.",
-      "primary_references": [
-        "Perelman II & III",
-        "Milnor (1962)",
-        "Morgan-Tian (2007), Ch. 18-19"
-      ],
-      "necessity": "Reverses the finite sequence of surgeries to deduce M ≅ S^3."
+      "primary_references": ["Perelman II & III", "Milnor (1962)", "Smale (1959)", "Morgan-Tian (2007, Ch. 18-19)"]
     }
   ]
 }
