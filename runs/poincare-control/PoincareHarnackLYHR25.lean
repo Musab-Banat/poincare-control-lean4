@@ -33,8 +33,7 @@ theorem harnack_monotone_in_ric
 
 /-- 4. عدم تناقص الانحناء العددي المنفصل عندما يكون `0 ≤ R2 - R1`. -/
 theorem harnack_discrete_scalar_nondecreasing
-    {R1 R2 _dt : Int}
-    (_hdt : 0 ≤ _dt)
+    {R1 R2 : Int}
     (hRt : 0 ≤ R2 - R1) :
     R1 ≤ R2 := by
   omega
