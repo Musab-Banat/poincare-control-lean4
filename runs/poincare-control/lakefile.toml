@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.23.0"
+version = "0.24.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -23,7 +23,8 @@ defaultTargets = [
   "PoincareShiEstimatesR24",
   "PoincareHarnackLYHR25",
   "PoincareLDistanceR26",
-  "PoincareConnectedSumBridgeR27"
+  "PoincareConnectedSumBridgeR27",
+  "PoincareSurgeryBudgetBridgeR29"
 ]
 
 [[lean_lib]]
@@ -111,3 +112,7 @@ roots = ["PoincareLDistanceR26"]
 [[lean_lib]]
 name = "PoincareConnectedSumBridgeR27"
 roots = ["PoincareConnectedSumBridgeR27"]
+
+[[lean_lib]]
+name = "PoincareSurgeryBudgetBridgeR29"
+roots = ["PoincareSurgeryBudgetBridgeR29"]
