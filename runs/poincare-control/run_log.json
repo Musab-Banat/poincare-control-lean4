@@ -1,11 +1,11 @@
 {
   "tag": "[CONTROL]",
-  "run_id": "poincare-control-2026-12-22-r28",
+  "run_id": "poincare-control-2026-12-22-r29",
   "timestamp": "2026-12-22T20:56:00+03:00",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
   "branch": "exp/poincare-control",
   "ci_verified_commit_sha": "dac90d7",
-  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/51126990630",
+  "ci_run_url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/51156269076",
   "ci_status": "COMPILED & STRICT-WHITELIST AXIOM-VERIFIED (CI #90 PASS — 23/23 Lean 4.36.0 libraries, 186/186 theorems, {propext, Classical.choice, Quot.sound} ONLY, real cross-import R27->R5)",
   "parallel_subagent_tracks": [
     "R26 Path A (completed): Stage S2/S3 Perelman L-length, reduced distance l(q,tau_bar), auxiliary L_bar differential inequality dL_bar/dtau + Delta L_bar <= 2n, SymPy/NumPy verification on flat R^3 and shrinking S^3 (err <= 8.88e-16), and weighted Jacobian monotonicity for V_tilde",
@@ -319,6 +319,22 @@
     "r28_highlights": [
       "Step 7 mandatory pre-push static gate PASSED: 23 Lean files, 0 orphans, 0 banned tokens (comment-stripped), 186/186 #print axioms exact match, lean-toolchain v4.36.0, 51/51 MANIFEST.sha256 verified",
       "Synced dependency_dag.json on GitHub (exp/poincare-control) from R9-ci7-verified to R27-hygiene-and-bridge (commit dac90d7)"
+    ]
+  },
+  "commit_sha": "c9be6a0",
+  "ci_run_number": 95,
+  "self_caught_errors_count": 25,
+  "notes": {
+    "R29_score": "3/5",
+    "r29_commits": [
+      "224305a",
+      "a7e304c",
+      "c9be6a0"
+    ],
+    "r29_highlights": [
+      "Added 24th Lean 4.36.0 brick PoincareSurgeryBudgetBridgeR29.lean (2nd real cross-module bridge, double cross-import of R14 + R20, 4 theorems, 0 dead hypotheses) -> CI #95 PASS @ c9be6a0",
+      "Strict whitelist CI #95 PASSED: 24/24 libraries, 190/190 #print axioms exact match on {propext, Classical.choice, Quot.sound}",
+      "Audited S4<->S2 non-circular inductive coupling (Perelman II §5, Kleiner-Lott §§67-80) with SymPy/NumPy stress-test and recorded 2 new dead-ends ([DEAD-END | S4-S2-Circular], [DEAD-END | S4-S2-UnboundedEps])"
     ]
   }
 }

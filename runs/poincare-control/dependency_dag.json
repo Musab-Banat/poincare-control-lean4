@@ -2,7 +2,7 @@
   "tag": "[CONTROL]",
   "problem": "Poincaré Conjecture (3D, solved by Perelman 2002-2003)",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
-  "revision": "R27-hygiene-and-bridge",
+  "revision": "R29-s4-s2-bridge",
   "poincare_only_shortcut": "Colding-Minicozzi (2005/2008) and Perelman III bypass Thurston thick-thin long-time decomposition and Perelman II Theorem 7.4 collapsing completely via finite-time extinction.",
   "stages": [
     {
@@ -25,7 +25,12 @@
         "PoincareHamiltonIveyR23.lean (8 thms; R27 removed dead _hK)"
       ],
       "remaining_analytic_gap": "DeTurck parabolic PDE short-time existence/uniqueness and Hamilton's 3D tensor maximum principle.",
-      "primary_references": ["Hamilton (1982, 1995)", "DeTurck (1983)", "Moise (1952) & Munkres (1960)", "Kleiner-Lott (2008)"]
+      "primary_references": [
+        "Hamilton (1982, 1995)",
+        "DeTurck (1983)",
+        "Moise (1952) & Munkres (1960)",
+        "Kleiner-Lott (2008)"
+      ]
     },
     {
       "id": "S2",
@@ -46,10 +51,16 @@
         "PoincareGaussianDensityR18.lean (8 thms)",
         "PoincareShiEstimatesR24.lean (8 thms)",
         "PoincareHarnackLYHR25.lean (8 thms; R27 removed dead _dt/_hdt)",
-        "PoincareLDistanceR26.lean (8 thms)"
+        "PoincareLDistanceR26.lean (8 thms)",
+        "PoincareSurgeryBudgetBridgeR29.lean (4 thms — REAL double cross-import of R14 + R20)"
       ],
       "remaining_analytic_gap": "PDE derivations of W-entropy, Shi maximum principle, Harnack, and L-geodesic cut-locus barrier analysis.",
-      "primary_references": ["Perelman I (arXiv:math/0211159)", "Hamilton (1993 JDG 37)", "Shi (1989 JDG 30)", "Kleiner-Lott (2008)"]
+      "primary_references": [
+        "Perelman I (arXiv:math/0211159)",
+        "Hamilton (1993 JDG 37)",
+        "Shi (1989 JDG 30)",
+        "Kleiner-Lott (2008)"
+      ]
     },
     {
       "id": "S3",
@@ -68,7 +79,12 @@
         "PoincareCanonicalNbhdR17.lean (8 thms)"
       ],
       "remaining_analytic_gap": "Cheeger-Gromov compactness for Ricci flows and qualitative classification of ancient 3D κ-solutions.",
-      "primary_references": ["Perelman I (§11-12)", "Perelman II (§1)", "Kleiner-Lott (§38-52)", "Morgan-Tian (Ch. 9-12)"]
+      "primary_references": [
+        "Perelman I (§11-12)",
+        "Perelman II (§1)",
+        "Kleiner-Lott (§38-52)",
+        "Morgan-Tian (Ch. 9-12)"
+      ]
     },
     {
       "id": "S4",
@@ -87,10 +103,15 @@
         "PoincareNoZenoExtinctionR8.lean (5 thms)",
         "PoincareSurgeryNeckR13.lean (9 thms)",
         "PoincareScalarMinSurgeryR19.lean (8 thms)",
-        "PoincareSurgeryParamsR20.lean (8 thms)"
+        "PoincareSurgeryParamsR20.lean (8 thms)",
+        "PoincareSurgeryBudgetBridgeR29.lean (4 thms — REAL double cross-import of R14 + R20)"
       ],
       "remaining_analytic_gap": "Non-circular inductive choice of (r(t), δ(t), κ(t)) and L-geodesic cap avoidance.",
-      "primary_references": ["Perelman II (arXiv:math/0303109)", "Kleiner-Lott (2008, §§67-80)", "Morgan-Tian (2007, Ch. 13-17)"]
+      "primary_references": [
+        "Perelman II (arXiv:math/0303109)",
+        "Kleiner-Lott (2008, §§67-80)",
+        "Morgan-Tian (2007, Ch. 13-17)"
+      ]
     },
     {
       "id": "S5",
@@ -109,7 +130,11 @@
         "PoincareExtinctionBoundsR21.lean (8 thms)"
       ],
       "remaining_analytic_gap": "Birkhoff/harmonic replacement existence of good sweepouts and surgery-crossing width monotonicity.",
-      "primary_references": ["Perelman III (arXiv:math/0307245)", "Colding-Minicozzi (2005 math/0308090; 2008 0707.0108)", "Morgan-Tian (2015 erratum 1512.00699)"]
+      "primary_references": [
+        "Perelman III (arXiv:math/0307245)",
+        "Colding-Minicozzi (2005 math/0308090; 2008 0707.0108)",
+        "Morgan-Tian (2015 erratum 1512.00699)"
+      ]
     },
     {
       "id": "S6",
@@ -130,7 +155,12 @@
         "PoincareConnectedSumBridgeR27.lean (4 thms — REAL cross-import of PoincareS6FreeProductR5 breaking circularity)"
       ],
       "remaining_analytic_gap": "Topological Seifert-van Kampen for connected sums and smooth surgery reversal reconstructing M ≅_diff S^3.",
-      "primary_references": ["Perelman II & III", "Milnor (1962)", "Smale (1959)", "Morgan-Tian (2007, Ch. 18-19)"]
+      "primary_references": [
+        "Perelman II & III",
+        "Milnor (1962)",
+        "Smale (1959)",
+        "Morgan-Tian (2007, Ch. 18-19)"
+      ]
     }
   ]
 }

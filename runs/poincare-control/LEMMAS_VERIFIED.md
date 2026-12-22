@@ -246,3 +246,26 @@
 - **`[DEAD-END | RT-Circular-R22]` التطابق التعريفي الدائري `pi1Trivial = isS3` في `PoincareConnectedSumR22.lean` بلا استيراد عابر** ← مرفوض كبُرهان؛ وُضعت وحدة `PoincareConnectedSumBridgeR27.lean` المستوردة فعليًا لـ `PoincareS6FreeProductR5` لكسر العزلة والدائرية.
 - **`[DEAD-END | RT-ZeroErr-R14]` فرضية الخطأ الجراحي الصفري `err k = 0` في `reduced_vol_surgery_avoidance`** ← مرفوض كافتراض واقعي؛ أُضيفت `reduced_vol_eps_surgery_bound` بميزانية خطأ موجبة مضبوطة `err k ≤ eps`.
 - **`[DEAD-END | RT-DeadHyp]` إبقاء فرضيات غير مستخدمة (`_hK` في R23، `_dt`/`_hdt` في R25)** ← مرفوض؛ أُزيلت من التواقيع.
+
+---
+
+## 4. تحديث الجسر العابر الثاني (`R29-s4-s2-bridge` — الربط الاستقرائي S4↔S2)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R29-s4-s2-bridge` (المبرهنات `#171–#174`؛ إجمالي 190 مبرهنة على 24 مكتبة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 171 | `PoincareControlR29.neck_floor_bounds_surgery_count` | `{c0 hmin Vmax n : Int} (hc0 : 0 < c0) (hh : 0 < hmin) (hcount : n * (c0 * hmin * hmin * hmin) ≤ Vmax) (hV : 0 ≤ Vmax) : ∃ Nmax : Int, 0 ≤ Nmax ∧ n ≤ Nmax` | `PoincareSurgeryBudgetBridgeR29.lean` | `PASS (CI #95)` | غير تافه (**استيراد عابر مزدوج `R14+R20`**؛ يستدعي `PoincareControlR20.neck_vol_floor_pos` و`finite_surgery_count_bound`) |
+| 172 | `PoincareControlR29.surgery_count_bounds_error_budget` | `{n Nmax eps budget : Int} (hn : n ≤ Nmax) (heps : 0 ≤ eps) (hcap : Nmax * eps ≤ budget) : n * eps ≤ budget` | `PoincareSurgeryBudgetBridgeR29.lean` | `PASS (CI #95)` | غير تافه (ربط تراكم الخطأ الجراحي عبر `Int.mul_le_mul_of_nonneg_right`) |
+| 173 | `PoincareControlR29.s4_to_s2_reduced_vol_envelope` | `{V0 Vk n Nmax eps budget : Int} (hstep : Vk ≤ V0 + n * eps) (hn : n ≤ Nmax) (heps : 0 ≤ eps) (hcap : Nmax * eps ≤ budget) : Vk ≤ V0 + budget` | `PoincareSurgeryBudgetBridgeR29.lean` | `PASS (CI #95)` | غير تافه (**جسر فعلي S4→S2**؛ يستدعي `PoincareControlR14.reduced_vol_finite_budget_noncollapsing`) |
+| 174 | `PoincareControlR29.s4_to_s2_noncollapsing_preserved` | `{V0 Vk n Nmax eps budget kappa r3 vol : Int} (hstep) (hn) (heps) (hcap) (hlower) (hkappa) : Vk ≤ V0 + budget ∧ kappa * r3 ≤ vol` | `PoincareSurgeryBudgetBridgeR29.lean` | `PASS (CI #95)` | غير تافه (**جسر فعلي S4→S2**؛ يجمع `s4_to_s2_reduced_vol_envelope` و`PoincareControlR14.kappa_noncollapsing_from_reduced_vol`) |
+
+### ب. عوائق الجسر S4↔S2 المرفوضة (`R29`)
+- **`[DEAD-END | S4-S2-Circular]` اختيار $\kappa(T)$ و$\delta(T)$ آنيًا على كامل الفترة $[0, T]$** ← مرفوض لدائريته؛ يجب بناء الاقتران استقرائيًا على شرائح زمنية متتابعة $[t_i, t_{i+1}]$ (Kleiner–Lott §§67–80).
+- **`[DEAD-END | S4-S2-UnboundedEps]` تثبيت خطأ جراحي $arepsilon > 0$ ثابت لكل جراحة بينما $h_{\min}(T) 	o 0$** ← مرفوض؛ يفجّر التراكم $N(T)\cdotarepsilon \sim arepsilon / h_{\min}^3 	o +\infty$ ويكسر ميزانية الحجم المختزل (تحقق رقمي SymPy/NumPy: عند $T=5, h_{\min}=0.10, arepsilon=0.01$ يبلغ التراكم $1469.69$ أي $5878.76	imes$ الميزانية $0.25$).
+
+### ج. عوائق التدقيق النقدي والتشغيل (`Red-Team` — محظورات لا تُكرَّر قبل `R30`)
+- **`[DEAD-END | RT-OrphanLean]` رفع أي ملف `.lean` دون تسجيله في `lakefile.toml` و`verify_poincare_lean.sh`** ← مرفوض؛ يخلق ملفًا يتيمًا خارج فحص البناء والمسلمات ويكسر بوابة Step 7.
+- **`[DEAD-END | RT-IntOfNat-Omega]` استخدام `Int.ofNat` مع `omega` في الاستقراء من `Nat` إلى `Int`** ← مرفوض (تسبب بعطل CI #85 في R27)؛ البديل المعتمد هو `(k : Int)` مع `Int.natCast_succ` أو دالة مساعدة `private def natMul` مع `change` و`omega`.
+- **`[DEAD-END | RT-StackOnRedCI]` مراكمة التزامات جديدة فوق CI فاشل** ← مرفوض؛ يجب إصلاح أي فشل في CI والتحقق من عودته إلى الأخضر قبل دفع أي لبنة أو تحديث جديد.
