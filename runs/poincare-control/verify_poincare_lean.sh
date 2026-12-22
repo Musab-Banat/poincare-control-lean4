@@ -269,20 +269,20 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 expected = sum(1 for ln in open(audit_file, encoding="utf-8") if ln.startswith("#print axioms "))
 
 bad = []
-checked = 0
 for line in out.splitlines():
     if any(tok in line for tok in ("_native.", "Lean.reduceBool", "Lean.ofReduceBool", "sorryAx", "trustCompiler")):
         bad.append(f"Forbidden token in line: {line}")
-    m = re.search(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
-    if m:
-        thm, ax_raw = m.group(1), m.group(2).strip()
-        axs = {a.strip() for a in ax_raw.split(",") if a.strip()}
-        extra = axs - ALLOWED
-        if extra:
-            bad.append(f"{thm}: non-standard axioms {sorted(extra)}")
-        checked += 1
-    elif "does not depend on any axioms" in line:
-        checked += 1
+
+checked = 0
+for m in re.finditer(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", out, re.S):
+    thm, ax_raw = m.group(1), m.group(2).strip()
+    axs = {a.strip() for a in ax_raw.split(",") if a.strip()}
+    extra = axs - ALLOWED
+    if extra:
+        bad.append(f"{thm}: non-standard axioms {sorted(extra)}")
+    checked += 1
+
+checked += len(re.findall(r"does not depend on any axioms", out))
 
 if bad:
     print("FAIL: STRICT AXIOM WHITELIST VIOLATION:", file=sys.stderr)
