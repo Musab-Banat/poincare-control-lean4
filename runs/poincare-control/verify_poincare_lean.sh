@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R24)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R25)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction, ScalarMinSurgery, SurgeryParams, ExtinctionBounds, ConnectedSum, HamiltonIvey, ShiEstimates & static audit =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE, S6, A5, Hamilton, No-Zeno, 3D-Weyl, Soliton/Cone, Surgery/Neck, ReducedVol/DAG, PrimeExtinction, ScalarMinSurgery, SurgeryParams, ExtinctionBounds, ConnectedSum, HamiltonIvey, ShiEstimates, HarnackLYH & static audit =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,9 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 20 R24 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 21 R25 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
@@ -39,6 +39,7 @@ else
   lean -o PoincareConnectedSumR22.olean PoincareConnectedSumR22.lean
   lean -o PoincareHamiltonIveyR23.olean PoincareHamiltonIveyR23.lean
   lean -o PoincareShiEstimatesR24.olean PoincareShiEstimatesR24.lean
+  lean -o PoincareHarnackLYHR25.olean PoincareHarnackLYHR25.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
@@ -66,6 +67,7 @@ import PoincareExtinctionBoundsR21
 import PoincareConnectedSumR22
 import PoincareHamiltonIveyR23
 import PoincareShiEstimatesR24
+import PoincareHarnackLYHR25
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -214,6 +216,14 @@ import PoincareShiEstimatesR24
 #print axioms PoincareControlR24.shi_local_scale_mono
 #print axioms PoincareControlR24.shi_earlier_time_control
 #print axioms PoincareControlR24.shi_higher_order_scaling_step
+#print axioms PoincareControlR25.harnack_ancient_zero_vec
+#print axioms PoincareControlR25.harnack_finite_time_lower
+#print axioms PoincareControlR25.harnack_monotone_in_ric
+#print axioms PoincareControlR25.harnack_discrete_scalar_nondecreasing
+#print axioms PoincareControlR25.perelman_gaussian_v_zero
+#print axioms PoincareControlR25.perelman_box_star_v_nonpos
+#print axioms PoincareControlR25.perelman_v_nonpos_implies_bracket_nonpos
+#print axioms PoincareControlR25.perelman_harnack_f_upper
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -228,4 +238,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 20 Poincare Control Lean 4.36.0 bricks (R24, 148 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 21 Poincare Control Lean 4.36.0 bricks (R25, 156 theorems) verified cleanly =="
