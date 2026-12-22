@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R15)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R16)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,9 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 11 R15 Lean 4.36.0 libraries =="
+echo "== [CONTROL] 3/4: Building all 12 R16 Lean 4.36.0 libraries =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16
 else
   lean -o PoincareRicciBrick.olean PoincareRicciBrick.lean
   lean -o PoincareODEComparisonR4.olean PoincareODEComparisonR4.lean
@@ -30,6 +30,7 @@ else
   lean -o PoincareSurgeryNeckR13.olean PoincareSurgeryNeckR13.lean
   lean -o PoincareReducedVolBridgeR14.olean PoincareReducedVolBridgeR14.lean
   lean -o PoincarePrimeExtinctionR15.olean PoincarePrimeExtinctionR15.lean
+  lean -o PoincareKappaSolutionR16.olean PoincareKappaSolutionR16.lean
 fi
 
 echo "== [CONTROL] 4/4: Axiom hygiene audit ({propext, Classical.choice, Quot.sound} only) =="
@@ -48,6 +49,7 @@ import PoincarePerelmanSolitonConeR12
 import PoincareSurgeryNeckR13
 import PoincareReducedVolBridgeR14
 import PoincarePrimeExtinctionR15
+import PoincareKappaSolutionR16
 #print axioms PoincareControl.ric_traceless_identity
 #print axioms PoincareControl.ric_norm_sq_ge_third_R_sq
 #print axioms PoincareControl.ric_equality_iff_einstein
@@ -124,6 +126,14 @@ import PoincarePrimeExtinctionR15
 #print axioms PoincareControlR15.forced_width_decay
 #print axioms PoincareControlR15.forced_width_finite_extinction
 #print axioms PoincareControlR15.forced_width_strict_drop
+#print axioms PoincareControlR16.sphere_is_einstein_ratio
+#print axioms PoincareControlR16.cylinder_scal
+#print axioms PoincareControlR16.cylinder_ricNormSq_ratio
+#print axioms PoincareControlR16.cylinder_strictly_non_einstein
+#print axioms PoincareControlR16.rotSym_ric_equal_radial
+#print axioms PoincareControlR16.rotSym_nonneg_curvature_gives_nonneg_ric
+#print axioms PoincareControlR16.rotSym_tip_isotropic_iff_sphere
+#print axioms PoincareControlR16.rotSym_traceless_gap
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -138,4 +148,4 @@ if echo "$AXIOM_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
   exit 1
 fi
 
-echo "== [CONTROL] PASS: All 11 Poincare Control Lean 4.36.0 bricks (R15, 76 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 12 Poincare Control Lean 4.36.0 bricks (R16, 84 theorems) verified cleanly =="
