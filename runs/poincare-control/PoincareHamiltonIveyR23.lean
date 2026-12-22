@@ -35,7 +35,7 @@ theorem pinching_ratio_improves
   exact Int.le_trans hmul hP
 
 theorem pinching_blowup_vanishing
-    {X K L R : Int} (hX : 0 < X) (_hK : 0 < K) (hKL : K ≤ L) (hP : X * L ≤ R) :
+    {X K L R : Int} (hX : 0 < X) (hKL : K ≤ L) (hP : X * L ≤ R) :
     K * X ≤ R := by
   rw [Int.mul_comm K X]
   exact pinching_ratio_improves (Int.le_of_lt hX) hKL hP
