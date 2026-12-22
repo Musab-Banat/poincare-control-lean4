@@ -9,6 +9,11 @@
 
 namespace PoincareControlR14
 
+private def natMul (n : Nat) (x : Int) : Int :=
+  match n with
+  | 0 => 0
+  | k + 1 => natMul k x + x
+  
 /-! ### 1. Discrete Perelman Reduced Volume Monotonicity & κ-Noncollapsing Bridge -/
 
 theorem reduced_vol_antitone
@@ -59,24 +64,17 @@ theorem reduced_vol_eps_surgery_bound
     (eps : Int)
     (hstep : ∀ k, V (k + 1) ≤ V k + err k)
     (herr : ∀ k, err k ≤ eps) :
-    ∀ k, V k ≤ V 0 + Int.ofNat k * eps := by
+    ∀ k, V k ≤ V 0 + natMul k eps := by
   intro k
   induction k with
   | zero =>
-    have h0 : V 0 ≤ V 0 + Int.ofNat 0 * eps := by
-      change V 0 ≤ V 0 + 0 * eps
-      rw [Int.zero_mul, Int.add_zero]
-      exact Int.le_refl (V 0)
-    exact h0
-  | succ k ih =>
-    have hs : V (k + 1) ≤ V k + eps := Int.le_trans (hstep k) (by
-      have he := herr k
-      omega)
-    have hsucc : Int.ofNat (k + 1) * eps = Int.ofNat k * eps + eps := by
-      have hcast : Int.ofNat (k + 1) = Int.ofNat k + 1 := by omega
-      rw [hcast, Int.add_mul, Int.one_mul]
-    rw [hsucc]
+    change V 0 ≤ V 0 + 0
     omega
+  | succ k ih =>
+    have hk := hstep k
+    have he := herr k
+    change V (k + 1) ≤ V 0 + (natMul k eps + eps)
+    omega  
 
 /-- R27: Finite total error budget preserves a uniform upper/noncollapsing envelope. -/
 theorem reduced_vol_finite_budget_noncollapsing
