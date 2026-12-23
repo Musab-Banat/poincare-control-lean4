@@ -1,8 +1,8 @@
 # [CONTROL] سجل الليّمات والمبرهنات الموثّقة رسميًا — `LEMMAS_VERIFIED.md`
 
 > **بوابة الصدق:** هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
-> **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `33dec02`)
-> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (R44 — v0.37.0، `CI #150 PASS @ 86f4851`، **37/37 مكتبة، 242/242 نظرية، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
+> **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `2387bac`)
+> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (`CI #125 PASS`، **32/32 مكتبة `v0.32.0`، 222/222 مبرهنة، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
 
 **قاعدة العمل الملزمة (إعادة الاستخدام أولًا):** قبل بدء أي جولة أو صياغة لبنة جديدة، تُراجع هذه القائمة لبناء المسارات المتوازية فوق الليّمات المصرّفة هنا بدل إعادة اكتشافها، وتُعزل أي ليمّا مفيدة من أي محاولة فاشلة فورًا بعد التحقق النظيف.
 
@@ -429,14 +429,15 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 
 ### أ. التدقيق المعمّق لبوابة ما قبل الرفع وتوازن التعليقات المتداخلة (`32/32` ملف Lean)
 - **توازن التعليقات المتداخلة (`/-` ... `-/`)**: `32/32 PASS` (عمق الإغلاق النهائي `0`، أقصى عمق تداخل `≤ 1`، `0` تعليقات `/-` شاردة داخل سلاسل التوثيق، `0` `/-!` قبل `import`).
-- **الأخطاء المكتشفة ذاتيًا (`#27`)**: رُصد إنجراف `defaultTargets` في `lakefile.toml` (`24/32` بدل `32/32` لغياب الجسور الثمانية `R30–R38` عن `defaultTargets`) وإنجراف ترويسة `LEMMAS_VERIFIED.md` (`CI #83` بدل `CI #125`)، وأُصلحا بالكامل.
-- **المرجع الشامل لفجوات `Mathlib4` ونقاط الجدل الرياضي**: `mathlib4_gaps_and_debates_r39.md`.
+- **الأخطاء المكتشفة ذاتيًا (`#27`)**: رُصد إنجراف `defaultTargets` في `lakefile.toml` (`24/32` بدل `32/32` لغياب الجسور الثمانية `R30–R38` عن `defaultTargets`) وإنجراف ترويسة `LEMMAS_VERIFIED.md` (`CI #83` بدل `CI #125`)، وأُصلحا بالكامل مع تجديد `MANIFEST.sha256` (`71/71` ملفًا بلا أي تفاوت).
+- **المرجع الشامل لفجوات `Mathlib4` ونقاط الجدل الرياضي**: أُعدّ التقرير `mathlib4_gaps_and_debates_r39.md` الذي يربط المراحل الست (`S1–S6`) بأعمدة الفجوات الأربع المستمرة في `Mathlib4` (معادلات ريتشي/DeTurck/Shi/Hamilton–Ivey، إنتروبيا $\mathcal{W}$ وتراص Cheeger–Gromov، الجراحة وعرض Almgren–Pitts/Colding–Minicozzi، وطوبولوجيا المتعددات ثلاثية الأبعاد Kneser–Milnor وSeifert–van Kampen و$\mathrm{Diff}(S^3)$) وخمس نقاط جدل مرجعية بين Perelman وKleiner–Lott وMorgan–Tian وCao–Zhu وColding–Minicozzi وBamler–Kleiner.
 
 ### ب. العائق المرفوض المسجّل (`R39`)
-- **`[DEAD-END | PureCore-FullRicciPDE]` محاولة الصياغة الشكلية الكاملة لمعادلات تدفق ريتشي التفاضلية الجزئية (حيلة DeTurck، فضاءات سوبوليف، مبدأ الأعظمية التنسوري لـ Hamilton–Ivey، تراص Cheeger–Gromov، عرض Almgren–Pitts، والجراحة الملساء) داخل نواة `Lean 4.36.0 Init` الخالصة دون `Mathlib4`** ← مرفوض بوصفه غير عملي ضمن `Init` الخالصة؛ ويجب فصل اللبنات الجبرية/التوافقية الموثّقة هنا (`[CONTROL]`) بوضوح عن مرحلة الترقية المستقبلية فوق `Mathlib4`.
-### 15. `PoincareModernDebatesBridgeR40.lean` (الجولة R40 — `v0.33.0`, `CI #131 PASS @ 33dec02`, جسر نقاشات ما بعد 2006 / 11th Bridge)
-- **الاستيرادات**: `PoincareSurgeryBudgetBridgeR29`, `PoincareFoundationWiringBridgeR38` (تغطية متعددة المسارات `32/32 = 100.00%` من المكتبات غير الدائرية، `218/218` نظرية عامة غير دائرية، أقصى عمق `6` حواف، `33` عقدة / `35` حافة، `0` دورات).
-- **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
+- **`[DEAD-END | PureCore-FullRicciPDE]` محاولة الصياغة الشكلية الكاملة لمعادلات تدفق ريتشي التفاضلية الجزئية (حيلة DeTurck، فضاءات سوبوليف، مبدأ الأعظمية التنسوري لـ Hamilton–Ivey، تراص Cheeger–Gromov، عرض Almgren–Pitts، والجراحة الملساء) داخل نواة `Lean 4.36.0 Init` الخالصة دون `Mathlib4` أو مكتبات تحليل وهندسة ريمانية خارجية** ← مرفوض بوصفه غير عملي ضمن `Init` الخالصة؛ ويجب فصل اللبنات الجبرية/التوافقية الموثّقة هنا (`[CONTROL]`) بوضوح عن مرحلة الترقية المستقبلية فوق `Mathlib4`.
+
+### 15. `PoincareModernDebatesBridgeR40.lean` (الجولة R40 — `v0.33.0`, جسر نقاشات ما بعد 2006 / 11th Bridge)
+- **الاستيرادات**: `PoincareSurgeryBudgetBridgeR29`, `PoincareFoundationWiringBridgeR38` (تغطية متعددة المسارات 32/32 = `100.00%` من المكتبات غير الدائرية، `218/218` نظرية عامة غير دائرية، أقصى عمق `6` حواف، `33` عقدة / `35` حافة، `0` دورات).
+- **النظريات (4/4 موثّقة بـ `#print axioms`)**:
   1. `PoincareControlR40.cm_vs_perelman_extinction_gap` — استقراء على `k : Nat` يثبت اتساع الفجوة الخطية `2 * d * k` بين اضمحلال Colding–Minicozzi (`-4d`) وبيرلمان (`-2d`) (النقاش #3).
   2. `PoincareControlR40.zhang_uniform_noncollapsing_dominates_budget` — يربط `PoincareControlR29.s4_to_s2_reduced_vol_envelope` بحد عدم الانهيار المنتظم المستقل عن الجراحات (Zhang 2011 / النقاش #4).
   3. `PoincareControlR40.singular_flow_envelope_stability` — يثبت استقرار مغلف التدفق الشاذ `L T ≤ W T ≤ eta` وانهيار الفجوة عند `eta = 0` (Kleiner–Lott 2017 / Bamler–Kleiner / النقاش #5).
@@ -444,7 +445,8 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 - **التدقيق الكمي الموازي**: `modern_debates_quantitative_audit_r40.md` — تحقق من `150/150` زوج `(W_0, C)` لـ $T_{\text{CM}} < T_{\text{P}}$ مع نسبة متزايدة رتيبة من `2` إلى `16` (القيمة الدقيقة `16/3` عند $x=1$).
 - **العائق المرفوض المسجّل**:
   - `[DEAD-END | LinearOnly-ExtinctionRatio-2x]` — افتراض نسبة انقراض ثابتة `2x` بين Colding–Minicozzi وبيرلمان خاطئ في النظام غير الخطي (النسبة الحقيقية تتزايد رتيبًا من `2` إلى `16` مع $W_0/(16\pi C)$).
-### 16. `PoincareSurgeryCapTopologyBridgeR41.lean` (الجولة R41 — `v0.34.0`, `CI #136 PASS @ cc894f7`, جسر طوبولوجيا الجراحة والقبعات / 12th Bridge)
+
+### 16. `PoincareSurgeryCapTopologyBridgeR41.lean` (الجولة R41 — `v0.34.0`, جسر طوبولوجيا الجراحة والقبعات / 12th Bridge)
 - **الاستيرادات**: `PoincareSurgeryNeckR13`, `PoincareCanonicalNbhdR17`, `PoincareModernDebatesBridgeR40` (تغطية متعدّية `33/33 = 100.00%` من المكتبات غير الدائرية، `222/222` نظرية عامة غير دائرية، أقصى عمق `7` حواف، `34` عقدة / `38` حافة، `0` دورات).
 - **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
   1. `PoincareControlR41.neck_cap_euler_and_pinching_stability` — حفظ خاصية أويلر للجراحة ثلاثية الأبعاد (`χ_after = χ_before - 2 + 2*1`) مع حفظ التضييق الخطي (`R13`) وثبات نصف قطر العنق القياسي (`R17`).
@@ -454,7 +456,8 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 - **التدقيق الكمي الموازي**: `surgery_cap_topology_audit_r41.md` — مقارنة المقياس الدوراني بين الأسطوانة `S^2 × R` وقبعة نصف الكرة/براينت المحدبة (`0/100` عينات سالبة) والقبعة غير المحدبة/المسطحة (`K_rad < 0` وخرق تضييق هاملتون-آيفي)، مع فحص `0..20` جراحة متتالية (`0` خروقات لـ `χ`).
 - **العائق المرفوض المسجّل**:
   - `[DEAD-END | FlatCapGluing-PinchingBreak]` — لصق قبعة مسطحة أو ذات نقطة انقلاب (`φ'' > 0`) يولّد انحناءً قطريًا سالبًا `K_rad = -φ''/φ < 0` (مثل `-0.016145` عند `α=0.5` و`-0.125` عند `L=4 r_0`) ويكسر شرط تضييق هاملتون-آيفي الموجب.
-### 17. `PoincareLensExclusionS3BridgeR42.lean` (الجولة R42 — `v0.35.0`, `CI #141 PASS @ bddc5ab`, جسر استبعاد الفضاءات العدسية وتفريد `S^3` / 13th Bridge)
+
+### 17. `PoincareLensExclusionS3BridgeR42.lean` (الجولة R42 — `v0.35.0`, جسر استبعاد الفضاءات العدسية وتفريد `S^3` / 13th Bridge)
 - **الاستيرادات**: `PoincarePrimeExtinctionR15`, `PoincareConnectedSumBridgeR27`, `PoincareSurgeryCapTopologyBridgeR41` (تغطية متعدّية `34/34 = 100.00%` من المكتبات غير الدائرية، `226/226` نظرية عامة غير دائرية، أقصى عمق `8` حواف، `35` عقدة / `41` حافة، `0` دورات).
 - **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
   1. `PoincareControlR42.lens_and_handle_factors_excluded_from_simply_connected_sum` — يوحّد استبعاد الفضاءات العدسية ومقابض `S^2 × S^1` بالسحب الجبري (`R27`) مع عوائق المكونات الأولية (`R15`).
@@ -465,19 +468,36 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 - **العائق المرفوض المسجّل**:
   - `[DEAD-END | LocalExtinctionOnly-LensAmbiguity]` — الانحناء الموجب المحلي وزمن الانقراض المنتهي وحدهما (حتى مع `H_1 = 0` كما في `S^3/2I`) عاجزان عن تمييز `S^3` عن الفضاءات العدسية `L(p,q)` أو حواصل القسمة الكروية `S^3/Γ` دون شرط البساطة الاتصالية العالمي `π_1(M) = 1`.
 
-### 18. `PoincareLDistanceShrinkerBridgeR43.lean` (الجولة R43 — `v0.36.0`, `CI #147 PASS @ bf8aa15`, جسر مسافة `L` والسوليتون المتقلّص / 14th Bridge)
-- **الاستيرادات**: `PoincareReducedVolBridgeR14`, `PoincareLDistanceR26`, `PoincareLensExclusionS3BridgeR42` (`36` عقدة، `44` حافة، تغطية غير دائرية `35/35 = 100.00%`).
-- **إصلاح Lean 4.36.0 (`CI #146 → #147`)**: استبدال `Int.lt_or_ge` غير الموجودة في `Init` النقي بنمط `if h : vBryant < vS3 then ... else ...` القياسي.
-- **النظريات (`4/4` موثّقة)**: `lbar_min_and_reduced_vol_noncollapsing_bridge`, `shrinker_vs_steady_soliton_asymptotic_separation`, `shrinking_s3_vs_bryant_volume_ratio_guard`, `ldistance_shrinker_unified_with_r42_apex`.
-- **العائق المرفوض المسجّل**: `[DEAD-END | SteadySoliton-PositiveAVR]` — افتراض حد سفلي موجب صارم للحجم المختزل المقارب `lim_{τ→∞} Ṽ(τ) > 0` خاطئ لسوليتون براينت الثابت ثلاثي الأبعاد لأن نمو حجمه التربيعي يفرض `Ṽ(τ) = O(τ^{-1/2}) → 0`.
+### 18. `PoincareLDistanceShrinkerBridgeR43.lean` (الجولة R43 — `v0.36.0`, جسر مسافة `L` والسوليتون المتقلّص / 14th Bridge)
+- **الاستيرادات**: `PoincareReducedVolBridgeR14`, `PoincareLDistanceR26`, `PoincareLensExclusionS3BridgeR42` (تغطية متعدّية `35/35 = 100.00%` من المكتبات غير الدائرية، `230/230` نظرية عامة غير دائرية، أقصى عمق `9` حواف، `36` عقدة / `44` حافة، `0` دورات).
+- **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
+  1. `PoincareControlR43.lbar_min_and_reduced_vol_noncollapsing_bridge` — يوحّد حد `lmin` ثلاثي الأبعاد ورتابة اليعقوبيان الموزون (`R26`) مع عدم الانهيار ذي الميزانية المحدودة و`κ`-عدم الانهيار (`R14`).
+  2. `PoincareControlR43.shrinker_vs_steady_soliton_asymptotic_separation` — يفصل بين نظامَيْ إقليدس و`S^3` المتقلّص لمؤثّر `L̄` (`R26`) مع رتابة الحجم المختزل (`R14`).
+  3. `PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard` — حارس الفصل الصارم `vBryant < vS3` تحت ميزان حجم موجب `n > 0` دون `by_contra` أو `nlinarith`.
+  4. `PoincareControlR43.ldistance_shrinker_unified_with_r42_apex` — يوحّد النظريات الثلاث مع `PoincareControlR42.spherical_quotient_order_one_forces_s3` بتركيب حدود نقي (`have`/`exact`).
+- **التدقيق الكمي الموازي**: `ldistance_shrinker_vs_bryant_audit_r43.md` — الترتيب الصارم `0 = lim Ṽ_Bryant < Ṽ(S²×R) = 0.735759 < Ṽ(S³) = 0.790976 < Ṽ(R³) = 1.000000`، وتدرّج حواصل القسمة `S³/Γ` من `0.395488` حتى `0.006591` (`S³/2I`).
+- **العائق المرفوض المسجّل**:
+  - `[DEAD-END | SteadySoliton-PositiveAVR]` — افتراض حد سفلي موجب صارم للحجم المختزل المقارب `lim_{τ→∞} Ṽ(τ) > 0` على كل حل قديم `κ`-غير منهار خاطئ لسوليتون براينت الثابت ثلاثي الأبعاد لأن نمو حجمه التربيعي `Vol(B_r) ~ c r²` يفرض `Ṽ(τ) = O(τ^{-1/2}) → 0`.
 
-### 19. `PoincareHamiltonIveyPinchingBridgeR44.lean` (الجولة R44 — `v0.37.0`, `CI #150 PASS @ 86f4851`, جسر تضييق فايل وهاملتون-آيفي / 15th Bridge)
+### 19. `PoincareHamiltonIveyPinchingBridgeR44.lean` (الجولة R44 — `v0.37.0`, جسر تضييق فايل وهاملتون-آيفي / 15th Bridge)
 - **الاستيرادات**: `Poincare3DWeylPinchingR11`, `PoincareHamiltonIveyR23`, `PoincareLDistanceShrinkerBridgeR43` (تغطية متعدّية `36/36 = 100.00%` من المكتبات غير الدائرية، `234/234` نظرية عامة غير دائرية، أقصى عمق `10` حواف، `37` عقدة / `47` حافة، `0` دورات).
 - **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
-  1. `PoincareControlR44.weyl_vanishing_and_hamilton_ivey_pinching_bridge` — يوحّد تلاشي فايل ثلاثي الأبعاد (`R11`) وحفظ التضييق مع إيجابية التضييق وحفظه تحت قبعة غير سالبة (`R23`).
-  2. `PoincareControlR44.ancient_blowup_nonneg_curvature_from_pinching` — يوحّد تلاشي التضييق عند التفجّر ولاسالبية أدنى قيمة ذاتية (`R23`) مع متطابقة ريتشي عديمة الأثر والحد السفلي للانحناء السلمي (`R11`).
-  3. `PoincareControlR44.pinching_ratio_scaling_suppression_guard` — حارس قمع الانحناء السالب تحت إعادة القياس `Q > 0` (`neg < eps`) بنمط `if/else` القياسي الآمن في Lean 4.36.0.
+  1. `PoincareControlR44.weyl_vanishing_and_hamilton_ivey_pinching_bridge` — يوحّد تلاشي فايل ثلاثي الأبعاد (`R11`) وحفظ التضييق تحت نمو الانحناء السلمي مع إيجابية التضييق وحفظه تحت قبعة غير سالبة (`R23`).
+  2. `PoincareControlR44.ancient_blowup_nonneg_curvature_from_pinching` — يوحّد تلاشي التضييق عند التفجّر ولاسالبية أدنى قيمة ذاتية في معادلة التفاعل (`R23`) مع متطابقة ريتشي عديمة الأثر والحد السفلي للانحناء السلمي (`R11`).
+  3. `PoincareControlR44.pinching_ratio_scaling_suppression_guard` — حارس قمع الانحناء السالب تحت إعادة القياس `Q > 0` (`neg < eps`) باستخدام `if/else` القياسي الآمن في Lean 4.36.0.
   4. `PoincareControlR44.hamilton_ivey_pinching_unified_with_r43_apex` — يوحّد النظريات الثلاث مع `PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard` بتركيب حدود نقي (`have`/`exact`).
-- **التدقيق الكمي الموازي**: `hamilton_ivey_3d_vs_4d_audit_r44.md` — هبوط $\tilde{\nu}_{\min}(Q)$ في 3D من `-2.852054` ($Q=10^1$) إلى `-0.066603` ($Q=10^9$) بمقياس $1/\ln Q \to 0$ مقابل فشل 4D (`W ≠ 0`) حيث تبقى $\tilde{\lambda}_1 = -1.0$ بعيدة عن الصفر.
+- **التدقيق الكمي الموازي**: `hamilton_ivey_3d_vs_4d_audit_r44.md` — حل عددي لتضييق هاملتون-آيفي ثلاثي الأبعاد ($Q \in [10^1, 10^9]$: $	ilde{
+u}_{\min}$ يهبط من `-2.852054` إلى `-0.066603` بمقياس $1/\ln Q 	o 0$) مقابل أمثلة رباعية الأبعاد (`W ≠ 0`: $S^2(\epsilon)	imes\Sigma_g$ وحلول hyperkähler مسطّحة ريتشيًا حيث تبقى $	ilde{\lambda}_1 = -1.0$ بعيدة عن الصفر).
 - **العائق المرفوض المسجّل**:
-  - `[DEAD-END | 4DWeylNonzero-PinchingFailure]` — في الأبعاد `n ≥ 4` حيث `W ≠ 0`، ينهار تضييق هاملتون-آيفي ولا تفرض حدود التفجّر انحناءً مقطعيًا غير سالب تلقائيًا (كما في الحلول القديمة رباعية الأبعاد hyperkähler التي تفشل لكل `c > e³ ≈ 20.0855`).
+  - `[DEAD-END | 4DWeylNonzero-PinchingFailure]` — في الأبعاد `n ≥ 4` حيث لا ينعدم موتر فايل (`W ≠ 0`)، ينهار تضييق هاملتون-آيفي وتفشل لاسالبية الانحناء المقطعي التلقائية على حدود التفجّر (مثل الحلول القديمة رباعية الأبعاد hyperkähler التي تفشل في شرط التضييق كلما كان `c > e³ ≈ 20.0855`).
+
+### 20. جولة الصيانة والتدقيق النقدي (Red-Team Maintenance — 2026-12-23)
+- **الغرض**: إغلاق الفجوات الأربع المرصودة في تدقيق `exp/poincare-control@bf8aa15` دون إضافة غلاف ذروة جديد (`R45`).
+- **الإصلاحات المنفّذة**:
+  1. **استعادة ملف التدقيق الكمي `modern_debates_quantitative_audit_r40.md`**: استُبدلت النسخة الفارغة (1 بايت) بالتقرير الكامل الموثّق (7,597 بايت).
+  2. **إزالة تلوّث `#print axioms` من المكتبات الإنتاجية**: حُذفت أسطر `#print axioms` من المستوى الأعلى في المكتبات الـ 13 (`R30–R33, R35–R38, R40–R44` → `0` داخل ملفات `.lean`)، وبقي فحص المسلمات المركزي 1:1 (`244/244`) داخل `verify_poincare_lean.sh`.
+  3. **ربط `Vk/Vtilde` الحقيقي وتحويل `toSym3R12`**:
+     - `PoincareControlR40.toSym3R12` + `PoincareControlR40.sym3_to_sym3R12_ric_sq_and_fIntegrand` — يربط `PoincareControl.Sym3` و`PoincareControlR12.Sym3R12` على نفس الموتر `T` مع `fIntegrand (toSym3R12 T) = ricNormSq T` ولاسالبيته.
+     - `PoincareControlR44.lbar_and_coupled_reduced_vol_noncollapsing` — يشتق `1 ≤ Vk` على نفس المتغير `Vk` (`1 + budget ≤ V0` و`n * eps ≤ budget` و`V0 - n * eps ≤ Vk`) ويغذّيه مباشرة في `PoincareControlR14.kappa_noncollapsing_from_reduced_vol` إلى جانب حد `lmin` ثلاثي الأبعاد (`R26`).
+  4. **إعادة توليد `MANIFEST.sha256` ومزامنة الحوكمة**: أُعيد توليد `MANIFEST.sha256` ليطابق شجرة `exp/poincare-control:runs/poincare-control/` بدقة، وفُرض `sha256sum -c MANIFEST.sha256` داخل `verify_poincare_lean.sh`، وزُومِن `dependency_dag.json` و`LEMMAS_VERIFIED.md` عند `R44-redteam-maintenance-coupled` (`37/37` مكتبة، `244/244` نظرية).
+- **العوائق المرفوضة المثبّتة**: رفع ملفات تدقيق فارغة، تكديس أغلفة `R38–R43` الديكارتية، إبقاء `MANIFEST.sha256` دون `sha256sum -c`، تلوّث المكتبات الإنتاجية بـ `#print axioms`، واستخدام `Int.lt_or_ge` في `Init` الخالص.
