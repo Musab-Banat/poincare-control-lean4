@@ -279,7 +279,8 @@ theorem diagSym3_bridges_R11_R16_and_RicciBrick (l1 l2 l3 : Int) :
       PoincareControlR16.ric1, PoincareControlR16.ric2, PoincareControlR16.ric3]
     have h0 : (2 * (0 * 0 + 0 * 0 + 0 * 0) : Int) = 0 := rfl
     rw [h0, Int.add_zero]
-  · rf
+  · rfl
+  
 /-- Convert a list of spherical quotient orders into R15 prime summands. -/
 def sphericalSummands : List Nat → List PoincareControlR15.PrimeSummand
   | [] => []
@@ -395,6 +396,5 @@ theorem neck_budget_extinction_implies_connSum_s3
   have hd1 : PoincareControlR22.isS3 d1 :=
     (r22_isS3_iff_r15_all_isS3 d1).mpr (hcol hExt)
   exact PoincareControlR22.connSum_s3_preserves d1 d2 hd1 hd2
-l
 
 end PoincareControlR44
