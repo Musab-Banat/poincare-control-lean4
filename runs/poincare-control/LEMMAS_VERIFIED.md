@@ -508,3 +508,13 @@ u}_{\min}$ يهبط من `-2.852054` إلى `-0.066603` بمقياس $1/\ln Q 	o
 - **العائقان المرفوضان المسجّلان**:
   - `[DEAD-END | RT-UncoupledBridge-DeadVolHyps]` — محاولة ربط محاسبة حجم الجراحة بانقراض كولدينغ–مينيكوزي عبر متباينة عابرة مباشرة `W 0 ≤ V 0 + Gtot < (Nmax+1)*eps` تُفرغ فرضيات تدفق الحجم (`hvol_step`, `hVnonneg`, `hGbound`) من دورها وتجعلها ميتة؛ الربط الحقيقي يمرر `N` عبر `finite_surgery_count_bound` إلى `W 0 ≤ N * delta`.
   - `[DEAD-END | FiniteDelta-CanonicalUniqueness]` — افتراض تفرد تدفق ريتشي مع الجراحة عند أي `δ > 0` موجب ثابت أو بقاء حد عدد جراحات منتهٍ `N_surg(T) < ∞` في حد Bamler–Kleiner (`δ → 0`) خاطئ كميًا؛ التفرد يتحقق فقط في إطار الزمكان المفرد (`δ → 0`) مع التخلي عن محاسبة عدد الجراحات المنتهي.
+### 22. الجولة R46 — إغلاق ازدواجية `natMul` و`R11/R16/RicciBrick` وتدقيق تصنيف حلول `κ` ثلاثية الأبعاد (2026-12-23)
+- **المبرهنات الثلاث المضافة داخل `PoincareHamiltonIveyPinchingBridgeR44.lean` (دون غلاف ذروة جديد)**:
+  1. `PoincareControlR44.natMul_eq_int_mul` — يثبت بالاستقراء `PoincareControlR20.natMul n x = (n : Int) * x` لإغلاق فجوة النوع بين `R20` و`R8`.
+  2. `PoincareControlR44.surgery_nat_drop_implies_count_cap` — يركّب `PoincareControlR20.surgery_total_drop_ge_linear` مباشرةً مع `PoincareControlR20.finite_surgery_count_bound` على نفس المتغير `n : Nat` بنتيجة مفردة `(n : Int) ≤ Nmax`.
+  3. `PoincareControlR44.diagSym3FromPrincipal` + `PoincareControlR44.diagSym3_bridges_R11_R16_and_RicciBrick` — يربط `PoincareControl.Sym3.ricNormSq` مع `PoincareControlR11` (`ric1/2/3, scal`) و`PoincareControlR16` (`Curv3`, `ricNormSq`, `scal`) على نفس الانحناءات الرئيسية `(l1, l2, l3)`.
+- **التدقيق الكمي لتصنيف حلول `κ` ثلاثية الأبعاد**:
+  - مراجع مصحّحة: **Brendle (2020)** في *Acta Math.* **225**(1), 1–102 (`arXiv:1811.02559`) لتصنيف حلول `κ` غير المتراصة، و**Brendle–Daskalopoulos–Sesum (2021)** في *Invent. Math.* **226**(2), 579–651 (`arXiv:2002.12240`) لتفرّد البيضوي القديم لبيرلمان على $S^3$.
+  - تحقق عددي (RK4 لسوليتون براينت بـ $R+|\nabla f|^2=6.000000$ محفوظ حتى $2.51\times 10^{-6}$ عند $s=100$) وترتيب الحجم المختزل الصارم $0 < \tilde{V}_{\text{oval}} = \tilde{V}(S^2\times\mathbb{R}) = 0.735759 < \tilde{V}(S^3) = 0.790976 < 1$ بفجوة دقيقة `0.055217` (`6.9809%`).
+- **العائق المرفوض المسجّل**:
+  - `[DEAD-END | CompactSimplyConnected-RoundOnly]` — افتراض أن كل حل قديم `κ` متراص وبسيط الاتصال في البعد 3 هو كرة مستديرة $S^3$ خاطئ بسبب البيضوي القديم لبيرلمان (Type II على $S^3$، $\pi_1=1$، زمرة تناظر $\mathbb{Z}_2\times O(3)$ ببعد 3 مقابل 6 لـ $O(4)$، وحجم مختزل $2/e \approx 0.735759 < 0.790976$).
