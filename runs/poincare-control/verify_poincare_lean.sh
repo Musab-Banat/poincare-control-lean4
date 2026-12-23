@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R42-lens-exclusion-s3-bridge)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R43-ldistance-shrinker-bridge)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,11 +15,11 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 35 R42 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
+echo "== [CONTROL] 3/4: Building all 36 R43 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37 PoincareFoundationWiringBridgeR38 PoincareModernDebatesBridgeR40 PoincareSurgeryCapTopologyBridgeR41 PoincareLensExclusionS3BridgeR42
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37 PoincareFoundationWiringBridgeR38 PoincareModernDebatesBridgeR40 PoincareSurgeryCapTopologyBridgeR41 PoincareLensExclusionS3BridgeR42 PoincareLDistanceShrinkerBridgeR43
 else
-  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37 PoincareFoundationWiringBridgeR38 PoincareModernDebatesBridgeR40 PoincareSurgeryCapTopologyBridgeR41 PoincareLensExclusionS3BridgeR42; do
+  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37 PoincareFoundationWiringBridgeR38 PoincareModernDebatesBridgeR40 PoincareSurgeryCapTopologyBridgeR41 PoincareLensExclusionS3BridgeR42 PoincareLDistanceShrinkerBridgeR43; do
     LEAN_PATH="$DIR" lean -o "$f.olean" "$f.lean"
   done
 fi
@@ -64,6 +64,7 @@ import PoincareFoundationWiringBridgeR38
 import PoincareModernDebatesBridgeR40
 import PoincareSurgeryCapTopologyBridgeR41
 import PoincareLensExclusionS3BridgeR42
+import PoincareLDistanceShrinkerBridgeR43
 #print axioms PoincareControl.int_sq_nonneg
 #print axioms PoincareControl.int_sq_eq_zero_iff
 #print axioms PoincareControl.ric_traceless_identity
@@ -298,6 +299,10 @@ import PoincareLensExclusionS3BridgeR42
 #print axioms PoincareControlR42.finite_extinction_and_prime_s3_collapse
 #print axioms PoincareControlR42.spherical_quotient_order_one_forces_s3
 #print axioms PoincareControlR42.lens_exclusion_unified_with_r41_apex
+#print axioms PoincareControlR43.lbar_min_and_reduced_vol_noncollapsing_bridge
+#print axioms PoincareControlR43.shrinker_vs_steady_soliton_asymptotic_separation
+#print axioms PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard
+#print axioms PoincareControlR43.ldistance_shrinker_unified_with_r42_apex
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -342,4 +347,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 35 Poincare Control Lean 4.36.0 bricks (R42-lens-exclusion-s3-bridge, 234/234 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 36 Poincare Control Lean 4.36.0 bricks (R43-ldistance-shrinker-bridge, 238/238 theorems) verified cleanly =="
