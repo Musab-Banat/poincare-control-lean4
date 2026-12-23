@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R45-coupled-extinction-uniqueness-audit)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R46-natmul-diag-bridges-kappa-audit)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -27,7 +27,7 @@ else
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 245/245 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 248/248 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -314,6 +314,9 @@ import PoincareHamiltonIveyPinchingBridgeR44
 #print axioms PoincareControlR44.hamilton_ivey_pinching_unified_with_r43_apex
 #print axioms PoincareControlR44.lbar_and_coupled_reduced_vol_noncollapsing
 #print axioms PoincareControlR44.surgery_floor_bounds_count_and_extinction
+#print axioms PoincareControlR44.natMul_eq_int_mul
+#print axioms PoincareControlR44.surgery_nat_drop_implies_count_cap
+#print axioms PoincareControlR44.diagSym3_bridges_R11_R16_and_RicciBrick
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -358,4 +361,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R45-coupled-extinction-uniqueness-audit, 245/245 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R46-natmul-diag-bridges-kappa-audit, 248/248 theorems) verified cleanly =="
