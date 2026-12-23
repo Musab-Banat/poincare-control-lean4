@@ -5,7 +5,7 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (30 Lean libs) =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (31 Lean libs) =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,16 +15,16 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 30 R36 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
+echo "== [CONTROL] 3/4: Building all 31 R37 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37
 else
-  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36; do
+  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37; do
     LEAN_PATH="$DIR" lean -o "$f.olean" "$f.lean"
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 214/214 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 218/218 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -59,6 +59,7 @@ import PoincareNoncollapsingCanonicalBridgeR32
 import PoincareMasterChainR33
 import PoincareRegularityHarnackBridgeR35
 import PoincareSurgeryExtinctionBridgeR36
+import PoincareGrandUnificationR37
 #print axioms PoincareControl.int_sq_nonneg
 #print axioms PoincareControl.int_sq_eq_zero_iff
 #print axioms PoincareControl.ric_traceless_identity
@@ -273,6 +274,10 @@ import PoincareSurgeryExtinctionBridgeR36
 #print axioms PoincareControlR36.surgery_preserves_pinching_scalar_and_width_extinction
 #print axioms PoincareControlR36.width_strict_drop_and_sharper_extinction_barrier
 #print axioms PoincareControlR36.s4_to_s5_surgery_extinction_engine
+#print axioms PoincareControlR37.regularity_blowup_unification
+#print axioms PoincareControlR37.surgery_canonical_extinction_unification
+#print axioms PoincareControlR37.regularity_surgery_extinction_chain
+#print axioms PoincareControlR37.grand_poincare_glassbox_unification_s1_to_s6
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -317,4 +322,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 30 Poincare Control Lean 4.36.0 bricks (R36-surgery-extinction-bridge, 214/214 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 31 Poincare Control Lean 4.36.0 bricks (R37-grand-unification, 218/218 theorems) verified cleanly =="
