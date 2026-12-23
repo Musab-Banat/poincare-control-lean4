@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R44-hamilton-ivey-pinching-bridge)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R44-redteam-maintenance-coupled)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,6 +15,9 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
+echo "== [CONTROL] 2b/4: Verifying MANIFEST.sha256 checksums =="
+(cd "$DIR" && sha256sum -c MANIFEST.sha256)
+
 echo "== [CONTROL] 3/4: Building all 37 R44 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
   lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36 PoincareGrandUnificationR37 PoincareFoundationWiringBridgeR38 PoincareModernDebatesBridgeR40 PoincareSurgeryCapTopologyBridgeR41 PoincareLensExclusionS3BridgeR42 PoincareLDistanceShrinkerBridgeR43 PoincareHamiltonIveyPinchingBridgeR44
@@ -24,7 +27,7 @@ else
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 222/222 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 244/244 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -292,6 +295,7 @@ import PoincareHamiltonIveyPinchingBridgeR44
 #print axioms PoincareControlR40.zhang_uniform_noncollapsing_dominates_budget
 #print axioms PoincareControlR40.singular_flow_envelope_stability
 #print axioms PoincareControlR40.modern_debates_unified_with_r38_apex
+#print axioms PoincareControlR40.sym3_to_sym3R12_ric_sq_and_fIntegrand
 #print axioms PoincareControlR41.neck_cap_euler_and_pinching_stability
 #print axioms PoincareControlR41.handle_cut_and_simply_connected_preservation
 #print axioms PoincareControlR41.neck_vs_cap_scale_invariant_harnack_guard
@@ -308,6 +312,7 @@ import PoincareHamiltonIveyPinchingBridgeR44
 #print axioms PoincareControlR44.ancient_blowup_nonneg_curvature_from_pinching
 #print axioms PoincareControlR44.pinching_ratio_scaling_suppression_guard
 #print axioms PoincareControlR44.hamilton_ivey_pinching_unified_with_r43_apex
+#print axioms PoincareControlR44.lbar_and_coupled_reduced_vol_noncollapsing
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -352,4 +357,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R44-hamilton-ivey-pinching-bridge, 242/242 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R44-redteam-maintenance-coupled, 244/244 theorems) verified cleanly =="
