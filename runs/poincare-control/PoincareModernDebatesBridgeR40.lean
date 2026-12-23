@@ -130,9 +130,20 @@ theorem modern_debates_unified_with_r38_apex
       w1 w2 kPinch n1 n2 R1 R2 hw1 hw2 hpinch1 hpinch2
   exact ⟨hd3, hd4, hd5, hr38⟩
 
-end PoincareControlR40
+/-- Explicit tensor conversion bridging `PoincareControl.Sym3` (RicciBrick) and
+    `PoincareControlR12.Sym3R12` (Perelman soliton cone) on the same tensor `T`. -/
+def toSym3R12 (T : PoincareControl.Sym3) : PoincareControlR12.Sym3R12 :=
+  { a := T.a, b := T.b, c := T.c, d := T.d, e := T.e, f := T.f }
 
-#print axioms PoincareControlR40.cm_vs_perelman_extinction_gap
-#print axioms PoincareControlR40.zhang_uniform_noncollapsing_dominates_budget
-#print axioms PoincareControlR40.singular_flow_envelope_stability
-#print axioms PoincareControlR40.modern_debates_unified_with_r38_apex
+/-- 5. Red-Team coupled identity: `fIntegrand (toSym3R12 T) = ricNormSq T` and both
+    are nonnegative on the exact same symmetric 3x3 tensor `T`. -/
+theorem sym3_to_sym3R12_ric_sq_and_fIntegrand (T : PoincareControl.Sym3) :
+    PoincareControlR12.fIntegrand (toSym3R12 T) = PoincareControl.ricNormSq T
+      ∧ 0 ≤ PoincareControl.ricNormSq T := by
+  have heq : PoincareControlR12.fIntegrand (toSym3R12 T) = PoincareControl.ricNormSq T := rfl
+  have hnn : 0 ≤ PoincareControlR12.fIntegrand (toSym3R12 T) :=
+    PoincareControlR12.fIntegrand_nonneg (toSym3R12 T)
+  rw [heq] at hnn
+  exact ⟨heq, hnn⟩
+
+end PoincareControlR40
