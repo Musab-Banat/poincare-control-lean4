@@ -340,7 +340,8 @@ theorem r22_isS3_iff_r15_all_isS3 (d : PoincareControlR22.ExtinctDecomp) :
         | inl hm =>
           exact mem_sphericalSummands_allOnes L hOnes p hm
         | inr hm =>
-          rw [hk0] at hm
+          have hk0' : k = 0 := hk0
+          rw [hk0'] at hm
           simp [handleSummands] at hm
       exact PoincareControlR15.all_simply_connected_all_S3 (extinctDecompToR15 ⟨L, k⟩) hSC
     · intro hAll
