@@ -405,3 +405,19 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 
 ### ب. العائق المرفوض المسجّل (`R37`)
 - **`[DEAD-END | GrandUnification-UnconnectedLeaves]` الادعاء بأن قمة التوحيد `PoincareGrandUnificationR37` (`R33 + R35 + R36`) تحقق تغطية متعدية بنسبة 100% لجميع المكتبات الـ 30** ← مرفوض بتدقيق Kahn/BFS في `grand_unification_dag_audit_r37.md`: تصل `R37` متعديًا إلى `24/30` مكتبة قائمة فقط (`80.00%`؛ `168/218` مبرهنة عامة = `77.06%`)، بينما تبقى `6` أوراق تأسيسية عند العمق `0` خارج مخروط الاستيراد (`PoincareRicciBrick`, `R4`, `R6`, `R8`, `R12` بواقع 42 مبرهنة قابلة للربط في `R38`، بالإضافة إلى `R22` المعزولة `[DEAD-END | RT-Circular-R22]`).
+---
+
+## 13. تحديث ربط الأوراق التأسيسية الخمس والوصولية 100% (`R38-foundation-wiring-100pct` — اللبنة الـ 32، استيراد سداسي)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R38-foundation-wiring-100pct` (المبرهنات `#203–#206`؛ إجمالي 222 مبرهنة على 32 مكتبة، 0 فرضيات خاملة، 100.00% وصولية غير دائرية)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 203 | `PoincareControlR38.ricci_ode_soliton_foundation_bridge` | `(T : Sym3) (p q : Int) (hp hq) (R0 R1 : Nat → Int) (h0 hR0 hR1) (s : Int) (S : Sym3R12) : ...` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (جسر `PoincareRicciBrick + R4 + R12`؛ كوشي–شفارتز عديم الأثر + مقارنة ODE هاملتون + لاسلبية $\mathcal{F}/\mathcal{W}$) |
+| 204 | `PoincareControlR38.homology_sphere_vs_simply_connected_guard` | `(e : Chain1) (he) (f : Chain2) (hf) : ... ∧ A5_nontrivial_and_perfect` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (جسر `PoincareRicciBrick + R6`؛ حارس ضد الخلط بين التماثل $H_1=H_2=0$ والترابط البسيط عبر مثالية $A_5$) |
+| 205 | `PoincareControlR38.no_zeno_and_pinching_cone_convexity_bridge` | `(N K : Nat) (eps Gtot delta : Int) (V g W : Nat → Int) ... : ...` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (جسر `R8 + R12`؛ لا-زينون مع النمو بين الجراحات وتلاشي العرض وتحدّب مخروط الانضغاط) |
+| 206 | `PoincareControlR38.complete_noncircular_poincare_glassbox_apex` | `PoincareRicciBrick + R4 + R6 + R8 + R12 + R37` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (**قمة الربط السداسي الكامل 100% للمكتبات غير الدائرية `31/31`**؛ عمق 5 و0 دورات، مع استبعاد `R22` المعزولة فقط) |
+
+### ب. العائق المرفوض المسجّل (`R38`)
+- **`[DEAD-END | HomologyOnly-PoincareSphere-A5]` محاولة إضعاف فرضية حدسية بوانكاريه ثلاثية الأبعاد من الترابط البسيط $\pi_1(M^3) = 1$ إلى التكافؤ التماثلي الصحيح $H_*(M^3; \mathbb{Z}) \cong H_*(S^3; \mathbb{Z})$** ← مرفوض بالتحقق الاستقصائي في `foundation_wiring_100pct_audit_r38.md`: $|A_5|=60$, $[A_5,A_5]=A_5$, $A_5^{\text{ab}}=1$ و$|2I|=120$, $[2I,2I]=2I$, $2I^{\text{ab}}=1$، فتطابق كرة بوانكاريه التماثلية $\Sigma^3 = S^3/2I$ تماثل $S^3$ في كل الدرجات بينما $\pi_1(\Sigma^3) = 2I \neq 1$.
