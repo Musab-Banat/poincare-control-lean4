@@ -170,8 +170,8 @@
     }
   ],
   "master_chain_module": "PoincareMasterChainR33.lean (4 thms — REAL QUINTUPLE cross-import uniting R27 + R29 + R30 + R31 + R32 across all 6 stages S1-S6)",
-  "last_updated_round": "R45-coupled-extinction-uniqueness-audit",
-  "hygiene_status": "37/37 libs in defaultTargets, 0 #print axioms in .lean libs, 245/245 strict-whitelist theorems centralized in verify_poincare_lean.sh, sha256sum -c MANIFEST.sha256 enforced",
+  "last_updated_round": "R46-natmul-diag-bridges-kappa-audit",
+  "hygiene_status": "37/37 libs in defaultTargets, 0 #print axioms in .lean libs, 248/248 strict-whitelist theorems centralized in verify_poincare_lean.sh, sha256sum -c MANIFEST.sha256 enforced",
   "next_planned_bridge": "R38: Wire remaining 5 non-circular foundational leaves (PoincareRicciBrick + R4 + R6 + R8 + R12) to achieve 100% non-circular transitive DAG connectivity (30/31 non-circular nodes) + sync governance files to exp/poincare-control",
   "regularity_sub_spine_module": "PoincareRegularityHarnackBridgeR35.lean (4 thms — REAL QUADRUPLE cross-import R7 + R11 + R24 + R25, CI #115 PASS)",
   "s4_s5_surgery_extinction_module": "PoincareSurgeryExtinctionBridgeR36.lean (4 thms — 30th library, 8th bridge, 2nd QUADRUPLE cross-import R13 + R15 + R19 + R21, CI #118 PASS)",
@@ -181,7 +181,7 @@
   "round": "R44",
   "version": "0.37.0",
   "total_modules": 37,
-  "total_public_theorems": 245,
+  "total_public_theorems": 248,
   "non_circular_reachable_modules": "36/36 (100.00%)",
   "latest_apex": "PoincareHamiltonIveyPinchingBridgeR44",
   "red_team_maintenance": {
