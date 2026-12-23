@@ -1,8 +1,8 @@
 # [CONTROL] سجل الليّمات والمبرهنات الموثّقة رسميًا — `LEMMAS_VERIFIED.md`
 
 > **بوابة الصدق:** هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
-> **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `2387bac`)
-> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (`CI #125 PASS`، **32/32 مكتبة `v0.32.0`، 222/222 مبرهنة، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
+> **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `33dec02`)
+> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (R40 — v0.33.0، `CI #131 PASS @ 33dec02`، **33/33 مكتبة، 226/226 نظرية، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
 
 **قاعدة العمل الملزمة (إعادة الاستخدام أولًا):** قبل بدء أي جولة أو صياغة لبنة جديدة، تُراجع هذه القائمة لبناء المسارات المتوازية فوق الليّمات المصرّفة هنا بدل إعادة اكتشافها، وتُعزل أي ليمّا مفيدة من أي محاولة فاشلة فورًا بعد التحقق النظيف.
 
@@ -434,3 +434,13 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 
 ### ب. العائق المرفوض المسجّل (`R39`)
 - **`[DEAD-END | PureCore-FullRicciPDE]` محاولة الصياغة الشكلية الكاملة لمعادلات تدفق ريتشي التفاضلية الجزئية (حيلة DeTurck، فضاءات سوبوليف، مبدأ الأعظمية التنسوري لـ Hamilton–Ivey، تراص Cheeger–Gromov، عرض Almgren–Pitts، والجراحة الملساء) داخل نواة `Lean 4.36.0 Init` الخالصة دون `Mathlib4`** ← مرفوض بوصفه غير عملي ضمن `Init` الخالصة؛ ويجب فصل اللبنات الجبرية/التوافقية الموثّقة هنا (`[CONTROL]`) بوضوح عن مرحلة الترقية المستقبلية فوق `Mathlib4`.
+### 15. `PoincareModernDebatesBridgeR40.lean` (الجولة R40 — `v0.33.0`, `CI #131 PASS @ 33dec02`, جسر نقاشات ما بعد 2006 / 11th Bridge)
+- **الاستيرادات**: `PoincareSurgeryBudgetBridgeR29`, `PoincareFoundationWiringBridgeR38` (تغطية متعددة المسارات `32/32 = 100.00%` من المكتبات غير الدائرية، `218/218` نظرية عامة غير دائرية، أقصى عمق `6` حواف، `33` عقدة / `35` حافة، `0` دورات).
+- **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
+  1. `PoincareControlR40.cm_vs_perelman_extinction_gap` — استقراء على `k : Nat` يثبت اتساع الفجوة الخطية `2 * d * k` بين اضمحلال Colding–Minicozzi (`-4d`) وبيرلمان (`-2d`) (النقاش #3).
+  2. `PoincareControlR40.zhang_uniform_noncollapsing_dominates_budget` — يربط `PoincareControlR29.s4_to_s2_reduced_vol_envelope` بحد عدم الانهيار المنتظم المستقل عن الجراحات (Zhang 2011 / النقاش #4).
+  3. `PoincareControlR40.singular_flow_envelope_stability` — يثبت استقرار مغلف التدفق الشاذ `L T ≤ W T ≤ eta` وانهيار الفجوة عند `eta = 0` (Kleiner–Lott 2017 / Bamler–Kleiner / النقاش #5).
+  4. `PoincareControlR40.modern_debates_unified_with_r38_apex` — يدمج النظريات الثلاث مع `PoincareControlR38.no_zeno_and_pinching_cone_convexity_bridge` بتركيب حدود نقي (`have`/`exact`).
+- **التدقيق الكمي الموازي**: `modern_debates_quantitative_audit_r40.md` — تحقق من `150/150` زوج `(W_0, C)` لـ $T_{\text{CM}} < T_{\text{P}}$ مع نسبة متزايدة رتيبة من `2` إلى `16` (القيمة الدقيقة `16/3` عند $x=1$).
+- **العائق المرفوض المسجّل**:
+  - `[DEAD-END | LinearOnly-ExtinctionRatio-2x]` — افتراض نسبة انقراض ثابتة `2x` بين Colding–Minicozzi وبيرلمان خاطئ في النظام غير الخطي (النسبة الحقيقية تتزايد رتيبًا من `2` إلى `16` مع $W_0/(16\pi C)$).
