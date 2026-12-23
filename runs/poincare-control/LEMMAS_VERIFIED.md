@@ -288,3 +288,120 @@
 - **`[DEAD-END | S5-S6-Pi1OnlyOnce]` افتراض أن شرط $\pi_1(M)=1$ يُستخدم مرة واحدة فقط في نهاية `S6` لإسقاط عوامل $S^3/\Gamma_i$ ومقابض $S^2	imes S^1$** ← مرفوض؛ الشرط ضروري أيضًا داخل `S5` لضمان مسح غير تافه ($W_0 > 0$ مع $\pi_3(M) 
 eq 0$ أو مسح حلقات Perelman III) يدفع الفناء في زمن محدود.
 - **`[DEAD-END | S5-S6-AsphericalExtinct]` محاولة تطبيق جسر الفناء `S5→S6` على المتشعبات ثلاثية الأبعاد اللاكروية المغلقة ($T^3$، $H^3/\Gamma$) لتجاوز تفكيك Thurston وانهيار Perelman II §7.4** ← مرفوض؛ انعدام $\pi_3(M)=0$ يُلغي المسح غير التافه ويستمر تدفق ريتشي لكل $t \in [0,\infty)$ ($g_{T^3}(t)=g_0$، و$g_{H^3/\Gamma}(t)=(1+4t)g_0$).
+
+---
+
+## 6. تحديث الجسر العابر الرابع (`R31-s1-s3-bridge` — أول استيراد ثلاثي `S1↔S3`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R31-s1-s3-bridge` (المبرهنات `#179–#182`؛ إجمالي 198 مبرهنة على 26 مكتبة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 179 | `PoincareControlR31.pinching_forces_rotSym_pos_scalar_and_nonneg_ric` | `{X L ks kr : Int} (hX) (hL) (hP) (hks) (hkr) : 0 < scal (rotSymModel ks kr) ∧ 0 ≤ ric1 ... ∧ 0 ≤ ric2 ... ∧ 0 ≤ ric3 ... ∧ scal^2 ≤ 3 * ricNormSq` | `PoincarePinchingCanonicalBridgeR31.lean` | `PASS (CI #104)` | غير تافه (**أول استيراد ثلاثي `R23 + R16 + R17`**؛ يربط انضغاط Hamilton–Ivey في `R23` بفجوة ريتشي العديمة الأثر في `R16`) |
+| 180 | `PoincareControlR31.blowup_pinching_implies_scaled_grad_and_dt_bounds` | `{X K L R s C g dtR : Int} (hX) (hKL) (hP) (hg) (hdt) : K * X ≤ R ∧ (s^3 g)^2 ≤ C*(s^2 R)^3 ∧ s^4 dtR ≤ C*(s^2 R)^2` | `PoincarePinchingCanonicalBridgeR31.lean` | `PASS (CI #104)` | غير تافه (يربط تلاشي انضغاط الانفجار في `R23` باللاتغيّر القياسي لتقديرات التدرّج والمشتق الزمني في `R17`) |
+| 181 | `PoincareControlR31.pinched_cylinder_neck_strictly_non_einstein_and_harnack` | `{X L K u u0 d : Int} (hX) (hL) (hP) (hu) (hu0) (hlo) (hhi) (hd) : 0 < K ∧ scal^2 < 3 * ricNormSq ∧ u0^2 ≤ 4 u^2 ∧ 4 u^2 ≤ 9 u0^2` | `PoincarePinchingCanonicalBridgeR31.lean` | `PASS (CI #104)` | غير تافه (**جسر ثلاثي كامل `R23 + R16 + R17`**؛ يثبت صرامة عدم أينشتاين لعنق الأسطوانة مع هارناك ثنائي الجانب) |
+| 182 | `PoincareControlR31.s1_to_s3_canonical_nbhd_pinching_bridge` | `{l m n X L R Rcap s r : Int} (hnm) (hml) (hR) (hP) (hcap) : 0 < l ∧ X * L ≤ R + Rcap ∧ (s^2 R) * r^2 = R * (s r)^2` | `PoincarePinchingCanonicalBridgeR31.lean` | `PASS (CI #104)` | غير تافه (يربط إيجابية أكبر قيمة ذاتية وحفظ الانضغاط في `R23` بلاتغيّر نصف قطر العنق في `R17`) |
+
+### ب. عوائق الجسر `S1↔S3` ومصيدة Lean 4.36.0 المسجّلة (`R31`)
+- **`[DEAD-END | S1-S3-NoNoncollapsing]` محاولة استخلاص الجوار القانوني `S3` من انضغاط `S1` واختيار النقاط وحدهما دون `S2` ($\kappa$-noncollapsing)** ← مرفوض؛ $\mathrm{Rm}_\infty \ge 0$ لا يمنع انهيار نصف قطر الحقن وانهيار تراص Cheeger–Gromov.
+- **`[DEAD-END | S1-S3-FlatLimit]` إهمال التطبيع غير التافه $R_k(x_k, 0) = 1$ (Perelman I §12.1)** ← مرفوض؛ يسمح بالانزلاق إلى الحد الإقليدي المسطّح $\mathbb{R}^3$ الذي لا ينتج التناقض المطلوب في برهان الجوار القانوني.
+- **`[DEAD-END | Lean4-PrintAxiomsWrap120]` فحص مخرجات `#print axioms` سطرًا بسطر في Lean 4.36.0** ← مرفوض (تسبب بفشل CI #103: `196` بدل `198` لالتفاف أسماء النظريات الطويلة عند العمود 120)؛ البديل المعتمد هو `re.finditer(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", out, re.S)`.
+
+---
+
+## 7. تحديث الجسر العابر الخامس (`R32-s2-s3-bridge` — إغلاق حلقة `S1→S2→S3→S4→S5→S6`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R32-s2-s3-bridge` (المبرهنات `#183–#186`؛ إجمالي 202 مبرهنة على 27 مكتبة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 183 | `PoincareControlR32.scaled_noncollapsing_preserves_neck_and_grad` | `(s vol r kappa R C g : Int) (hs) (hvol) (hgrad) : kappa*(s r)^3 ≤ s^3 vol ∧ (s^2 R) r^2 = R (s r)^2 ∧ (s^3 g)^2 ≤ C (s^2 R)^3` | `PoincareNoncollapsingCanonicalBridgeR32.lean` | `PASS (CI #107)` | غير تافه (**ثاني استيراد ثلاثي `R18 + R26 + R17`**؛ يحفظ عدم الانهيار ونصف قطر العنق وتدرّج الانحناء تحت القياس المكافئ) |
+| 184 | `PoincareControlR32.mu_monotone_kappa_and_two_sided_harnack` | `(mu : Nat → Int) (k : Nat) (vol r3 u u0 d : Int) (hstep) (hr3) (hvol) (hu) (hu0) (hlo) (hhi) (hd) : mu 0 * r3 ≤ vol ∧ u0^2 ≤ 4 u^2 ∧ 4 u^2 ≤ 9 u0^2` | `PoincareNoncollapsingCanonicalBridgeR32.lean` | `PASS (CI #107)` | غير تافه (يربط رتابة $\mu$ في `R18` مع هارناك ثنائي الجانب في `R17`) |
+| 185 | `PoincareControlR32.lmin_jacobian_and_scaled_dt_bound` | `(lmin tau J0 J1 s C dtR R : Int) (htau) (hLbar) (hDec) (hJ0) (hdt) : 2 * lmin ≤ 3 ∧ J1 ≤ 1 ∧ s^4 dtR ≤ C (s^2 R)^2` | `PoincareNoncollapsingCanonicalBridgeR32.lean` | `PASS (CI #107)` | غير تافه (يربط قيد $\ell_{\min} \le 3/2$ واليعقوبي الموزون في `R26` بلاتغيّر $\partial_t R$ في `R17`) |
+| 186 | `PoincareControlR32.s2_to_s3_noncollapsing_canonical_bridge` | `(vol r3 kappa omega3 dLbar lapLbar twoN s R r : Int) (hr3) (hlo) (hhi) (hIneq) (hMin) : kappa ≤ omega3 ∧ dLbar ≤ twoN ∧ (s^2 R) r^2 = R (s r)^2` | `PoincareNoncollapsingCanonicalBridgeR32.lean` | `PASS (CI #107)` | غير تافه (**جسر ثلاثي كامل `R18 + R26 + R17`**؛ يغلق الحلقة السداسية `S1→S2→S3→S4→S5→S6`) |
+
+### ب. عوائق الجسر `S2↔S3` المرفوضة (`R32`)
+- **`[DEAD-END | S2-S3-CollapseToLowerDim]` افتراض أن قيود الانحناء المنتظمة ($|\mathrm{Rm}_{	ilde{g}_k}| \le C$) مع انضغاط Hamilton–Ivey ($\mathrm{Rm}_\infty \ge 0$) تكفي وحدها لتراص Cheeger–Gromov نحو حد ثلاثي الأبعاد غير منهار** ← مرفوض؛ بدون قيد الحجم الأدنى $\mathrm{Vol}(B)/r^3 \ge \kappa > 0$ في `S2` (لتفعيل Cheeger–Gromov–Taylor $\mathrm{inj}\ge c(\kappa)>0$) تنهار المتتاليات بالمعنى الغروموفي–هاوسدورفي إلى بُعد $\le 2$ (مثل $S^2(r)	imes S^1(arepsilon)$ مع $arepsilon	o 0$).
+- **`[DEAD-END | S2-S3-UnrescaledKappa]` صياغة عدم الانهيار $\kappa$ بنصف قطر مكاني مطلق ثابت $r_0$ مستقل عن $\sqrt{	au}$ أو مقياس الانفجار $s_k = Q_k^{1/2}$** ← مرفوض؛ اللاتغيّر القياسي الدقيق لـ $\mathrm{Vol}(B)/r^3$ و$	au(R+|
+abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $r \sim \sqrt{	au} \sim Q_k^{-1/2}$.
+
+---
+
+## 8. تحديث السلسلة الجامعة (`R33-master-chain` — استيراد خماسي يوحّد المراحل `S1–S6`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R33-master-chain` (المبرهنات `#187–#190`؛ إجمالي 206 مبرهنة على 28 مكتبة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 187 | `PoincareControlR33.master_s1_s2_s3_blowup_control` | `{X K L R s C g dtR vol r kappa : Int} (hX..hvol) : K*X ≤ R ∧ kappa*(s r)^3 ≤ s^3 vol ∧ (s^2 R) r^2 = R (s r)^2 ∧ (s^3 g)^2 ≤ C(s^2 R)^3 ∧ s^4 dtR ≤ C(s^2 R)^2` | `PoincareMasterChainR33.lean` | `PASS (CI #110)` | غير تافه (**استيراد خماسي**؛ يجمع `R31` و`R32` على معاملات قياس مشتركة) |
+| 188 | `PoincareControlR33.master_s4_s2_s3_surgery_preserves_canonical_scale` | `{c0..r : Int} (hc0..hMin) : Vk ≤ V0 + budget ∧ kappa ≤ omega3 ∧ dLbar ≤ twoN ∧ (s^2 R) r^2 = R (s r)^2` | `PoincareMasterChainR33.lean` | `PASS (CI #110)` | غير تافه (**تسلسل برهاني فعلي `S4 → S2 → S3`**؛ يُغذّي ناتج `R29` مباشرةً كفرضية `hlo` في `R32`) |
+| 189 | `PoincareControlR33.master_s1_s3_s5_s6_pinching_to_endgame` | `{l..r} (hnm..hNoZero) : 0 < l ∧ X*L ≤ R+Rcap ∧ (s^2 R) r^2 = R (s r)^2 ∧ u T ≤ 0 ∧ allSummandsAreS3 d` | `PoincareMasterChainR33.lean` | `PASS (CI #110)` | غير تافه (يربط `R31` و`R30 → R27 → R5` من الانضغاط إلى انهيار $S^3$) |
+| 190 | `PoincareControlR33.master_poincare_glassbox_spine_s1_to_s6` | `{l..} (hnm..hNoZero) : 0 < l ∧ ... ∧ 2*lmin ≤ 3 ∧ J1 ≤ 1 ∧ ... ∧ Vk ≤ V0+budget ∧ kappa*r3 ≤ vol ∧ u T ≤ 0 ∧ allSummandsAreS3 d` | `PoincareMasterChainR33.lean` | `PASS (CI #110)` | غير تافه (**العمود الفقري الموحّد للمراحل الست `S1–S6`** عبر `R31 + R32 + R29 + R30 + R27`) |
+
+### ب. العائق المرفوض المسجّل (`R33`)
+- **`[DEAD-END | MasterChain-OverclaimFullProof]` التعامل مع السلسلة الجامعة (28 مكتبة Lean 4.36.0 بمسلمات قياسية فقط) كبرهان شكلي كامل لحدسية بوانكاريه ثلاثية الأبعاد** ← مرفوض؛ الحزمة تبقى إعادة بناء جبرية/استقرائية جزئية بسقف `[CONTROL]` صارم `3/5` حتى استكمال مكتبات المعادلات التفاضلية الريمانية وتراص Cheeger–Gromov والجراحة الهندسية ومسح Almgren–Pitts ومبرهنة Seifert–van Kampen في Mathlib4.
+---
+
+## 9. تحديث النظافة الشاملة ومخطط جسر الانتظام الرباعي (`R34-hygiene-zero-dead-hyps`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. إزالة الفرضيات الخاملة على مستوى المستودع بالكامل (`0` فرضيات `_h...` عبر 28 ملف Lean)
+- **`Poincare3DWeylPinchingR11.lean`** (`f7acb46`): إزالة 4 فرضيات خاملة (`_hR1`, `_hk`, `_hn` في السطر 135 و`_hR1` في السطر 143) مع التحقق من عدم تأثر أي مستدعٍ داخلي أو عابر للملفات.
+- **`PoincareSurgeryParamsR20.lean`** (`43f5d70`): إزالة 3 فرضيات خاملة (`_hh`, `_hr` في السطر 24 و`_hdv` في السطر 65) مع التحقق من سلامة `PoincareSurgeryBudgetBridgeR29.lean` بالكامل.
+- **حالة CI #112 (`43f5d70`)**: **PASS** — `28/28` مكتبة و`206/206` مبرهنة على القائمة البيضاء الصارمة `{propext, Classical.choice, Quot.sound}`، و**`0` فرضيات خاملة (`_h...`) على امتداد جميع الملفات الـ 28**.
+- **مخطط R35 الجاهز**: أُعدّ التقرير `s1_s3_regularity_harnack_blueprint_r34.md` لمخطط الجسر الرباعي `PoincareRegularityHarnackBridgeR35.lean` (`R7 + R11 + R24 + R25`) مع تحقق عددي (SymPy/NumPy) لتقديرات Shi وهارناك Hamilton/Perelman.
+
+### ب. العائق المرفوض المسجّل (`R34`)
+- **`[DEAD-END | Regularity-NoT0Limit]` محاولة تمرير محرّك الانتظام المقترن (`Shi + Hamilton trace Harnack` في `R24 + R25`) إلى الحد $t \to 0^+$ انطلاقًا من قيد انحناء ابتدائي فقط ($|\mathrm{Rm}| \le K$ و$\mathrm{Rm} \ge 0$)** ← مرفوض؛ لأن كلا التقديرين يحملان أقطابًا منفردة عند $t=0$: يتفجّر قيد Shi بمعدل $t^{-m/2}$ (`100x` عند $m=1$ و`10,000x` عند $m=2$ لقيمة $t=10^{-4}$ مقارنة بـ $t=1$)، ويتفجّر حد هارناك الزمني المنتهي $R/t$ بمعدل $t^{-1}$ (`151.5152` مقابل $\partial_t R = 1.5305$ على $S^3$ المنكمشة عند $T=1, t=0.01$). لذلك يجب حصر الـ bootstrapping المنتظم في الشرائح الداخلية $t \in [\delta, T]$ ($\delta > 0$) أو الحلول القديمة ($t_0 \to -\infty$) ما لم تُفرض قيود مشتقات ابتدائية عند $t=0$.
+---
+
+## 10. تحديث جسر الانتظام التحليلي وهارناك الرباعي (`R35-regularity-bridge` — استيراد رباعي `R7 + R11 + R24 + R25`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R35-regularity-bridge` (المبرهنات `#191–#194`؛ إجمالي 210 مبرهنة على 29 مكتبة، 0 فرضيات خاملة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 191 | `PoincareControlR35.reaction_weyl_traceless_bridge` | `(l m n : Int) : 6*(dLam+dMu+dNu) - 4*(l+m+n)^2 = 3*(ric1^2+ric2^2+ric3^2) - (ric1+ric2+ric3)^2` | `PoincareRegularityHarnackBridgeR35.lean` | `PASS (CI #115)` | غير تافه (جسر `R7 + R11`؛ يربط فائض التفاعل القياسي بمربع ريتشي عديم الأثر في البُعد 3) |
+| 192 | `PoincareControlR35.nonneg_cone_harnack_improves_pinching` | `{l m n R2 k n0 : Int} (hlm hmn hric hRt hk hn0 hpinch) : 0 ≤ dMu+dNu ∧ 0 ≤ k*(-n0) ∧ k*(-n0) ≤ R2` | `PoincareRegularityHarnackBridgeR35.lean` | `PASS (CI #115)` | غير تافه (جسر `R7 + R11 + R25` باستخدام توقيع `R11` المنقّح بعد `R34` وتوقيع `R25` بعد `R27`) |
+| 193 | `PoincareControlR35.shi_damped_heat_controls_gradient_and_scalar_reaction` | `{l m n D c1 Kt beta G M t1 t2 R2 B : Int} (hD hG hdamp hb hR2 hF ht) : D ≤ M ∧ t1*G ≤ B ∧ 4*(l+m+n)^2 ≤ 6*(dLam+dMu+dNu)` | `PoincareRegularityHarnackBridgeR35.lean` | `PASS (CI #115)` | غير تافه (جسر `R7 + R24`؛ يقرن قيد الحرارة المخمّدة والتحكم بالتدرّج لـ Shi بالحد الأدنى لتفاعل $R$) |
+| 194 | `PoincareControlR35.s1_s3_regularity_harnack_engine` | `{l..dim : Int} (hl..hPerelman) : (0 ≤ dLam ∧ 0 ≤ dMu ∧ 0 ≤ dNu) ∧ ric1+ric2+ric3 = scal ∧ (t*G)*S ≤ B*S ∧ -Rinv ≤ Rt ∧ 0 ≤ Rt+Rinv+2*gV+2*q2 ∧ f ≤ dim - tau*(twoDf-G+R)` | `PoincareRegularityHarnackBridgeR35.lean` | `PASS (CI #115)` | غير تافه (**أول استيراد رباعي `R7 + R11 + R24 + R25`**؛ يوحّد محرّك الانتظام وهارناك لـ `S1↔S3` بمشاركة فتحة التدرّج $G$) |
+
+### ب. العائق المرفوض المسجّل (`R35`)
+- **`[DEAD-END | Regularity-MatrixHarnackNegativeCurv]` افتراض إمكانية استدعاء متباينة هارناك المصفوفية/الأثرية لـ Hamilton ($H(t) = \partial_t R + R/t \ge 0$) داخل العمود الفرعي للانتظام `S1 ↔ S3` (`R35`) في مناطق ذات انحناء مقطعي سالب لمجرد تحقق $\partial_t R > 0$** ← مرفوض؛ التحقق العددي في `s1_s3_regularity_harnack_audit_r35.md` يثبت أن $H(t) < 0$ على $H^3(-c)$ ($H = -1028.8066$ عند $c=2, t=0.01$ و$-554.7337$ عند $c=1, t=0.01$ و$-288.3506$ عند $c=0.5, t=0.01$) وعلى $H^2(-1)\times\mathbb{R}$ ($H = -192.2338$ عند $t=0.01$) رغم $\partial_t R > 0$؛ لذا يجب تقييد فرع هارناك لـ Hamilton بـ $\mathrm{Rm} \ge 0$ وتوجيه الانتظام الخالي من شرط الإشارة عبر إنتروبيا $\mathcal{W}$ وهارناك الحرارة المرافقة لـ Perelman ($\square^* u = 0$).
+---
+
+## 11. تحديث جسر الجراحة والتلاشي الرباعي (`R36-surgery-extinction-bridge` — اللبنة الـ 30، استيراد رباعي `R13 + R15 + R19 + R21`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R36-surgery-extinction-bridge` (المبرهنات `#195–#198`؛ إجمالي 214 مبرهنة على 30 مكتبة، 0 فرضيات خاملة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 195 | `PoincareControlR36.neck_surgery_strict_vol_drop_and_bound` | `{v0 v1 L r B S : Int} (hL hr hstep hb hS) : 16 ≤ neckVolRemoved L r ∧ v0 - neckVolRemoved L r < v0 ∧ v1 ≤ B ∧ (v0 - neckVolRemoved L r)*S < v0*S` | `PoincareSurgeryExtinctionBridgeR36.lean` | `PASS (CI #118)` | غير تافه (**تسلسل برهاني فعلي `R13 → R19`**؛ يغذّي شاهد إيجابية `neckVolRemoved_pos` مباشرةً في هبوط الحجم الصارم وحفظ القيد العلوي وهبوط الحجم المعيّر) |
+| 196 | `PoincareControlR36.surgery_preserves_pinching_scalar_and_width_extinction` | `{w1..d} {W K} (hw1..hreach) : k*(-(w1*n+w2*nc)) ≤ w1*R+w2*rcap ∧ 0 ≤ surgeryMin rmin rcap ∧ W K ≤ 0` | `PoincareSurgeryExtinctionBridgeR36.lean` | `PASS (CI #118)` | غير تافه (جسر `R13 + R19 + R15`؛ يشارك قيد القبعة `rcap` بين حفظ الانضغاط ولاسلبية $R_{\min}$ مع تلاشي العرض القسري) |
+| 197 | `PoincareControlR36.width_strict_drop_and_sharper_extinction_barrier` | `(u v : Nat → Int) {g b1 b2} (T) (hgb2 hb h0 hu hv hT) : (∀ k, u (k+1) < u k) ∧ (∀ k, u k ≤ v k) ∧ u T ≤ 0` | `PoincareSurgeryExtinctionBridgeR36.lean` | `PASS (CI #118)` | غير تافه (جسر `R15 + R21`؛ يقرن الهبوط الصارم للعرض بحاجز مقارنة التلاشي الأسرع) |
+| 198 | `PoincareControlR36.s4_to_s5_surgery_extinction_engine` | `(ops s W) {v..d} {K} {pi3_trivial} (hpi1..hpos) : (applyOps ops s).badPi1 = 0 ∧ v - neckVolRemoved L r < v ∧ rmin ≤ surgeryMin rmin rcap ∧ W K ≤ 0 ∧ ¬ pi3_trivial` | `PoincareSurgeryExtinctionBridgeR36.lean` | `PASS (CI #118)` | غير تافه (**ثاني استيراد رباعي `R13 + R15 + R19 + R21`**؛ يوحّد طوبولوجيا الجراحة وهبوط الحجم وحفظ $R_{\min}$ وتلاشي العرض القسري وعدم تفاهة $\pi_3$) |
+
+### ب. العائق المرفوض المسجّل (`R36`)
+- **`[DEAD-END | S4-S5-WidthIncreaseAcrossSurgery]` السماح بأي قفزة موجبة غير مضبوطة في عرض المسح $\Delta W(t_k) = W(t_k^+) - W(t_k^-) > 0$ عبر جراحة تدفق ريتشي** ← مرفوض؛ يُبطل حد التلاشي القطعي لـ Colding–Minicozzi $T_{\text{ext}}(\beta) = c[(1 + W_0/(4\beta c))^4 - 1]$: عند $c=1.0, \beta=4\pi, W_0=10.0$ ترفع قفزة واحدة $\Delta W = +5.0$ عند $t_s=0.2$ زمن التلاشي من `1.0663` إلى `1.7325` (`+0.6662`)، وتمنع قفزات متكررة $\Delta W = +2.0$ أو $+3.0$ كل `0.2` التلاشي بالكامل (`W(4.00) = 14.1689` و`46.1622` مقابل التلاشي عند `t=1.20` لحالة $\Delta W = 0$).
+---
+
+## 12. تحديث التوحيد الأعلى ثلاثي الأعمدة (`R37-grand-unification` — اللبنة الـ 31، استيراد قمي ثلاثي `R33 + R35 + R36`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. الليّمات الجديدة الموثّقة في `R37-grand-unification` (المبرهنات `#199–#202`؛ إجمالي 218 مبرهنة على 31 مكتبة، 0 فرضيات خاملة)
+| # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
+|---|---|---|---|---|---|
+| 199 | `PoincareControlR37.regularity_blowup_unification` | `{l..kappa} (hlm..hvol) : reaction_weyl_eq ∧ 0 ≤ dMu+dNu ∧ 0 ≤ k*(-n0) ≤ R2 ∧ K*X ≤ R2 ∧ scaled_noncollapsing ∧ scaled_grad ∧ scaled_dtR` | `PoincareGrandUnificationR37.lean` | `PASS (CI #121)` | غير تافه (توحيد `R33 + R35` بمشاركة فتحة الانحناء القياسي النامي `R2`) |
+| 200 | `PoincareControlR37.surgery_canonical_extinction_unification` | `{v0..T} (hL..hT) : 16 ≤ neckVolRemoved ∧ vol_drop ∧ v1 ≤ B ∧ norm_drop ∧ Vk ≤ V0+budget ∧ kappa ≤ omega3 ∧ dLbar ≤ twoN ∧ scale_inv ∧ width_drop ∧ u T ≤ 0` | `PoincareGrandUnificationR37.lean` | `PASS (CI #121)` | غير تافه (توحيد `R33 + R36` بمشاركة نصف قطر العنق `r` بين الجراحة والقياس القانوني والتلاشي) |
+| 201 | `PoincareControlR37.regularity_surgery_extinction_chain` | `{l..d} {W K} (hD..hreach) : D ≤ M ∧ t1*G ≤ B ∧ scalar_reaction_lb ∧ cap_pinching ∧ 0 ≤ surgeryMin ∧ W K ≤ 0` | `PoincareGrandUnificationR37.lean` | `PASS (CI #121)` | غير تافه (توحيد `R35 + R36` بمشاركة أدنى قيمة ذاتية للانحناء `n`) |
+| 202 | `PoincareControlR37.grand_poincare_glassbox_unification_s1_to_s6` | `{l..} (hnm..hposW) : R33_master_spine ∧ R35_regularity_engine ∧ R36_surgery_extinction_engine` | `PoincareGrandUnificationR37.lean` | `PASS (CI #121)` | غير تافه (**قمة التوحيد ثلاثية الطبقات `R33 + R35 + R36`**؛ تصل متعديًا 25/31 عقدة بعمق 4 و0 دورات) |
+
+### ب. العائق المرفوض المسجّل (`R37`)
+- **`[DEAD-END | GrandUnification-UnconnectedLeaves]` الادعاء بأن قمة التوحيد `PoincareGrandUnificationR37` (`R33 + R35 + R36`) تحقق تغطية متعدية بنسبة 100% لجميع المكتبات الـ 30** ← مرفوض بتدقيق Kahn/BFS في `grand_unification_dag_audit_r37.md`: تصل `R37` متعديًا إلى `24/30` مكتبة قائمة فقط (`80.00%`؛ `168/218` مبرهنة عامة = `77.06%`)، بينما تبقى `6` أوراق تأسيسية عند العمق `0` خارج مخروط الاستيراد (`PoincareRicciBrick`, `R4`, `R6`, `R8`, `R12` بواقع 42 مبرهنة قابلة للربط في `R38`، بالإضافة إلى `R22` المعزولة `[DEAD-END | RT-Circular-R22]`).

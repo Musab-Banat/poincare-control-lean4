@@ -2,7 +2,7 @@
   "tag": "[CONTROL]",
   "problem": "Poincaré Conjecture (3D, solved by Perelman 2002-2003)",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
-  "revision": "R30-s5-s6-bridge",
+  "revision": "R33-master-chain",
   "poincare_only_shortcut": "Colding-Minicozzi (2005/2008) and Perelman III bypass Thurston thick-thin long-time decomposition and Perelman II Theorem 7.4 collapsing completely via finite-time extinction.",
   "stages": [
     {
@@ -22,7 +22,8 @@
         "PoincareODEComparisonR4.lean (4 thms)",
         "PoincareHamiltonReactionR7.lean (6 thms)",
         "Poincare3DWeylPinchingR11.lean (12 thms)",
-        "PoincareHamiltonIveyR23.lean (8 thms; R27 removed dead _hK)"
+        "PoincareHamiltonIveyR23.lean (8 thms; R27 removed dead _hK)",
+        "PoincarePinchingCanonicalBridgeR31.lean (4 thms — 1st REAL TRIPLE cross-import of R23 + R16 + R17)"
       ],
       "remaining_analytic_gap": "DeTurck parabolic PDE short-time existence/uniqueness and Hamilton's 3D tensor maximum principle.",
       "primary_references": [
@@ -52,7 +53,8 @@
         "PoincareShiEstimatesR24.lean (8 thms)",
         "PoincareHarnackLYHR25.lean (8 thms; R27 removed dead _dt/_hdt)",
         "PoincareLDistanceR26.lean (8 thms)",
-        "PoincareSurgeryBudgetBridgeR29.lean (4 thms — REAL double cross-import of R14 + R20)"
+        "PoincareSurgeryBudgetBridgeR29.lean (4 thms — REAL double cross-import of R14 + R20)",
+        "PoincareNoncollapsingCanonicalBridgeR32.lean (4 thms — 2nd REAL TRIPLE cross-import of R18 + R26 + R17, closing full S1-S6 loop)"
       ],
       "remaining_analytic_gap": "PDE derivations of W-entropy, Shi maximum principle, Harnack, and L-geodesic cut-locus barrier analysis.",
       "primary_references": [
@@ -76,7 +78,9 @@
       ],
       "lean_bricks_verified": [
         "PoincareKappaSolutionR16.lean (8 thms)",
-        "PoincareCanonicalNbhdR17.lean (8 thms)"
+        "PoincareCanonicalNbhdR17.lean (8 thms)",
+        "PoincarePinchingCanonicalBridgeR31.lean (4 thms — 1st REAL TRIPLE cross-import of R23 + R16 + R17)",
+        "PoincareNoncollapsingCanonicalBridgeR32.lean (4 thms — 2nd REAL TRIPLE cross-import of R18 + R26 + R17, closing full S1-S6 loop)"
       ],
       "remaining_analytic_gap": "Cheeger-Gromov compactness for Ricci flows and qualitative classification of ancient 3D κ-solutions.",
       "primary_references": [
@@ -164,5 +168,12 @@
         "Morgan-Tian (2007, Ch. 18-19)"
       ]
     }
-  ]
+  ],
+  "master_chain_module": "PoincareMasterChainR33.lean (4 thms — REAL QUINTUPLE cross-import uniting R27 + R29 + R30 + R31 + R32 across all 6 stages S1-S6)",
+  "last_updated_round": "R37-grand-unification",
+  "hygiene_status": "0 dead _h... hypotheses across all 31 .lean libraries (verified in CI #121 @ e0be168)",
+  "next_planned_bridge": "R38: Wire remaining 5 non-circular foundational leaves (PoincareRicciBrick + R4 + R6 + R8 + R12) to achieve 100% non-circular transitive DAG connectivity (30/31 non-circular nodes) + sync governance files to exp/poincare-control",
+  "regularity_sub_spine_module": "PoincareRegularityHarnackBridgeR35.lean (4 thms — REAL QUADRUPLE cross-import R7 + R11 + R24 + R25, CI #115 PASS)",
+  "s4_s5_surgery_extinction_module": "PoincareSurgeryExtinctionBridgeR36.lean (4 thms — 30th library, 8th bridge, 2nd QUADRUPLE cross-import R13 + R15 + R19 + R21, CI #118 PASS)",
+  "apex_unification_module": "PoincareGrandUnificationR37.lean (4 thms — 31st library, 9th bridge, Tier-3 Apex R33 + R35 + R36, 25/31 nodes / 27 edges / depth 4 / 0 cycles, CI #121 PASS)"
 }
