@@ -1,0 +1,175 @@
+import Poincare3DWeylPinchingR11
+import PoincareHamiltonIveyR23
+import PoincareLDistanceShrinkerBridgeR43
+
+-- هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
+--
+-- PoincareHamiltonIveyPinchingBridgeR44.lean — Brick R44 (37th brick, Hamilton-Ivey & Pinching Bridge)
+-- Project: isolated [CONTROL] Poincaré Conjecture Glass-Box (runs/poincare-control/)
+-- Date: 2026-12-23
+-- Lean version: 4.36.0 (pure Init + 3 local imports only, zero Mathlib4)
+-- Scope: Bridges 3D Weyl-vanishing, Einstein iff constant sectional curvature, trace-free
+--   Ricci quadratic identity, and scalar pinching bounds (R11) with Hamilton-Ivey pinching
+--   monotonicity, blow-up vanishing, and reaction-ODE eigenvalue nonnegativity (R23), adds a
+--   rescaling suppression guard, and unites with R43's shrinking S^3 vs Bryant volume-ratio
+--   guard (transitive 36/36 modules).
+-- Allowed axioms only: {propext, Classical.choice, Quot.sound}.
+
+namespace PoincareControlR44
+
+/-- 1. Unites R11 3D Weyl-vanishing (Einstein iff constant sectional curvature) and
+    nonnegative pinching preservation under scalar growth with R23 pinching positivity
+    and preservation under a nonnegative curvature cap. -/
+theorem weyl_vanishing_and_hamilton_ivey_pinching_bridge
+    (l m n R1 R2 k : Int)
+    (hgrow : R1 ≤ R2)
+    (hk : 0 ≤ k)
+    (hn : n ≤ 0)
+    (hpinch : k * (-n) ≤ R1)
+    {X L R Rcap : Int}
+    (hX : 0 < X)
+    (hL : 0 < L)
+    (hP : X * L ≤ R)
+    (hcap : 0 ≤ Rcap) :
+    ((PoincareControlR11.ric1 l m n = PoincareControlR11.ric2 l m n
+        ∧ PoincareControlR11.ric2 l m n = PoincareControlR11.ric3 l m n)
+        ↔ (l = m ∧ m = n))
+      ∧ (0 ≤ k * (-n) ∧ k * (-n) ≤ R2)
+      ∧ 0 < R
+      ∧ X * L ≤ R + Rcap := by
+  have hweyl := PoincareControlR11.einstein_3d_iff_const_sectional l m n
+  have hgrowNonneg :=
+    PoincareControlR11.pinching_ratio_improves_on_growth_nonneg R1 R2 k n hgrow hk hn hpinch
+  have hpos := PoincareControlR23.pinching_forces_scalar_pos hX hL hP
+  have hcapKeep := PoincareControlR23.pinching_preserves_under_nonneg_cap hP hcap
+  exact ⟨hweyl, hgrowNonneg, hpos, hcapKeep⟩
+
+/-- 2. Unites R23 blow-up pinching vanishing and reaction-ODE lowest-eigenvalue
+    nonnegativity with R11 trace-free Ricci quadratic identity and ordered scalar
+    curvature lower bound. -/
+theorem ancient_blowup_nonneg_curvature_from_pinching
+    {X K L R : Int}
+    (hX : 0 < X)
+    (hKL : K ≤ L)
+    (hP : X * L ≤ R)
+    (l m n : Int)
+    (hl : 0 ≤ l)
+    (hm : 0 ≤ m)
+    (hnm : n ≤ m)
+    (hml : m ≤ l) :
+    K * X ≤ R
+      ∧ 0 ≤ n * n + l * m
+      ∧ 3 * (PoincareControlR11.ric1 l m n * PoincareControlR11.ric1 l m n
+              + PoincareControlR11.ric2 l m n * PoincareControlR11.ric2 l m n
+              + PoincareControlR11.ric3 l m n * PoincareControlR11.ric3 l m n)
+            - (PoincareControlR11.ric1 l m n
+                + PoincareControlR11.ric2 l m n
+                + PoincareControlR11.ric3 l m n)
+              * (PoincareControlR11.ric1 l m n
+                  + PoincareControlR11.ric2 l m n
+                  + PoincareControlR11.ric3 l m n)
+          = (l - m) * (l - m) + (m - n) * (m - n) + (n - l) * (n - l)
+      ∧ (6 * n ≤ PoincareControlR11.scal l m n
+          ∧ PoincareControlR11.scal l m n - 6 * n = 2 * (l - n) + 2 * (m - n)) := by
+  have hblow := PoincareControlR23.pinching_blowup_vanishing hX hKL hP
+  have hreact := PoincareControlR23.reaction_lowest_eigenvalue_nonneg_when_sum_nonneg (n := n) hl hm
+  have hricSq := PoincareControlR11.ric_sum_of_squares_from_sectional l m n
+  have hscalLB := PoincareControlR11.pinching_scalar_lower_bound l m n hnm hml
+  exact ⟨hblow, hreact, hricSq, hscalLB⟩
+
+/-- 3. Scaling suppression guard: under rescaling by `Q > 0`, if negative curvature
+    satisfies `Q * neg ≤ C` with scalar curvature `R ≥ 0` and positive tolerance `eps`
+    satisfying `C < eps * Q`, then `neg < eps`. -/
+theorem pinching_ratio_scaling_suppression_guard
+    (Q neg C eps R : Int)
+    (hQ : 0 < Q)
+    (hR : 0 ≤ R)
+    (heps : 0 < eps)
+    (hbound : Q * neg ≤ C)
+    (hgap : C < eps * Q) :
+    neg < eps ∧ 0 ≤ R ∧ 0 < eps * Q := by
+  have hneg : neg < eps := by
+    have hmulLt : Q * neg < eps * Q := Int.lt_of_le_of_lt hbound hgap
+    have hcomm : eps * Q = Q * eps := Int.mul_comm eps Q
+    rw [hcomm] at hmulLt
+    if h : neg < eps then
+      exact h
+    else
+      have hge : eps ≤ neg := by omega
+      have hmul : Q * eps ≤ Q * neg :=
+        Int.mul_le_mul_of_nonneg_left hge (Int.le_of_lt hQ)
+      omega
+  have hposTol : 0 < eps * Q := Int.mul_pos heps hQ
+  exact ⟨hneg, hR, hposTol⟩
+
+/-- 4. Unified Hamilton-Ivey and 3D Weyl-pinching bridge composing Theorems 1, 2, and 3
+    directly with `PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard`,
+    reaching all 36/36 non-circular modules transitively. -/
+theorem hamilton_ivey_pinching_unified_with_r43_apex
+    (l m n R1 R2 k : Int)
+    (hgrow : R1 ≤ R2)
+    (hk : 0 ≤ k)
+    (hn : n ≤ 0)
+    (hpinch : k * (-n) ≤ R1)
+    {X K L R Rcap : Int}
+    (hX : 0 < X)
+    (hL : 0 < L)
+    (hKL : K ≤ L)
+    (hP : X * L ≤ R)
+    (hcap : 0 ≤ Rcap)
+    (hl : 0 ≤ l)
+    (hm : 0 ≤ m)
+    (hnm : n ≤ m)
+    (hml : m ≤ l)
+    (Q neg C eps : Int)
+    (hQ : 0 < Q)
+    (hR : 0 ≤ R)
+    (heps : 0 < eps)
+    (hbound : Q * neg ≤ C)
+    (hgap : C < eps * Q)
+    (nScale vBryant vS3 cVol : Int)
+    (hnScale : 0 < nScale)
+    (hBryant : nScale * vBryant ≤ cVol)
+    (hVolGap : cVol < nScale * vS3) :
+    (((PoincareControlR11.ric1 l m n = PoincareControlR11.ric2 l m n
+        ∧ PoincareControlR11.ric2 l m n = PoincareControlR11.ric3 l m n)
+        ↔ (l = m ∧ m = n))
+      ∧ (0 ≤ k * (-n) ∧ k * (-n) ≤ R2)
+      ∧ 0 < R
+      ∧ X * L ≤ R + Rcap)
+    ∧ (K * X ≤ R
+        ∧ 0 ≤ n * n + l * m
+        ∧ 3 * (PoincareControlR11.ric1 l m n * PoincareControlR11.ric1 l m n
+                + PoincareControlR11.ric2 l m n * PoincareControlR11.ric2 l m n
+                + PoincareControlR11.ric3 l m n * PoincareControlR11.ric3 l m n)
+              - (PoincareControlR11.ric1 l m n
+                  + PoincareControlR11.ric2 l m n
+                  + PoincareControlR11.ric3 l m n)
+                * (PoincareControlR11.ric1 l m n
+                    + PoincareControlR11.ric2 l m n
+                    + PoincareControlR11.ric3 l m n)
+            = (l - m) * (l - m) + (m - n) * (m - n) + (n - l) * (n - l)
+        ∧ (6 * n ≤ PoincareControlR11.scal l m n
+            ∧ PoincareControlR11.scal l m n - 6 * n = 2 * (l - n) + 2 * (m - n)))
+    ∧ (neg < eps ∧ 0 ≤ R ∧ 0 < eps * Q)
+    ∧ (vBryant < vS3) := by
+  have ht1 :=
+    weyl_vanishing_and_hamilton_ivey_pinching_bridge
+      l m n R1 R2 k hgrow hk hn hpinch hX hL hP hcap
+  have ht2 :=
+    ancient_blowup_nonneg_curvature_from_pinching
+      hX hKL hP l m n hl hm hnm hml
+  have ht3 :=
+    pinching_ratio_scaling_suppression_guard
+      Q neg C eps R hQ hR heps hbound hgap
+  have hr43 :=
+    PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard
+      nScale vBryant vS3 cVol hnScale hBryant hVolGap
+  exact ⟨ht1, ht2, ht3, hr43⟩
+
+end PoincareControlR44
+
+#print axioms PoincareControlR44.weyl_vanishing_and_hamilton_ivey_pinching_bridge
+#print axioms PoincareControlR44.ancient_blowup_nonneg_curvature_from_pinching
+#print axioms PoincareControlR44.pinching_ratio_scaling_suppression_guard
+#print axioms PoincareControlR44.hamilton_ivey_pinching_unified_with_r43_apex
