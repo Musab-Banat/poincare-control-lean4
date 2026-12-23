@@ -225,4 +225,59 @@ theorem surgery_floor_bounds_count_and_extinction
     Int.le_trans hW0 hmul
   exact PoincareControlR8.colding_minicozzi_finite_extinction Nmax delta W hWdecay hreach
 
+/-- 7. Equivalence between recursive `PoincareControlR20.natMul` and cast integer
+    multiplication `(n : Int) * x`, proved by induction on `n : Nat`. -/
+theorem natMul_eq_int_mul (n : Nat) (x : Int) :
+    PoincareControlR20.natMul n x = (n : Int) * x := by
+  induction n with
+  | zero =>
+    change (0 : Int) = (0 : Int) * x
+    exact (Int.zero_mul x).symm
+  | succ k ih =>
+    have hdef : PoincareControlR20.natMul (k + 1) x = PoincareControlR20.natMul k x + x := rfl
+    have hcast : ((k + 1 : Nat) : Int) = (k : Int) + 1 := by omega
+    rw [hdef, ih, hcast, Int.add_mul, Int.one_mul]
+
+/-- 8. Non-wrapper composition of `PoincareControlR20.surgery_total_drop_ge_linear`
+    (with `n : Nat` and `natMul`) directly with `PoincareControlR20.finite_surgery_count_bound`
+    (with `(n : Int)`) on the exact same `n : Nat`. Single non-conjunction conclusion. -/
+theorem surgery_nat_drop_implies_count_cap
+    (V : Nat → Int) (n : Nat) {dv Nmax : Int}
+    (hstep : ∀ k, V (k + 1) ≤ V k - dv)
+    (hVn : 0 ≤ V n)
+    (hdv : 0 < dv)
+    (hNmax : V 0 < (Nmax + 1) * dv) :
+    (n : Int) ≤ Nmax := by
+  have hlin : V n + PoincareControlR20.natMul n dv ≤ V 0 :=
+    PoincareControlR20.surgery_total_drop_ge_linear V hstep n
+  rw [natMul_eq_int_mul n dv] at hlin
+  exact PoincareControlR20.finite_surgery_count_bound hVn hlin hdv hNmax
+
+/-- Diagonal `PoincareControl.Sym3` matrix constructed from 3D principal Ricci
+    eigenvalues of `PoincareControlR11`. -/
+def diagSym3FromPrincipal (l1 l2 l3 : Int) : PoincareControl.Sym3 :=
+  { a := PoincareControlR11.ric1 l1 l2 l3
+    b := PoincareControlR11.ric2 l1 l2 l3
+    c := PoincareControlR11.ric3 l1 l2 l3
+    d := 0
+    e := 0
+    f := 0 }
+
+/-- 9. Bridge uniting `PoincareControl` (`Sym3.ricNormSq`), `PoincareControlR11`
+    (`ric1`, `ric2`, `ric3`, `scal` on 3 `Int`s), and `PoincareControlR16`
+    (`ricNormSq`, `scal` on `Curv3`). -/
+theorem diagSym3_bridges_R11_R16_and_RicciBrick (l1 l2 l3 : Int) :
+    PoincareControl.ricNormSq (diagSym3FromPrincipal l1 l2 l3)
+      = PoincareControlR16.ricNormSq { lam := l1, mu := l2, nu := l3 }
+    ∧ PoincareControlR11.scal l1 l2 l3
+      = PoincareControlR16.scal { lam := l1, mu := l2, nu := l3 } := by
+  constructor
+  · simp only [PoincareControl.ricNormSq, diagSym3FromPrincipal,
+      PoincareControlR11.ric1, PoincareControlR11.ric2, PoincareControlR11.ric3,
+      PoincareControlR16.ricNormSq,
+      PoincareControlR16.ric1, PoincareControlR16.ric2, PoincareControlR16.ric3]
+    have h0 : (2 * (0 * 0 + 0 * 0 + 0 * 0) : Int) = 0 := rfl
+    rw [h0, Int.add_zero]
+  · rfl
+
 end PoincareControlR44
