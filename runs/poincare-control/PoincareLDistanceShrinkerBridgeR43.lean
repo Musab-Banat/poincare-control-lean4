@@ -72,9 +72,10 @@ theorem shrinking_s3_vs_bryant_volume_ratio_guard
     (hGap : C < n * vS3) :
     vBryant < vS3 := by
   have hmulLt : n * vBryant < n * vS3 := Int.lt_of_le_of_lt hBryant hGap
-  cases Int.lt_or_ge vBryant vS3 with
-  | inl h => exact h
-  | inr hge =>
+  if h : vBryant < vS3 then
+    exact h
+  else
+    have hge : vS3 ≤ vBryant := by omega
     have hmul : n * vS3 ≤ n * vBryant :=
       Int.mul_le_mul_of_nonneg_left hge (Int.le_of_lt hn)
     omega
