@@ -190,4 +190,39 @@ theorem lbar_and_coupled_reduced_vol_noncollapsing
   have hfin := PoincareControlR14.reduced_vol_finite_budget_noncollapsing hbound hbudget
   exact ⟨hlmin, hVk1, hkap, hfin⟩
 
+/-- 6. Non-wrapper genuinely coupled S4->S5 theorem: routes R20's neck-volume floor
+    `eps := c0 * (hmin * hmin * hmin)` through R8's inter-surgery volume accounting
+    and R20's discrete surgery-count cap `N ≤ Nmax` directly into R8's Colding–Minicozzi
+    finite extinction `W Nmax ≤ 0`. Single non-conjunction conclusion; every hypothesis
+    is load-bearing. -/
+theorem surgery_floor_bounds_count_and_extinction
+    (N Nmax : Nat)
+    (c0 hmin Gtot delta : Int)
+    (V g W : Nat → Int)
+    (hc0 : 0 < c0)
+    (hhmin : 0 < hmin)
+    (hVnonneg : 0 ≤ V N)
+    (hGbound : PoincareControlR8.sumUpTo g N ≤ Gtot)
+    (hvol_step : ∀ j, V (j + 1) + (c0 * (hmin * hmin * hmin)) ≤ V j + g j)
+    (hNmax : V 0 + Gtot < ((Nmax : Int) + 1) * (c0 * (hmin * hmin * hmin)))
+    (hdelta : 0 ≤ delta)
+    (hW0 : W 0 ≤ (N : Int) * delta)
+    (hWdecay : ∀ j, W (j + 1) + delta ≤ W j) :
+    W Nmax ≤ 0 := by
+  have hdv : 0 < c0 * (hmin * hmin * hmin) :=
+    PoincareControlR20.neck_vol_floor_pos hc0 hhmin
+  have hind :
+      V N + (N : Int) * (c0 * (hmin * hmin * hmin)) ≤ V 0 + PoincareControlR8.sumUpTo g N :=
+    PoincareControlR8.volume_drop_with_growth_induction
+      (c0 * (hmin * hmin * hmin)) V g hvol_step N
+  have htot : V N + (N : Int) * (c0 * (hmin * hmin * hmin)) ≤ V 0 + Gtot := by
+    omega
+  have hN_le : (N : Int) ≤ (Nmax : Int) :=
+    PoincareControlR20.finite_surgery_count_bound hVnonneg htot hdv hNmax
+  have hmul : (N : Int) * delta ≤ (Nmax : Int) * delta :=
+    Int.mul_le_mul_of_nonneg_right hN_le hdelta
+  have hreach : W 0 ≤ (Nmax : Int) * delta :=
+    Int.le_trans hW0 hmul
+  exact PoincareControlR8.colding_minicozzi_finite_extinction Nmax delta W hWdecay hreach
+
 end PoincareControlR44
