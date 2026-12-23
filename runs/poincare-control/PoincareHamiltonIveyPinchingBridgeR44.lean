@@ -295,6 +295,33 @@ def extinctDecompToR15 (d : PoincareControlR22.ExtinctDecomp) :
     List PoincareControlR15.PrimeSummand :=
   sphericalSummands d.sphericalOrders ++ handleSummands d.s2xs1Count
 
+private theorem mem_sphericalSummands_allOnes :
+    ∀ (L : List Nat), PoincareControlR22.allOnes L →
+      ∀ p, p ∈ sphericalSummands L → p.isHandle = false ∧ p.pi1Order = 1
+  | [], _, _, hm => by simp [sphericalSummands] at hm
+  | g :: gs, hOnes, p, hm => by
+    simp only [sphericalSummands, List.mem_cons] at hm
+    cases hm with
+    | inl heq =>
+      subst heq
+      exact ⟨rfl, hOnes.1⟩
+    | inr htail =>
+      exact mem_sphericalSummands_allOnes gs hOnes.2 p htail
+
+private theorem all_isS3_sphericalSummands_allOnes :
+    ∀ (L : List Nat),
+      (∀ p, p ∈ sphericalSummands L → PoincareControlR15.isS3 p = true) →
+      PoincareControlR22.allOnes L
+  | [], _ => trivial
+  | g :: gs, hSph => by
+    have hg : PoincareControlR15.isS3 { isHandle := false, pi1Order := g } = true :=
+      hSph { isHandle := false, pi1Order := g } (by simp [sphericalSummands])
+    have hg1 : g = 1 := by
+      simp [PoincareControlR15.isS3] at hg
+      exact hg
+    exact ⟨hg1, all_isS3_sphericalSummands_allOnes gs
+      (fun p hp => hSph p (by simp [sphericalSummands, hp]))⟩
+
 /-- 10. Unified S³ predicate bridge: R22's decomposition-level `isS3` (`Prop`)
     holds iff every prime factor in `extinctDecompToR15 d` satisfies R15's
     factor-level `isS3` (`Bool`). -/
@@ -310,38 +337,22 @@ theorem r22_isS3_iff_r15_all_isS3 (d : PoincareControlR22.ExtinctDecomp) :
         simp only [extinctDecompToR15, List.mem_append] at hmem
         cases hmem with
         | inl hm =>
-          induction L with
-          | nil =>
-            cases hm
-          | cons g gs ih =>
-            simp only [sphericalSummands, List.mem_cons] at hm
-            cases hm with
-            | inl heq =>
-              subst heq
-              exact ⟨rfl, hOnes.1⟩
-            | inr htail =>
-              exact ih hOnes.2 htail
+          exact mem_sphericalSummands_allOnes L hOnes p hm
         | inr hm =>
           rw [hk0] at hm
-          cases hm
+          simp [handleSummands] at hm
       exact PoincareControlR15.all_simply_connected_all_S3 (extinctDecompToR15 ⟨L, k⟩) hSC
     · intro hAll
       constructor
-      · have hSph : ∀ p, p ∈ sphericalSummands L → PoincareControlR15.isS3 p = true :=
-          fun p hp => hAll p (by simp [extinctDecompToR15, hp])
-        induction L with
-        | nil =>
-          trivial
-        | cons g gs ih =>
-          have hg := hSph { isHandle := false, pi1Order := g } (by simp [sphericalSummands])
-          simp [PoincareControlR15.isS3] at hg
-          exact ⟨hg, ih (fun p hp => hSph p (by simp [sphericalSummands, hp]))⟩
+      · exact all_isS3_sphericalSummands_allOnes L
+          (fun p hp => hAll p (by simp [extinctDecompToR15, hp]))
       · cases k with
         | zero => rfl
         | succ k' =>
-          have hBad := hAll { isHandle := true, pi1Order := 0 }
-            (by simp [extinctDecompToR15, handleSummands])
-          simp [PoincareControlR15.isS3] at hBad
+          have hBad : PoincareControlR15.isS3 { isHandle := true, pi1Order := 0 } = true :=
+            hAll { isHandle := true, pi1Order := 0 } (by simp [extinctDecompToR15, handleSummands])
+          have hFalse : false = true := hBad
+          exact Bool.noConfusion hFalse
 
 /-- 11. Coupled non-conjunction S4->S5->S6 theorem: routes R13's excised neck
     volume floor through R8's inter-surgery no-Zeno accounting and R13's surgery
