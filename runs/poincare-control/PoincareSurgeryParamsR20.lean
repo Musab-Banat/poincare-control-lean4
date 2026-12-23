@@ -21,7 +21,7 @@ theorem param_hierarchy_trans
   · omega
 
 theorem cutoff_scale_order
-    {h d r : Int} (_hh : 0 < h) (hd : 0 < d) (_hr : 0 < r)
+    {h d r : Int} (hd : 0 < d)
     (hhd : h ≤ d) (hr1 : 1 ≤ r) :
     h ≤ d * r := by
   have hd_nonneg : 0 ≤ d := by omega
@@ -62,7 +62,7 @@ theorem piecewise_floor_preserved
   exact neck_vol_drop_ge_floor hc0 hhmin (hbound k)
 
 theorem surgery_total_drop_ge_linear
-    (V : Nat → Int) {dv : Int} (_hdv : 0 ≤ dv)
+    (V : Nat → Int) {dv : Int}
     (hstep : ∀ k, V (k + 1) ≤ V k - dv) (n : Nat) :
     V n + natMul n dv ≤ V 0 := by
   induction n with
