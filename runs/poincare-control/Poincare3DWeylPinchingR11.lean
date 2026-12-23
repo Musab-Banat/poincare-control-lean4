@@ -132,7 +132,7 @@ theorem pinching_scalar_lower_bound (l m n : Int)
 
 /-- Monotone pinching preservation under scalar curvature growth. -/
 theorem pinching_ratio_improves_on_growth (R1 R2 k n : Int)
-    (_hR1 : 0 ≤ R1) (hgrow : R1 ≤ R2) (_hk : 0 ≤ k) (_hn : n ≤ 0)
+    (hgrow : R1 ≤ R2)
     (hpinch : k * (-n) ≤ R1) :
     k * (-n) ≤ R2 := by
   exact Int.le_trans hpinch hgrow
@@ -140,7 +140,7 @@ theorem pinching_ratio_improves_on_growth (R1 R2 k n : Int)
 /-- Strengthened form recording nonnegativity of the pinching term alongside
     monotonicity under scalar curvature growth. -/
 theorem pinching_ratio_improves_on_growth_nonneg (R1 R2 k n : Int)
-    (_hR1 : 0 ≤ R1) (hgrow : R1 ≤ R2) (hk : 0 ≤ k) (hn : n ≤ 0)
+    (hgrow : R1 ≤ R2) (hk : 0 ≤ k) (hn : n ≤ 0)
     (hpinch : k * (-n) ≤ R1) :
     0 ≤ k * (-n) ∧ k * (-n) ≤ R2 := by
   constructor
