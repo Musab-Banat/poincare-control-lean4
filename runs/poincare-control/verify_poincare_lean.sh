@@ -5,7 +5,7 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (29 Lean libs) =="
+echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (30 Lean libs) =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -15,16 +15,16 @@ if ! command -v lean >/dev/null 2>&1; then
 fi
 lean --version
 
-echo "== [CONTROL] 3/4: Building all 29 R35 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
+echo "== [CONTROL] 3/4: Building all 30 R36 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
-  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35
+  lake build PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36
 else
-  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35; do
+  for f in PoincareRicciBrick PoincareODEComparisonR4 PoincareS6FreeProductR5 PoincareA5PerfectR6 PoincareHamiltonReactionR7 PoincareNoZenoExtinctionR8 Poincare3DWeylPinchingR11 PoincarePerelmanSolitonConeR12 PoincareSurgeryNeckR13 PoincareReducedVolBridgeR14 PoincarePrimeExtinctionR15 PoincareKappaSolutionR16 PoincareCanonicalNbhdR17 PoincareGaussianDensityR18 PoincareScalarMinSurgeryR19 PoincareSurgeryParamsR20 PoincareExtinctionBoundsR21 PoincareConnectedSumR22 PoincareHamiltonIveyR23 PoincareShiEstimatesR24 PoincareHarnackLYHR25 PoincareLDistanceR26 PoincareConnectedSumBridgeR27 PoincareSurgeryBudgetBridgeR29 PoincareExtinctionS6BridgeR30 PoincarePinchingCanonicalBridgeR31 PoincareNoncollapsingCanonicalBridgeR32 PoincareMasterChainR33 PoincareRegularityHarnackBridgeR35 PoincareSurgeryExtinctionBridgeR36; do
     LEAN_PATH="$DIR" lean -o "$f.olean" "$f.lean"
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 210/210 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 214/214 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -58,6 +58,7 @@ import PoincarePinchingCanonicalBridgeR31
 import PoincareNoncollapsingCanonicalBridgeR32
 import PoincareMasterChainR33
 import PoincareRegularityHarnackBridgeR35
+import PoincareSurgeryExtinctionBridgeR36
 #print axioms PoincareControl.int_sq_nonneg
 #print axioms PoincareControl.int_sq_eq_zero_iff
 #print axioms PoincareControl.ric_traceless_identity
@@ -268,6 +269,10 @@ import PoincareRegularityHarnackBridgeR35
 #print axioms PoincareControlR35.nonneg_cone_harnack_improves_pinching
 #print axioms PoincareControlR35.shi_damped_heat_controls_gradient_and_scalar_reaction
 #print axioms PoincareControlR35.s1_s3_regularity_harnack_engine
+#print axioms PoincareControlR36.neck_surgery_strict_vol_drop_and_bound
+#print axioms PoincareControlR36.surgery_preserves_pinching_scalar_and_width_extinction
+#print axioms PoincareControlR36.width_strict_drop_and_sharper_extinction_barrier
+#print axioms PoincareControlR36.s4_to_s5_surgery_extinction_engine
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -312,4 +317,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 29 Poincare Control Lean 4.36.0 bricks (R35-regularity-bridge, 210/210 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 30 Poincare Control Lean 4.36.0 bricks (R36-surgery-extinction-bridge, 214/214 theorems) verified cleanly =="
