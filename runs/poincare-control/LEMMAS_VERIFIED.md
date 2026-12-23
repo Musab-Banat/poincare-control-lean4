@@ -2,7 +2,7 @@
 
 > **بوابة الصدق:** هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
 > **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `33dec02`)
-> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (R40 — v0.33.0، `CI #131 PASS @ 33dec02`، **33/33 مكتبة، 226/226 نظرية، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
+> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (R41 — v0.34.0، `CI #136 PASS @ cc894f7`، **34/34 مكتبة، 230/230 نظرية، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
 
 **قاعدة العمل الملزمة (إعادة الاستخدام أولًا):** قبل بدء أي جولة أو صياغة لبنة جديدة، تُراجع هذه القائمة لبناء المسارات المتوازية فوق الليّمات المصرّفة هنا بدل إعادة اكتشافها، وتُعزل أي ليمّا مفيدة من أي محاولة فاشلة فورًا بعد التحقق النظيف.
 
@@ -444,3 +444,13 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 - **التدقيق الكمي الموازي**: `modern_debates_quantitative_audit_r40.md` — تحقق من `150/150` زوج `(W_0, C)` لـ $T_{\text{CM}} < T_{\text{P}}$ مع نسبة متزايدة رتيبة من `2` إلى `16` (القيمة الدقيقة `16/3` عند $x=1$).
 - **العائق المرفوض المسجّل**:
   - `[DEAD-END | LinearOnly-ExtinctionRatio-2x]` — افتراض نسبة انقراض ثابتة `2x` بين Colding–Minicozzi وبيرلمان خاطئ في النظام غير الخطي (النسبة الحقيقية تتزايد رتيبًا من `2` إلى `16` مع $W_0/(16\pi C)$).
+### 16. `PoincareSurgeryCapTopologyBridgeR41.lean` (الجولة R41 — `v0.34.0`, `CI #136 PASS @ cc894f7`, جسر طوبولوجيا الجراحة والقبعات / 12th Bridge)
+- **الاستيرادات**: `PoincareSurgeryNeckR13`, `PoincareCanonicalNbhdR17`, `PoincareModernDebatesBridgeR40` (تغطية متعدّية `33/33 = 100.00%` من المكتبات غير الدائرية، `222/222` نظرية عامة غير دائرية، أقصى عمق `7` حواف، `34` عقدة / `38` حافة، `0` دورات).
+- **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
+  1. `PoincareControlR41.neck_cap_euler_and_pinching_stability` — حفظ خاصية أويلر للجراحة ثلاثية الأبعاد (`χ_after = χ_before - 2 + 2*1`) مع حفظ التضييق الخطي (`R13`) وثبات نصف قطر العنق القياسي (`R17`).
+  2. `PoincareControlR41.handle_cut_and_simply_connected_preservation` — حفظ البساطة الاتصالية وانعدام المقابض تحت تسلسلات الجراحة مع إزالة حجم موجب صارم (`≥ 16`) في كل قطع عنق (`R13`).
+  3. `PoincareControlR41.neck_vs_cap_scale_invariant_harnack_guard` — حراسة هارناك ثنائية الجانب وثبات حد تدرج الانحناء قياسيًا لتمييز العنق القياسي `ε-neck` (`R17`).
+  4. `PoincareControlR41.surgery_cap_topology_unified_with_r40_apex` — يوحّد النظريات الثلاث مع `PoincareControlR40.singular_flow_envelope_stability` بتركيب حدود نقي (`have`/`exact`).
+- **التدقيق الكمي الموازي**: `surgery_cap_topology_audit_r41.md` — مقارنة المقياس الدوراني بين الأسطوانة `S^2 × R` وقبعة نصف الكرة/براينت المحدبة (`0/100` عينات سالبة) والقبعة غير المحدبة/المسطحة (`K_rad < 0` وخرق تضييق هاملتون-آيفي)، مع فحص `0..20` جراحة متتالية (`0` خروقات لـ `χ`).
+- **العائق المرفوض المسجّل**:
+  - `[DEAD-END | FlatCapGluing-PinchingBreak]` — لصق قبعة مسطحة أو ذات نقطة انقلاب (`φ'' > 0`) يولّد انحناءً قطريًا سالبًا `K_rad = -φ''/φ < 0` (مثل `-0.016145` عند `α=0.5` و`-0.125` عند `L=4 r_0`) ويكسر شرط تضييق هاملتون-آيفي الموجب.
