@@ -1,8 +1,8 @@
 # [CONTROL] سجل الليّمات والمبرهنات الموثّقة رسميًا — `LEMMAS_VERIFIED.md`
 
 > **بوابة الصدق:** هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
-> **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `ec61d16`)
-> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (`CI #83 PASS`، **14/22 مكتبة، 100/164 مبرهنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
+> **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `2387bac`)
+> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (`CI #125 PASS`، **32/32 مكتبة `v0.32.0`، 222/222 مبرهنة، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
 
 **قاعدة العمل الملزمة (إعادة الاستخدام أولًا):** قبل بدء أي جولة أو صياغة لبنة جديدة، تُراجع هذه القائمة لبناء المسارات المتوازية فوق الليّمات المصرّفة هنا بدل إعادة اكتشافها، وتُعزل أي ليمّا مفيدة من أي محاولة فاشلة فورًا بعد التحقق النظيف.
 
@@ -414,10 +414,23 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 ### أ. الليّمات الجديدة الموثّقة في `R38-foundation-wiring-100pct` (المبرهنات `#203–#206`؛ إجمالي 222 مبرهنة على 32 مكتبة، 0 فرضيات خاملة، 100.00% وصولية غير دائرية)
 | # | الاسم الكامل | التوقيع | الملف | الحالة | التصنيف والاعتماديات |
 |---|---|---|---|---|---|
-| 203 | `PoincareControlR38.ricci_ode_soliton_foundation_bridge` | `(T : Sym3) (p q : Int) (hp hq) (R0 R1 : Nat → Int) (h0 hR0 hR1) (s : Int) (S : Sym3R12) : ...` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (جسر `PoincareRicciBrick + R4 + R12`؛ كوشي–شفارتز عديم الأثر + مقارنة ODE هاملتون + لاسلبية $\mathcal{F}/\mathcal{W}$) |
-| 204 | `PoincareControlR38.homology_sphere_vs_simply_connected_guard` | `(e : Chain1) (he) (f : Chain2) (hf) : ... ∧ A5_nontrivial_and_perfect` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (جسر `PoincareRicciBrick + R6`؛ حارس ضد الخلط بين التماثل $H_1=H_2=0$ والترابط البسيط عبر مثالية $A_5$) |
-| 205 | `PoincareControlR38.no_zeno_and_pinching_cone_convexity_bridge` | `(N K : Nat) (eps Gtot delta : Int) (V g W : Nat → Int) ... : ...` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (جسر `R8 + R12`؛ لا-زينون مع النمو بين الجراحات وتلاشي العرض وتحدّب مخروط الانضغاط) |
-| 206 | `PoincareControlR38.complete_noncircular_poincare_glassbox_apex` | `PoincareRicciBrick + R4 + R6 + R8 + R12 + R37` | `PoincareFoundationWiringBridgeR38.lean` | `PENDING CI` | غير تافه (**قمة الربط السداسي الكامل 100% للمكتبات غير الدائرية `31/31`**؛ عمق 5 و0 دورات، مع استبعاد `R22` المعزولة فقط) |
+| 203 | `PoincareControlR38.ricci_ode_soliton_foundation_bridge` | `(T : Sym3) (p q : Int) (hp hq) (R0 R1 : Nat → Int) (h0 hR0 hR1) (s : Int) (S : Sym3R12) : ...` | `PoincareFoundationWiringBridgeR38.lean` | `PASS (CI #125)` | غير تافه (جسر `PoincareRicciBrick + R4 + R12`؛ كوشي–شفارتز عديم الأثر + مقارنة ODE هاملتون + لاسلبية $\mathcal{F}/\mathcal{W}$) |
+| 204 | `PoincareControlR38.homology_sphere_vs_simply_connected_guard` | `(e : Chain1) (he) (f : Chain2) (hf) : ... ∧ A5_nontrivial_and_perfect` | `PoincareFoundationWiringBridgeR38.lean` | `PASS (CI #125)` | غير تافه (جسر `PoincareRicciBrick + R6`؛ حارس ضد الخلط بين التماثل $H_1=H_2=0$ والترابط البسيط عبر مثالية $A_5$) |
+| 205 | `PoincareControlR38.no_zeno_and_pinching_cone_convexity_bridge` | `(N K : Nat) (eps Gtot delta : Int) (V g W : Nat → Int) ... : ...` | `PoincareFoundationWiringBridgeR38.lean` | `PASS (CI #125)` | غير تافه (جسر `R8 + R12`؛ لا-زينون مع النمو بين الجراحات وتلاشي العرض وتحدّب مخروط الانضغاط) |
+| 206 | `PoincareControlR38.complete_noncircular_poincare_glassbox_apex` | `PoincareRicciBrick + R4 + R6 + R8 + R12 + R37` | `PoincareFoundationWiringBridgeR38.lean` | `PASS (CI #125)` | غير تافه (**قمة الربط السداسي الكامل 100% للمكتبات غير الدائرية `31/31`**؛ عمق 5 و0 دورات، مع استبعاد `R22` المعزولة فقط) |
 
 ### ب. العائق المرفوض المسجّل (`R38`)
 - **`[DEAD-END | HomologyOnly-PoincareSphere-A5]` محاولة إضعاف فرضية حدسية بوانكاريه ثلاثية الأبعاد من الترابط البسيط $\pi_1(M^3) = 1$ إلى التكافؤ التماثلي الصحيح $H_*(M^3; \mathbb{Z}) \cong H_*(S^3; \mathbb{Z})$** ← مرفوض بالتحقق الاستقصائي في `foundation_wiring_100pct_audit_r38.md`: $|A_5|=60$, $[A_5,A_5]=A_5$, $A_5^{\text{ab}}=1$ و$|2I|=120$, $[2I,2I]=2I$, $2I^{\text{ab}}=1$، فتطابق كرة بوانكاريه التماثلية $\Sigma^3 = S^3/2I$ تماثل $S^3$ في كل الدرجات بينما $\pi_1(\Sigma^3) = 2I \neq 1$.
+---
+
+## 14. تحديث التدقيق الهيكلي وفجوات Mathlib4 المرجعية (`R39-hygiene-mathlib4-synthesis`)
+
+> بوابة الصدق: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية.
+
+### أ. التدقيق المعمّق لبوابة ما قبل الرفع وتوازن التعليقات المتداخلة (`32/32` ملف Lean)
+- **توازن التعليقات المتداخلة (`/-` ... `-/`)**: `32/32 PASS` (عمق الإغلاق النهائي `0`، أقصى عمق تداخل `≤ 1`، `0` تعليقات `/-` شاردة داخل سلاسل التوثيق، `0` `/-!` قبل `import`).
+- **الأخطاء المكتشفة ذاتيًا (`#27`)**: رُصد إنجراف `defaultTargets` في `lakefile.toml` (`24/32` بدل `32/32` لغياب الجسور الثمانية `R30–R38` عن `defaultTargets`) وإنجراف ترويسة `LEMMAS_VERIFIED.md` (`CI #83` بدل `CI #125`)، وأُصلحا بالكامل.
+- **المرجع الشامل لفجوات `Mathlib4` ونقاط الجدل الرياضي**: `mathlib4_gaps_and_debates_r39.md`.
+
+### ب. العائق المرفوض المسجّل (`R39`)
+- **`[DEAD-END | PureCore-FullRicciPDE]` محاولة الصياغة الشكلية الكاملة لمعادلات تدفق ريتشي التفاضلية الجزئية (حيلة DeTurck، فضاءات سوبوليف، مبدأ الأعظمية التنسوري لـ Hamilton–Ivey، تراص Cheeger–Gromov، عرض Almgren–Pitts، والجراحة الملساء) داخل نواة `Lean 4.36.0 Init` الخالصة دون `Mathlib4`** ← مرفوض بوصفه غير عملي ضمن `Init` الخالصة؛ ويجب فصل اللبنات الجبرية/التوافقية الموثّقة هنا (`[CONTROL]`) بوضوح عن مرحلة الترقية المستقبلية فوق `Mathlib4`.
