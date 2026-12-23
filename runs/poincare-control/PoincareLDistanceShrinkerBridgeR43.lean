@@ -134,8 +134,3 @@ theorem ldistance_shrinker_unified_with_r42_apex
   exact ⟨ht1, ht2, ht3, hr42⟩
 
 end PoincareControlR43
-
-#print axioms PoincareControlR43.lbar_min_and_reduced_vol_noncollapsing_bridge
-#print axioms PoincareControlR43.shrinker_vs_steady_soliton_asymptotic_separation
-#print axioms PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard
-#print axioms PoincareControlR43.ldistance_shrinker_unified_with_r42_apex

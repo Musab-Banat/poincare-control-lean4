@@ -100,8 +100,3 @@ theorem s1_s3_regularity_harnack_engine
   exact ⟨hcone, htr, hscale, hlow, hmono, hf⟩
 
 end PoincareControlR35
-
-#print axioms PoincareControlR35.reaction_weyl_traceless_bridge
-#print axioms PoincareControlR35.nonneg_cone_harnack_improves_pinching
-#print axioms PoincareControlR35.shi_damped_heat_controls_gradient_and_scalar_reaction
-#print axioms PoincareControlR35.s1_s3_regularity_harnack_engine

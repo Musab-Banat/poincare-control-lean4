@@ -108,8 +108,3 @@ theorem s1_to_s3_canonical_nbhd_pinching_bridge
    neck_radius_scale_invariant s R r⟩
 
 end PoincareControlR31
-
-#print axioms PoincareControlR31.pinching_forces_rotSym_pos_scalar_and_nonneg_ric
-#print axioms PoincareControlR31.blowup_pinching_implies_scaled_grad_and_dt_bounds
-#print axioms PoincareControlR31.pinched_cylinder_neck_strictly_non_einstein_and_harnack
-#print axioms PoincareControlR31.s1_to_s3_canonical_nbhd_pinching_bridge

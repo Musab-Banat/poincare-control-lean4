@@ -119,8 +119,3 @@ theorem s4_to_s5_surgery_extinction_engine
   exact ⟨hsc, hdrop, hmin, hext, hpi3⟩
 
 end PoincareControlR36
-
-#print axioms PoincareControlR36.neck_surgery_strict_vol_drop_and_bound
-#print axioms PoincareControlR36.surgery_preserves_pinching_scalar_and_width_extinction
-#print axioms PoincareControlR36.width_strict_drop_and_sharper_extinction_barrier
-#print axioms PoincareControlR36.s4_to_s5_surgery_extinction_engine

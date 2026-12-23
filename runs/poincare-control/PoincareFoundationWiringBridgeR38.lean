@@ -160,8 +160,3 @@ theorem complete_noncircular_poincare_glassbox_apex
   exact ⟨hb1, hb2, hb3, h37⟩
 
 end PoincareControlR38
-
-#print axioms PoincareControlR38.ricci_ode_soliton_foundation_bridge
-#print axioms PoincareControlR38.homology_sphere_vs_simply_connected_guard
-#print axioms PoincareControlR38.no_zeno_and_pinching_cone_convexity_bridge
-#print axioms PoincareControlR38.complete_noncircular_poincare_glassbox_apex

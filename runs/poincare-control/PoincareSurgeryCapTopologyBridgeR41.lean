@@ -114,8 +114,3 @@ theorem surgery_cap_topology_unified_with_r40_apex
   exact ⟨ht1, ht2, ht3, hr40⟩
 
 end PoincareControlR41
-
-#print axioms PoincareControlR41.neck_cap_euler_and_pinching_stability
-#print axioms PoincareControlR41.handle_cut_and_simply_connected_preservation
-#print axioms PoincareControlR41.neck_vs_cap_scale_invariant_harnack_guard
-#print axioms PoincareControlR41.surgery_cap_topology_unified_with_r40_apex

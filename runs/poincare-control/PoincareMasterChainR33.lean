@@ -170,8 +170,3 @@ theorem master_poincare_glassbox_spine_s1_to_s6
   exact ⟨h13.1, h13.2.1, h13.2.2, h23.1, h23.2.1, h23.2.2, h42.1, h42.2, h56.1, h56.2⟩
 
 end PoincareControlR33
-
-#print axioms PoincareControlR33.master_s1_s2_s3_blowup_control
-#print axioms PoincareControlR33.master_s4_s2_s3_surgery_preserves_canonical_scale
-#print axioms PoincareControlR33.master_s1_s3_s5_s6_pinching_to_endgame
-#print axioms PoincareControlR33.master_poincare_glassbox_spine_s1_to_s6

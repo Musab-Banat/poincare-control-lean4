@@ -243,8 +243,3 @@ theorem grand_poincare_glassbox_unification_s1_to_s6
   exact ⟨h33, h35, h36⟩
 
 end PoincareControlR37
-
-#print axioms PoincareControlR37.regularity_blowup_unification
-#print axioms PoincareControlR37.surgery_canonical_extinction_unification
-#print axioms PoincareControlR37.regularity_surgery_extinction_chain
-#print axioms PoincareControlR37.grand_poincare_glassbox_unification_s1_to_s6

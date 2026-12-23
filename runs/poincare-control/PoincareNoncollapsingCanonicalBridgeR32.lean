@@ -71,8 +71,3 @@ theorem s2_to_s3_noncollapsing_canonical_bridge
    neck_radius_scale_invariant s R r⟩
 
 end PoincareControlR32
-
-#print axioms PoincareControlR32.scaled_noncollapsing_preserves_neck_and_grad
-#print axioms PoincareControlR32.mu_monotone_kappa_and_two_sided_harnack
-#print axioms PoincareControlR32.lmin_jacobian_and_scaled_dt_bound
-#print axioms PoincareControlR32.s2_to_s3_noncollapsing_canonical_bridge

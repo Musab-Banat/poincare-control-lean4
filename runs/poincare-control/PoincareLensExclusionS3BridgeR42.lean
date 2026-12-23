@@ -149,8 +149,3 @@ theorem lens_exclusion_unified_with_r41_apex
   exact ⟨ht1, ht2, ht3, hr41⟩
 
 end PoincareControlR42
-
-#print axioms PoincareControlR42.lens_and_handle_factors_excluded_from_simply_connected_sum
-#print axioms PoincareControlR42.finite_extinction_and_prime_s3_collapse
-#print axioms PoincareControlR42.spherical_quotient_order_one_forces_s3
-#print axioms PoincareControlR42.lens_exclusion_unified_with_r41_apex

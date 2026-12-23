@@ -100,8 +100,3 @@ theorem colding_minicozzi_4pi_preserves_s6_collapse
    noncircular_s6_collapse hP d hHandleGivesZ hOrderGivesZMod hNoZero⟩
 
 end PoincareControlR30
-
-#print axioms PoincareControlR30.extinction_implies_pi3_nontrivial_and_finite_bound
-#print axioms PoincareControlR30.extinct_simply_connected_kills_handles_and_lenses
-#print axioms PoincareControlR30.s5_to_s6_poincare_endgame_collapse
-#print axioms PoincareControlR30.colding_minicozzi_4pi_preserves_s6_collapse
