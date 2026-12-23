@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R46-natmul-diag-bridges-kappa-audit)
+# [CONTROL] Local & CI verification script for runs/poincare-control (Lean 4.36.0 — R47-s5s6-iss3-bridge-extinction-audit)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -27,7 +27,7 @@ else
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 248/248 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 250/250 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -317,6 +317,8 @@ import PoincareHamiltonIveyPinchingBridgeR44
 #print axioms PoincareControlR44.natMul_eq_int_mul
 #print axioms PoincareControlR44.surgery_nat_drop_implies_count_cap
 #print axioms PoincareControlR44.diagSym3_bridges_R11_R16_and_RicciBrick
+#print axioms PoincareControlR44.r22_isS3_iff_r15_all_isS3
+#print axioms PoincareControlR44.neck_budget_extinction_implies_connSum_s3
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -361,4 +363,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R46-natmul-diag-bridges-kappa-audit, 248/248 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R47-s5s6-iss3-bridge-extinction-audit, 250/250 theorems) verified cleanly =="
