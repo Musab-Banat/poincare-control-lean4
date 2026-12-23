@@ -167,9 +167,27 @@ theorem hamilton_ivey_pinching_unified_with_r43_apex
       nScale vBryant vS3 cVol hnScale hBryant hVolGap
   exact ⟨ht1, ht2, ht3, hr43⟩
 
-end PoincareControlR44
+/-- 5. Red-Team coupled `Vk/Vtilde` noncollapsing theorem: derives `1 ≤ Vk` on the
+    exact same reduced-volume variable `Vk` from `1 + budget ≤ V0`, `n * eps ≤ budget`,
+    and `V0 - n * eps ≤ Vk`, then feeds `1 ≤ Vk` directly into R14 kappa-noncollapsing
+    together with R26's 3D `lmin` bound and R14's upper budget bound. -/
+theorem lbar_and_coupled_reduced_vol_noncollapsing
+    {lmin tau V0 Vk n eps budget vol r3 kappa : Int}
+    (htau : 0 < tau)
+    (hLbar : 4 * tau * lmin ≤ 6 * tau)
+    (hV0 : 1 + budget ≤ V0)
+    (hbound : Vk ≤ V0 + n * eps)
+    (hdrop : V0 - n * eps ≤ Vk)
+    (hbudget : n * eps ≤ budget)
+    (hr3 : 0 ≤ r3)
+    (hkappa : 0 ≤ kappa)
+    (hbridge : kappa * r3 * Vk ≤ vol) :
+    2 * lmin ≤ 3 ∧ 1 ≤ Vk ∧ kappa * r3 ≤ vol ∧ Vk ≤ V0 + budget := by
+  have hlmin := PoincareControlR26.lmin_3d_bound_from_lbar htau hLbar
+  have hVk1 : 1 ≤ Vk := by omega
+  have hkap :=
+    PoincareControlR14.kappa_noncollapsing_from_reduced_vol vol r3 kappa Vk hr3 hkappa hVk1 hbridge
+  have hfin := PoincareControlR14.reduced_vol_finite_budget_noncollapsing hbound hbudget
+  exact ⟨hlmin, hVk1, hkap, hfin⟩
 
-#print axioms PoincareControlR44.weyl_vanishing_and_hamilton_ivey_pinching_bridge
-#print axioms PoincareControlR44.ancient_blowup_nonneg_curvature_from_pinching
-#print axioms PoincareControlR44.pinching_ratio_scaling_suppression_guard
-#print axioms PoincareControlR44.hamilton_ivey_pinching_unified_with_r43_apex
+end PoincareControlR44
