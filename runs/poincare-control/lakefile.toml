@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.27.0"
+version = "0.28.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -127,3 +127,7 @@ roots = ["PoincarePinchingCanonicalBridgeR31"]
 [[lean_lib]]
 name = "PoincareNoncollapsingCanonicalBridgeR32"
 roots = ["PoincareNoncollapsingCanonicalBridgeR32"]
+
+[[lean_lib]]
+name = "PoincareMasterChainR33"
+roots = ["PoincareMasterChainR33"]
