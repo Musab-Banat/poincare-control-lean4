@@ -24,7 +24,15 @@ defaultTargets = [
   "PoincareHarnackLYHR25",
   "PoincareLDistanceR26",
   "PoincareConnectedSumBridgeR27",
-  "PoincareSurgeryBudgetBridgeR29"
+  "PoincareSurgeryBudgetBridgeR29",
+  "PoincareExtinctionS6BridgeR30",
+"PoincarePinchingCanonicalBridgeR31",
+"PoincareNoncollapsingCanonicalBridgeR32",
+"PoincareMasterChainR33",
+"PoincareRegularityHarnackBridgeR35",
+"PoincareSurgeryExtinctionBridgeR36",
+"PoincareGrandUnificationR37",
+"PoincareFoundationWiringBridgeR38",
 ]
 
 [[lean_lib]]
