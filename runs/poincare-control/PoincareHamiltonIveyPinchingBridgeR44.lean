@@ -1,6 +1,7 @@
 import Poincare3DWeylPinchingR11
 import PoincareHamiltonIveyR23
 import PoincareLDistanceShrinkerBridgeR43
+import PoincareConnectedSumR22
 
 -- هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
 --
@@ -278,6 +279,111 @@ theorem diagSym3_bridges_R11_R16_and_RicciBrick (l1 l2 l3 : Int) :
       PoincareControlR16.ric1, PoincareControlR16.ric2, PoincareControlR16.ric3]
     have h0 : (2 * (0 * 0 + 0 * 0 + 0 * 0) : Int) = 0 := rfl
     rw [h0, Int.add_zero]
-  · rfl
+  · rf
+/-- Convert a list of spherical quotient orders into R15 prime summands. -/
+def sphericalSummands : List Nat → List PoincareControlR15.PrimeSummand
+  | [] => []
+  | g :: gs => { isHandle := false, pi1Order := g } :: sphericalSummands gs
+
+/-- Create `k` handle (`S² × S¹`) summands in R15 representation. -/
+def handleSummands : Nat → List PoincareControlR15.PrimeSummand
+  | 0 => []
+  | k + 1 => { isHandle := true, pi1Order := 0 } :: handleSummands k
+
+/-- Translate an R22 `ExtinctDecomp` into a list of R15 `PrimeSummand` factors. -/
+def extinctDecompToR15 (d : PoincareControlR22.ExtinctDecomp) :
+    List PoincareControlR15.PrimeSummand :=
+  sphericalSummands d.sphericalOrders ++ handleSummands d.s2xs1Count
+
+/-- 10. Unified S³ predicate bridge: R22's decomposition-level `isS3` (`Prop`)
+    holds iff every prime factor in `extinctDecompToR15 d` satisfies R15's
+    factor-level `isS3` (`Bool`). -/
+theorem r22_isS3_iff_r15_all_isS3 (d : PoincareControlR22.ExtinctDecomp) :
+    PoincareControlR22.isS3 d ↔
+      ∀ p, p ∈ extinctDecompToR15 d → PoincareControlR15.isS3 p = true := by
+  cases d with
+  | mk L k =>
+    constructor
+    · intro ⟨hOnes, hk0⟩
+      have hSC : PoincareControlR15.allSimplyConnected (extinctDecompToR15 ⟨L, k⟩) := by
+        intro p hmem
+        simp only [extinctDecompToR15, List.mem_append] at hmem
+        cases hmem with
+        | inl hm =>
+          induction L with
+          | nil =>
+            cases hm
+          | cons g gs ih =>
+            simp only [sphericalSummands, List.mem_cons] at hm
+            cases hm with
+            | inl heq =>
+              subst heq
+              exact ⟨rfl, hOnes.1⟩
+            | inr htail =>
+              exact ih hOnes.2 htail
+        | inr hm =>
+          rw [hk0] at hm
+          cases hm
+      exact PoincareControlR15.all_simply_connected_all_S3 (extinctDecompToR15 ⟨L, k⟩) hSC
+    · intro hAll
+      constructor
+      · have hSph : ∀ p, p ∈ sphericalSummands L → PoincareControlR15.isS3 p = true :=
+          fun p hp => hAll p (by simp [extinctDecompToR15, hp])
+        induction L with
+        | nil =>
+          trivial
+        | cons g gs ih =>
+          have hg := hSph { isHandle := false, pi1Order := g } (by simp [sphericalSummands])
+          simp [PoincareControlR15.isS3] at hg
+          exact ⟨hg, ih (fun p hp => hSph p (by simp [sphericalSummands, hp]))⟩
+      · cases k with
+        | zero => rfl
+        | succ k' =>
+          have hBad := hAll { isHandle := true, pi1Order := 0 }
+            (by simp [extinctDecompToR15, handleSummands])
+          simp [PoincareControlR15.isS3] at hBad
+
+/-- 11. Coupled non-conjunction S4->S5->S6 theorem: routes R13's excised neck
+    volume floor through R8's inter-surgery no-Zeno accounting and R13's surgery
+    count cap to bound `N ≤ K`, feeds `K` into R15's forced-width finite extinction,
+    bridges extinction collapse via `r22_isS3_iff_r15_all_isS3`, and closes with
+    R22's connected-sum S³ preservation. Every hypothesis is load-bearing. -/
+theorem neck_budget_extinction_implies_connSum_s3
+    (N K : Nat)
+    (L r Gtot g drop : Int)
+    (V gvol W : Nat → Int)
+    (d1 d2 : PoincareControlR22.ExtinctDecomp)
+    (hL : 1 ≤ L)
+    (hr : 1 ≤ r)
+    (hVnonneg : 0 ≤ V N)
+    (hGbound : PoincareControlR8.sumUpTo gvol N ≤ Gtot)
+    (hvol_step : ∀ j, V (j + 1) + PoincareControlR13.neckVolRemoved L r ≤ V j + gvol j)
+    (hbudget_cap : V 0 + Gtot < 16 * ((K : Int) + 1))
+    (hgd : g ≤ drop)
+    (hW0 : W 0 ≤ (N : Int) * (drop - g))
+    (hWstep : ∀ j, W (j + 1) ≤ W j + g - drop)
+    (hcol : W K ≤ 0 →
+      ∀ p, p ∈ extinctDecompToR15 d1 → PoincareControlR15.isS3 p = true)
+    (hd2 : PoincareControlR22.isS3 d2) :
+    PoincareControlR22.isS3 (PoincareControlR22.connSum d1 d2) := by
+  have hnozeno : (N : Int) * PoincareControlR13.neckVolRemoved L r ≤ V 0 + Gtot :=
+    PoincareControlR8.no_zeno_with_inter_surgery_growth
+      N (PoincareControlR13.neckVolRemoved L r) Gtot V gvol hVnonneg hGbound hvol_step
+  have hN_nonneg : (0 : Int) ≤ (N : Int) := by omega
+  have h16N : 16 * (N : Int) ≤ V 0 + Gtot :=
+    PoincareControlR13.surgery_count_bound_from_neck
+      (N : Int) L r (V 0 + Gtot) hN_nonneg hL hr hnozeno
+  have hN_le_K : (N : Int) ≤ (K : Int) := by omega
+  have hdg_nonneg : 0 ≤ drop - g := by omega
+  have hmul : (N : Int) * (drop - g) ≤ (K : Int) * (drop - g) :=
+    Int.mul_le_mul_of_nonneg_right hN_le_K hdg_nonneg
+  have hreach : W 0 ≤ (K : Int) * (drop - g) :=
+    Int.le_trans hW0 hmul
+  have hExt : W K ≤ 0 :=
+    PoincareControlR15.forced_width_finite_extinction W g drop K hWstep hreach
+  have hd1 : PoincareControlR22.isS3 d1 :=
+    (r22_isS3_iff_r15_all_isS3 d1).mpr (hcol hExt)
+  exact PoincareControlR22.connSum_s3_preserves d1 d2 hd1 hd2
+l
 
 end PoincareControlR44
