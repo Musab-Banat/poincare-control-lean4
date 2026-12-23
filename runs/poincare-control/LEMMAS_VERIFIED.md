@@ -2,7 +2,7 @@
 
 > **بوابة الصدق:** هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
 > **المستودع / الفرع:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control` @ `33dec02`)
-> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (R42 — v0.35.0، `CI #141 PASS @ bddc5ab`، **35/35 مكتبة، 234/234 نظرية، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
+> **بوابة Lean 4.36.0:** `COMPILED & AXIOM-VERIFIED` (R44 — v0.37.0، `CI #150 PASS @ 86f4851`، **37/37 مكتبة، 242/242 نظرية، 100% وصولية غير دائرية، 0 فرضيات خاملة، 0 تعليقات متداخلة غير متوازنة**، `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، المسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`).
 
 **قاعدة العمل الملزمة (إعادة الاستخدام أولًا):** قبل بدء أي جولة أو صياغة لبنة جديدة، تُراجع هذه القائمة لبناء المسارات المتوازية فوق الليّمات المصرّفة هنا بدل إعادة اكتشافها، وتُعزل أي ليمّا مفيدة من أي محاولة فاشلة فورًا بعد التحقق النظيف.
 
@@ -464,3 +464,20 @@ abla f|^2)$ تحت $(g,	au,r)\mapsto(s^2 g, s^2	au, sr)$ يفرض اقتران $
 - **التدقيق الكمي الموازي**: `lens_space_s3_exclusion_audit_r42.md` — فحص 10 أشكال كروية `S^3/Γ` (`L(2,1)..L(11,1)`, `D*_8`, `2T`, `2O`, `2I`) تحت التدفق الموحّد `g(t)=(1-4t)g_0`: تطابق تام `0.0` في `K(t)` و`R(t)` وزمن الانقراض `T_ext = 0.25` مع هبوط نسبة الحجم `1/|Γ| ≤ 0.5` حتى `0.008333` (`S^3/2I` ذي `H_1 = 0`).
 - **العائق المرفوض المسجّل**:
   - `[DEAD-END | LocalExtinctionOnly-LensAmbiguity]` — الانحناء الموجب المحلي وزمن الانقراض المنتهي وحدهما (حتى مع `H_1 = 0` كما في `S^3/2I`) عاجزان عن تمييز `S^3` عن الفضاءات العدسية `L(p,q)` أو حواصل القسمة الكروية `S^3/Γ` دون شرط البساطة الاتصالية العالمي `π_1(M) = 1`.
+
+### 18. `PoincareLDistanceShrinkerBridgeR43.lean` (الجولة R43 — `v0.36.0`, `CI #147 PASS @ bf8aa15`, جسر مسافة `L` والسوليتون المتقلّص / 14th Bridge)
+- **الاستيرادات**: `PoincareReducedVolBridgeR14`, `PoincareLDistanceR26`, `PoincareLensExclusionS3BridgeR42` (`36` عقدة، `44` حافة، تغطية غير دائرية `35/35 = 100.00%`).
+- **إصلاح Lean 4.36.0 (`CI #146 → #147`)**: استبدال `Int.lt_or_ge` غير الموجودة في `Init` النقي بنمط `if h : vBryant < vS3 then ... else ...` القياسي.
+- **النظريات (`4/4` موثّقة)**: `lbar_min_and_reduced_vol_noncollapsing_bridge`, `shrinker_vs_steady_soliton_asymptotic_separation`, `shrinking_s3_vs_bryant_volume_ratio_guard`, `ldistance_shrinker_unified_with_r42_apex`.
+- **العائق المرفوض المسجّل**: `[DEAD-END | SteadySoliton-PositiveAVR]` — افتراض حد سفلي موجب صارم للحجم المختزل المقارب `lim_{τ→∞} Ṽ(τ) > 0` خاطئ لسوليتون براينت الثابت ثلاثي الأبعاد لأن نمو حجمه التربيعي يفرض `Ṽ(τ) = O(τ^{-1/2}) → 0`.
+
+### 19. `PoincareHamiltonIveyPinchingBridgeR44.lean` (الجولة R44 — `v0.37.0`, `CI #150 PASS @ 86f4851`, جسر تضييق فايل وهاملتون-آيفي / 15th Bridge)
+- **الاستيرادات**: `Poincare3DWeylPinchingR11`, `PoincareHamiltonIveyR23`, `PoincareLDistanceShrinkerBridgeR43` (تغطية متعدّية `36/36 = 100.00%` من المكتبات غير الدائرية، `234/234` نظرية عامة غير دائرية، أقصى عمق `10` حواف، `37` عقدة / `47` حافة، `0` دورات).
+- **النظريات (`4/4` موثّقة بـ `#print axioms` وCI الصارمة `{propext, Classical.choice, Quot.sound}`)**:
+  1. `PoincareControlR44.weyl_vanishing_and_hamilton_ivey_pinching_bridge` — يوحّد تلاشي فايل ثلاثي الأبعاد (`R11`) وحفظ التضييق مع إيجابية التضييق وحفظه تحت قبعة غير سالبة (`R23`).
+  2. `PoincareControlR44.ancient_blowup_nonneg_curvature_from_pinching` — يوحّد تلاشي التضييق عند التفجّر ولاسالبية أدنى قيمة ذاتية (`R23`) مع متطابقة ريتشي عديمة الأثر والحد السفلي للانحناء السلمي (`R11`).
+  3. `PoincareControlR44.pinching_ratio_scaling_suppression_guard` — حارس قمع الانحناء السالب تحت إعادة القياس `Q > 0` (`neg < eps`) بنمط `if/else` القياسي الآمن في Lean 4.36.0.
+  4. `PoincareControlR44.hamilton_ivey_pinching_unified_with_r43_apex` — يوحّد النظريات الثلاث مع `PoincareControlR43.shrinking_s3_vs_bryant_volume_ratio_guard` بتركيب حدود نقي (`have`/`exact`).
+- **التدقيق الكمي الموازي**: `hamilton_ivey_3d_vs_4d_audit_r44.md` — هبوط $\tilde{\nu}_{\min}(Q)$ في 3D من `-2.852054` ($Q=10^1$) إلى `-0.066603` ($Q=10^9$) بمقياس $1/\ln Q \to 0$ مقابل فشل 4D (`W ≠ 0`) حيث تبقى $\tilde{\lambda}_1 = -1.0$ بعيدة عن الصفر.
+- **العائق المرفوض المسجّل**:
+  - `[DEAD-END | 4DWeylNonzero-PinchingFailure]` — في الأبعاد `n ≥ 4` حيث `W ≠ 0`، ينهار تضييق هاملتون-آيفي ولا تفرض حدود التفجّر انحناءً مقطعيًا غير سالب تلقائيًا (كما في الحلول القديمة رباعية الأبعاد hyperkähler التي تفشل لكل `c > e³ ≈ 20.0855`).
