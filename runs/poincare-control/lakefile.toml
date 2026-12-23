@@ -1,5 +1,5 @@
 name = "poincare_control"
-version = "0.32.0"
+version = "0.33.0"
 defaultTargets = [
   "PoincareRicciBrick",
   "PoincareODEComparisonR4",
@@ -33,6 +33,7 @@ defaultTargets = [
 "PoincareSurgeryExtinctionBridgeR36",
 "PoincareGrandUnificationR37",
 "PoincareFoundationWiringBridgeR38",
+"PoincareModernDebatesBridgeR40",
 ]
 
 [[lean_lib]]
@@ -153,3 +154,6 @@ roots = ["PoincareGrandUnificationR37"]
 [[lean_lib]]
 name = "PoincareFoundationWiringBridgeR38"
 roots = ["PoincareFoundationWiringBridgeR38"]
+
+[[lean_lib]]
+name = "PoincareModernDebatesBridgeR40"
