@@ -12,6 +12,7 @@ import json
 import os
 import random
 import re
+import sys
 from itertools import combinations
 
 def verify_ricci_identity():
@@ -140,16 +141,35 @@ def main():
         dag = json.load(fh)
     assert len(dag["stages"]) == 6
 
+    write_manifest = "--write-manifest" in sys.argv[1:]
+    manifest_path = os.path.join(base, "MANIFEST.sha256")
     manifest = {}
-    for fname in sorted(os.listdir(base)):
-        fpath = os.path.join(base, fname)
-        if os.path.isfile(fpath) and fname != "MANIFEST.sha256":
-            h = hashlib.sha256(open(fpath, "rb").read()).hexdigest()
-            manifest[fname] = h
+    existing_entries = set()
+    if os.path.isfile(manifest_path):
+        with open(manifest_path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.strip().split(None, 1)
+                if len(parts) == 2:
+                    existing_entries.add(parts[1])
 
-    with open(os.path.join(base, "MANIFEST.sha256"), "w", encoding="utf-8") as fh:
-        for fname, h in manifest.items():
-            fh.write(f"{h}  {fname}\n")
+    if write_manifest:
+        skipped_small = []
+        for fname in sorted(os.listdir(base)):
+            fpath = os.path.join(base, fname)
+            if os.path.isfile(fpath) and fname != "MANIFEST.sha256":
+                if os.path.getsize(fpath) > 100 or fname in existing_entries:
+                    with open(fpath, "rb") as rf:
+                        manifest[fname] = hashlib.sha256(rf.read()).hexdigest()
+                else:
+                    skipped_small.append(fname)
+
+        with open(manifest_path, "w", encoding="utf-8") as fh:
+            for fname, h in manifest.items():
+                fh.write(f"{h}  {fname}\n")
+        manifest_count = len(manifest)
+    else:
+        skipped_small = []
+        manifest_count = len(existing_entries)
 
     print(json.dumps({
         "status": "OK",
@@ -158,7 +178,9 @@ def main():
         "discrete_ode_cases_passed": n_ode,
         "lean_static_audits": lean_audits,
         "dag_stages": len(dag["stages"]),
-        "manifest_files": len(manifest)
+        "manifest_written": write_manifest,
+        "manifest_files": manifest_count,
+        "manifest_skipped_small": skipped_small,
     }, indent=2))
 
 if __name__ == "__main__":

@@ -5,7 +5,10 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-echo "== [CONTROL] 1/4: Python algebraic, simplicial, ODE & static audit (32 Lean libs) =="
+echo "== [CONTROL] 1/4: Verifying MANIFEST.sha256 checksums =="
+(cd "$DIR" && sha256sum -c MANIFEST.sha256)
+
+echo "== [CONTROL] 1b/4: Python algebraic, simplicial, ODE & static audit (37 Lean libs) =="
 python3 verify_algebra.py
 
 echo "== [CONTROL] 2/4: Checking Lean 4.36.0 toolchain =="
@@ -14,9 +17,6 @@ if ! command -v lean >/dev/null 2>&1; then
   exit 1
 fi
 lean --version
-
-echo "== [CONTROL] 2b/4: Verifying MANIFEST.sha256 checksums =="
-(cd "$DIR" && sha256sum -c MANIFEST.sha256)
 
 echo "== [CONTROL] 3/4: Building all 37 R44 Lean 4.36.0 libraries (including cross-import PoincareConnectedSumBridgeR27) =="
 if command -v lake >/dev/null 2>&1; then
@@ -27,7 +27,7 @@ else
   done
 fi
 
-echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 250/250 theorems) =="
+echo "== [CONTROL] 4/4: STRICT WHITELIST axiom hygiene audit ({propext, Classical.choice, Quot.sound} ONLY — 251/251 theorems) =="
 TMP_AUDIT="$(mktemp /tmp/poincare_axiom_audit_XXXXXX.lean)"
 trap 'rm -f "$TMP_AUDIT" "$DIR"/*.olean' EXIT
 
@@ -319,6 +319,7 @@ import PoincareHamiltonIveyPinchingBridgeR44
 #print axioms PoincareControlR44.diagSym3_bridges_R11_R16_and_RicciBrick
 #print axioms PoincareControlR44.r22_isS3_iff_r15_all_isS3
 #print axioms PoincareControlR44.neck_budget_extinction_implies_connSum_s3
+#print axioms PoincareControlR44.r22_isS3_iff_r27_allSummandsAreS3
 EOF
 
 if command -v lake >/dev/null 2>&1; then
@@ -363,4 +364,4 @@ if checked != expected:
 print(f"STRICT WHITELIST PASS: {checked}/{expected} theorems strictly within {sorted(ALLOWED)}")
 PYEOF
 
-echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R47-s5s6-iss3-bridge-extinction-audit, 250/250 theorems) verified cleanly =="
+echo "== [CONTROL] PASS: All 37 Poincare Control Lean 4.36.0 bricks (R47-s5s6-iss3-bridge-extinction-audit, 251/251 theorems) verified cleanly =="

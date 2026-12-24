@@ -398,4 +398,36 @@ theorem neck_budget_extinction_implies_connSum_s3
     (r22_isS3_iff_r15_all_isS3 d1).mpr (hcol hExt)
   exact PoincareControlR22.connSum_s3_preserves d1 d2 hd1 hd2
 
+/-- Translate an R22 `ExtinctDecomp` into an R5/R27 `ConnectedSumDecomp`. -/
+def extinctDecompToR5 (d : PoincareControlR22.ExtinctDecomp) :
+    PoincareControlR5.ConnectedSumDecomp :=
+  { sphericalOrders := d.sphericalOrders, handleCount := d.s2xs1Count }
+
+private theorem allOnes_iff_forall_eq_one :
+    ∀ (L : List Nat), PoincareControlR22.allOnes L ↔ ∀ n, n ∈ L → n = 1
+  | [] => ⟨fun _ _ h => by simp at h, fun _ => trivial⟩
+  | g :: gs =>
+    let ih := allOnes_iff_forall_eq_one gs
+    ⟨fun ⟨hg, hgs⟩ n hn => by
+        simp only [List.mem_cons] at hn
+        cases hn with
+        | inl heq => subst heq; exact hg
+        | inr htail => exact ih.mp hgs n htail,
+     fun hall =>
+        ⟨hall g (by simp), ih.mpr (fun n hn => hall n (by simp [hn]))⟩⟩
+
+/-- 12. R22 <-> R27 S³ predicate bridge: R22's `isS3 d` holds iff R5/R27's
+    `allSummandsAreS3 (extinctDecompToR5 d)` holds, closing S4 -> S5 -> S6 directly
+    into `PoincareControlR27.noncircular_s6_collapse`. -/
+theorem r22_isS3_iff_r27_allSummandsAreS3 (d : PoincareControlR22.ExtinctDecomp) :
+    PoincareControlR22.isS3 d ↔
+      PoincareControlR5.allSummandsAreS3 (extinctDecompToR5 d) := by
+  cases d with
+  | mk L k =>
+    constructor
+    · intro ⟨hOnes, hk0⟩
+      exact ⟨hk0, (allOnes_iff_forall_eq_one L).mp hOnes⟩
+    · intro ⟨hk0, hall⟩
+      exact ⟨(allOnes_iff_forall_eq_one L).mpr hall, hk0⟩
+
 end PoincareControlR44
