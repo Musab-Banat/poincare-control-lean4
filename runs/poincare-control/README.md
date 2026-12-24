@@ -3,28 +3,27 @@
 **بوابة الصدق:** هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
 
 - **Repository / Branch:** `Musab-Banat/poincare-control-lean4` (`exp/poincare-control`, isolated under `runs/poincare-control/`)
-- **CI Status:** **PASS** — `poincare-control-ci.yml` (`Lean v4.36.0`, **6/6 libraries compiled**, **31/31 `#print axioms` checks** restricted strictly to `{propext, Classical.choice, Quot.sound}`; `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, `0 custom axioms`).
-- **Strict Red-Scale Score:** **`3/5`** (verified partial Lean 4.36.0 bricks + glass-box dependency DAG; `4+/5` is forbidden for partial reconstructions).
+- **CI Status:** **PASS** — `poincare-control-ci.yml` (`Lean v4.36.0`, **37/37 libraries compiled**, **250/250 `#print axioms` checks** restricted strictly to `{propext, Classical.choice, Quot.sound}`; `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, `0 custom axioms`, `MANIFEST.sha256` verified).
+- **Strict Red-Scale Score:** **`3/5`** (verified partial Lean 4.36.0 algebraic/structural bricks + glass-box dependency DAG + Arabic human-understanding guide; `4+/5` is forbidden for partial reconstructions).
 
-## Verified Lean 4.36.0 Bricks (`Init`-only, zero Mathlib4)
-1. `PoincareRicciBrick.lean` (292 lines): 3D algebraic Ricci inequality ($3|\mathrm{Ric}|^2 - R^2$, equality iff Einstein) and complete integral simplicial homology of $\partial\Delta^4 \cong S^3$.
-2. `PoincareODEComparisonR4.lean` (125 lines): discrete Hamilton scalar ODE monotonicity and comparison bounds.
-3. `PoincareS6FreeProductR5.lean` (156 lines): counterexample separation ($\mathbb{Z}$, $\mathbb{Z}/p\mathbb{Z}$, Poincaré homology sphere $S^3/I^*$) and Stage `S6` connected-sum summand collapse.
-4. `PoincareA5PerfectR6.lean` (142 lines): non-triviality and perfectness of $A_5$ (commutator killing under homomorphisms to abelian groups).
-5. `PoincareHamiltonReactionR7.lean` (135 lines): 3D nonnegative curvature cone inwardness and scalar reaction bridge inequality.
-6. `PoincareNoZenoExtinctionR8.lean` (99 lines): discrete volume-drop no-Zeno surgery bound ($N\varepsilon \le V(0) + G_{\mathrm{tot}}$) and discrete Colding–Minicozzi width extinction ($W(K) \le 0$).
+## Positioning Against Full Lean 4 Formalizations (2026)
 
-## Glass-Box Architecture & Literature Dossiers
-- `dependency_dag.json` (`R9-ci7-verified`): 6-stage Dependency DAG (`S1`–`S6`) mapping each verified Lean brick alongside its remaining analytic/PDE gap.
-- `falsification_r2.md`: adversarial falsification log (`R1 -> R2`) and counterexample matrix.
-- `glassbox_controversies_r9.md`: four key mathematical controversies/gaps (Perelman II Thm 7.4, surgery parameter non-circularity, Perelman III vs. Colding–Minicozzi 2008 sweepout width, 2006 completeness debate & Moise 3D smooth structure).
-- `kleiner_lott_vs_morgan_tian_r10.md`: comparison matrix of **Kleiner–Lott (2008)** vs. **Morgan–Tian (2007/2015)** across `S2`–`S5`, plus Qi S. Zhang (2009) and Bamler–Kleiner (2022) context.
+This `[CONTROL]` repository is a **lightweight, `Init`-only (zero Mathlib4) educational and structural reconstruction** illustrating the algebraic, combinatorial, and logical bridges of Perelman's proof. For complete, end-to-end analytical PDE and Riemannian-geometry formalizations in Lean 4, see the two full benchmarks:
 
-## Reproducibility
-```bash
-bash runs/poincare-control/verify_poincare_lean.sh
-```
-Covers `verify_algebra.py` (`1006 + 300 + 200 PASS`, static audit, SHA-256 manifest), `lake build` for all 6 libraries on `leanprover/lean4:v4.36.0`, and the 31-theorem `#print axioms` audit.
+| Project | Route & Smoothing | Scope | Primary References |
+| :--- | :--- | :--- | :--- |
+| **`frenzymath/PoincareConjecture`** (PKU@AI4Math) | Morgan–Tian route + Hamilton–Cairns smoothing + direct $\mathcal{L}$-geometry + MT 2015 corrigendum | Full end-to-end 3D **Poincaré Conjecture** (`PoincareLib/`, 18-chapter blueprint) | [`arXiv:2610.08329`](https://arxiv.org/abs/2610.08329) · [Repo](https://github.com/frenzymath/PoincareConjecture) |
+| **`DifferentialGeometry`** (Qin, Liao, Khaitan, Chow) | Hamilton–Perelman route + Moise PL smoothing + $\mathcal{F}/\mathcal{W}$ & $\mathcal{L}$-geometry + MT 2015 corrigendum | Full end-to-end 3D **Poincaré Conjecture** (`v0.1.3`) + **Thurston Geometrization** (`v1.0.0`, `GC.Endpoint.geometrization`, `sorry`-free) | [`arXiv:2609.33842v1`](https://arxiv.org/html/2609.33842v1) · [`arXiv:2610.13897v1`](https://arxiv.org/html/2610.13897v1) · [Repo](https://github.com/qinz1yang/differential-geometry) |
+| **`poincare-control-lean4` (`[CONTROL]`)** | Algebraic, ODE-comparison, volume-budget, and connected-sum models (no Mathlib4) | **37/37** compiled Lean 4.36.0 bricks (**250/250** theorems) + Arabic Glass-Box Guide | `runs/poincare-control/` (this branch) |
 
-## Git Branch Isolation Policy
-Commit strictly on branch `exp/poincare-control` inside `runs/poincare-control/` only. Never force-push and never touch `Musab-Banat.github.io`, `bsd-higher-rank-lean4`, `hodge-lean4`, `ns-comoving-leray-lean4`, or Antigravity #1/#2 files.
+## Human-Understanding Guide (Arabic)
+- **`HUMAN_GUIDE_POINCARE_AR.md`**: Unified Arabic guide covering the entire proof chain (`Moise / Hamilton–Cairns → S1 → S2 → S3 → S4 → S5 → S6`) plus the **Thurston Geometrization** extension (Thick–Thin decomposition & the 8 3D geometries), Python/SymPy-verified geometric intuition tables, side-by-side comparisons with `frenzymath` and `DifferentialGeometry` (`v1.0.0`), genuine post-Perelman controversies ($\delta > 0$ surgery non-uniqueness vs. Bamler–Kleiner $\delta \to 0$ canonical singular Ricci flow; Brendle 2020 & BDS 2021 $\kappa$-solution classification; Morgan–Tian 2015 Section 19.2 corrigendum), and a bilingual glossary.
+
+## Architecture of the 37 Verified Lean 4.36.0 Bricks (`Init`-only)
+- **Foundations (`R1–R8`):** 3D algebraic Ricci inequality & $\partial\Delta^4 \cong S^3$ simplicial homology (`PoincareRicciBrick`), discrete Hamilton scalar ODE comparison (`R4`), Stage `S6` free-product / connected-sum collapse & counterexamples (`R5`), $A_5$ perfectness (`R6`), 3D curvature cone inwardness (`R7`), discrete no-Zeno surgery bound & Colding–Minicozzi width extinction (`R8`).
+- **Stage Modules (`R11–R26`):** 3D Weyl pinching (`R11`), Perelman soliton cone (`R12`), surgery neck budget (`R13`), reduced volume non-collapsing (`R14`), prime extinction (`R15`), extinction bounds (`R21`), topological reconstruction (`R22`), Hamilton–Ivey (`R23`), Shi derivative estimates (`R24`), Harnack LYH (`R25`), and $\mathcal{L}$-distance (`R26`).
+- **Cross-Stage Bridges & Unification (`R29–R44`):** Surgery-budget, extinction-collapse, pinching-canonical, noncollapsing-canonical, master chain `S1–S6`, regularity/Harnack, modern debates, surgery-cap topology, lens-space exclusion, $\mathcal{L}$-distance shrinker, and Hamilton–Ivey pinching bridges (`PoincareHamiltonIveyPinchingBridgeR44`), all wired with zero orphan `.lean` files and verified against `MANIFEST.sha256`.
+
+## Audit & Ledger Files
+- `LEMMAS_VERIFIED.md`: Complete ledger of verified Lean 4.36.0 theorems, axiom checks, and rejected dead-ends.
+- `MANIFEST.sha256`: SHA-256 integrity manifest checked on every CI run (must be regenerated whenever any tracked `.lean` or `.md` file is updated).
