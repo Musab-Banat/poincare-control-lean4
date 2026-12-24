@@ -2,7 +2,7 @@
   "tag": "[CONTROL]",
   "problem": "Poincaré Conjecture (3D, solved by Perelman 2002-2003)",
   "honesty_gate": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
-  "revision": "R33-master-chain",
+  "revision": "R47",
   "poincare_only_shortcut": "Colding-Minicozzi (2005/2008) and Perelman III bypass Thurston thick-thin long-time decomposition and Perelman II Theorem 7.4 collapsing completely via finite-time extinction.",
   "stages": [
     {
