@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الخريطة البصرية المرجعية لحدسية بوانكاريه وحدسية التهنديس — [CONTROL]</title>
+<style>
+  :root {
+    --bg-1: #0b1120;
+    --bg-2: #111b33;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+    --accent-violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 18px 48px;
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    color: var(--text-main);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.15), transparent 42%),
+      radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.12), transparent 45%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    line-height: 1.65;
+    text-align: right;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .honesty-banner {
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 14px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    font-weight: 700;
+    color: #fde68a;
+    backdrop-filter: blur(10px);
+  }
+  header {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 26px 28px;
+    backdrop-filter: blur(14px);
+    margin-bottom: 22px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.85rem;
+    color: #ffffff;
+  }
+  .subtitle {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .kpi .label { font-size: 0.8rem; color: var(--text-muted); }
+  .kpi .val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+  .c-green { color: var(--accent-emerald); }
+  .c-cyan { color: var(--accent-cyan); }
+  .c-amber { color: var(--accent-amber); }
+  .c-violet { color: var(--accent-violet); }
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 26px 0 14px;
+    color: #e2e8f0;
+    border-right: 4px solid var(--accent-cyan);
+    padding-right: 12px;
+  }
+  .grid-stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    backdrop-filter: blur(12px);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .badge.ext {
+    background: rgba(167, 139, 250, 0.18);
+    color: var(--accent-violet);
+    border-color: rgba(167, 139, 250, 0.4);
+  }
+  .badge.final {
+    background: rgba(52, 211, 153, 0.18);
+    color: var(--accent-emerald);
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .card p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+  .eq {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    direction: ltr;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    color: #e0f2fe;
+    margin-top: 6px;
+  }
+  .chart-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    backdrop-filter: blur(12px);
+    margin-top: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: right;
+    vertical-align: top;
+  }
+  th {
+    color: var(--accent-cyan);
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .debates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  a { color: var(--accent-cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="honesty-banner">
+    بوابة الصدق [CONTROL]: هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية
+  </div>
+
+  <header>
+    <h1>الخريطة البصرية المرجعية: حدسية بوانكاريه وحدسية التهنديس (3D)</h1>
+    <p class="subtitle">مسار هاميلتون–بيرلمان الكامل (Moise / Hamilton–Cairns → S1–S6 → التهنديس) ومقارنة التصويل في Lean 4 حتى ديسمبر 2026</p>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="label">حالة CI (exp/poincare-control)</div>
+        <div class="val c-green">CI #181 PASS (7492796)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">لبنات Lean 4.36.0 النقية</div>
+        <div class="val c-cyan">37/37 مكتبة · 250 نظرية</div>
+      </div>
+      <div class="kpi">
+        <div class="label">المسلّمات المسموحة</div>
+        <div class="val c-green">قياسية فقط (0 sorry)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">المقياس الأحمر [CONTROL]</div>
+        <div class="val c-amber">3/5 (السقف الجزئي)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">التصويل الكامل للتهنديس</div>
+        <div class="val c-violet">DifferentialGeometry v1.0.0</div>
+      </div>
+    </div>
+  </header>
+
+  <h2>سلسلة البرهان الكاملة (من التنعيم إلى S³ والتهنديس)</h2>
+  <div class="grid-stages">
+    <div class="card">
+      <span class="badge">البوابة المسبقة</span>
+      <h3>التنعيم ثلاثي الأبعاد</h3>
+      <p>تحويل متعدد الشُعب الطوبولوجي إلى أملس فريد قبل تشغيل تدفق ريتشي: Moise PL في DifferentialGeometry أو Hamilton–Cairns في frenzymath.</p>
+      <div class="eq">Top³ ⟶ Smooth³ (unique)</div>
+    </div>
+
+    <div class="card">
+      <span class="badge">المرحلة S1</span>
+      <h3>فايل = 0 وهاميلتون–آيفي</h3>
+      <p>في البعد الثالث يختفي تنسور فايل تطابقيًا، فيهيمن الانحناء الموجب على السالب عند انفجار التفردات.</p>
+      <div class="eq">R ≥ (−λ₁)(ln(−λ₁) + ln(1+t) − 3)</div>
+    </div>
+
+    <div class="card">
+      <span class="badge">المرحلة S2</span>
+      <h3>منع الانهيار وطرد السيجار</h3>
+      <p>رتابة إنتروبيا F/W والحجم المختزل لبيرلمان تمنع انهيار الحجم وتطرد سوليتون السيجار (Σ²×ℝ) من نماذج التكبير.</p>
+      <div class="eq">Vol(B(x,r)) ≥ κ r³</div>
+    </div>
+
+    <div class="card">
+      <span class="badge">المرحلة S3</span>
+      <h3>حلول κ والجوار المعياري</h3>
+      <p>كل نقطة عالية الانحناء تقع حتمًا داخل عنق أسطواني (ε-neck) أو قبعة (ε-cap) أو مكوّن كروي متراص موجب الانحناء.</p>
+      <div class="eq">Neck (S²×ℝ) ∪ Cap (B³) ∪ S³/Γ</div>
+    </div>
+
+    <div class="card">
+      <span class="badge">المرحلة S4</span>
+      <h3>الجراحة وتناهيها</h3>
+      <p>قصّ الأعناق عند δ &gt; 0 ولصق القبعة المعيارية؛ كل جراحة تقتطع حجمًا أدنى c·h³ فيتناهى عدد الجراحات على كل فترة [0, T].</p>
+      <div class="eq">r(t)=√(r₀²−2t),  N ≤ V_max/(c·h³) &lt; ∞</div>
+    </div>
+
+    <div class="card">
+      <span class="badge">المرحلة S5</span>
+      <h3>الانقراض في زمن منتهٍ</h3>
+      <p>لأن π₁(M)=1، يتناقص عرض المسح W(g) عبر غاوس–بونيه وتقصير المنحنيات (مع تصحيح Morgan–Tian 2015) حتى الصفر في زمن منتهٍ.</p>
+      <div class="eq">dW/dt ≤ −4π + [3 / 4(t+C)] W(t)</div>
+    </div>
+
+    <div class="card">
+      <span class="badge final">المرحلة S6 — النتيجة</span>
+      <h3>إعادة البناء إلى S³</h3>
+      <p>عكس الجراحات يعطي جمعًا متصلًا لفضاءات كروية ومقابض S²×S¹؛ وبزايفرت–فان كامبن مع π₁(M)=1 تتلاشى كل العوامل غير التافهة.</p>
+      <div class="eq">π₁(M)=Γ₁*…*Γₖ*Fₘ=1 ⟹ M ≅ S³</div>
+    </div>
+
+    <div class="card">
+      <span class="badge ext">الامتداد — π₁(M) ≠ 1</span>
+      <h3>حدسية التهنديس لثورستون</h3>
+      <p>عند عدم الانقراض (t→∞)، ينقسم الفضاء إلى قلب سميك زائدي (ℍ³) وقطع رقيقة منهارة (5 هندسات) تفصلها طارات T².</p>
+      <div class="eq">M(t) = M_thick(ℍ³) ∪ M_thin(Graph)</div>
+    </div>
+  </div>
+
+  <h2>مقارنة مسارات التطور الثلاثة تحت تدفق ريتشي (r₀ = 1)</h2>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 230" width="100%" height="auto" role="img" aria-label="تطور نصف القطر r(t) لكل من الكرة S3 والفضاء الإقليدي E3 والفضاء الزائدي H3 تحت تدفق ريتشي">
+      <rect x="0" y="0" width="760" height="230" rx="12" fill="rgba(15,23,42,0.55)" />
+      <!-- Axes -->
+      <line x1="70" y1="190" x2="710" y2="190" stroke="#64748b" stroke-width="1.5" />
+      <line x1="70" y1="25" x2="70" y2="190" stroke="#64748b" stroke-width="1.5" />
+      <!-- Grid lines -->
+      <line x1="70" y1="135" x2="710" y2="135" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4" />
+      <line x1="70" y1="80" x2="710" y2="80" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4" />
+      <!-- Labels -->
+      <text x="58" y="194" fill="#94a3b8" font-size="12" text-anchor="end">0</text>
+      <text x="58" y="139" fill="#94a3b8" font-size="12" text-anchor="end">1.0</text>
+      <text x="58" y="84" fill="#94a3b8" font-size="12" text-anchor="end">2.0</text>
+      <text x="70" y="210" fill="#94a3b8" font-size="12" text-anchor="middle">t=0</text>
+      <text x="230" y="210" fill="#fb7185" font-size="12" text-anchor="middle">t=0.25 (انقراض S³)</text>
+      <text x="390" y="210" fill="#94a3b8" font-size="12" text-anchor="middle">t=0.50</text>
+      <text x="550" y="210" fill="#94a3b8" font-size="12" text-anchor="middle">t=0.75</text>
+      <text x="700" y="210" fill="#94a3b8" font-size="12" text-anchor="middle">t=1.00</text>
+      <!-- E3: r(t) = 1.0 -->
+      <line x1="70" y1="135" x2="700" y2="135" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4" />
+      <!-- S3: r(t) = sqrt(1 - 4t) from t=0 (70,135) to t=0.25 (230,190) -->
+      <path d="M 70 135 Q 195 142 230 190" fill="none" stroke="#fb7185" stroke-width="3.2" />
+      <circle cx="230" cy="190" r="5" fill="#fb7185" />
+      <!-- H3: r(t) = sqrt(1 + 4t) from t=0 (70,135) to t=1 (700, 67) -->
+      <path d="M 70 135 C 210 112, 430 85, 700 67" fill="none" stroke="#38bdf8" stroke-width="3.2" />
+      <!-- Legend -->
+      <text x="695" y="54" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="end">ℍ³: r(t)=√(1+4t) — تمدد نحو K̃ = −1/4</text>
+      <text x="695" y="126" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="end">𝔼³: r(t)=1 — نقطة ثابتة</text>
+      <text x="242" y="176" fill="#fb7185" font-size="13" font-weight="700" text-anchor="start">S³: r(t)=√(1−4t)</text>
+    </svg>
+  </div>
+
+  <h2>مقارنة مشاريع التصويل الرسمي في Lean 4 (ديسمبر 2026)</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>المشروع</th>
+          <th>المسار المعتمد</th>
+          <th>نطاق التصويل</th>
+          <th>المرجع الأساسي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>frenzymath/PoincareConjecture</strong></td>
+          <td>مورغان–تيان + Hamilton–Cairns + مسار L المباشر + تصحيح 2015</td>
+          <td>حدسية بوانكاريه ثلاثية الأبعاد كاملة (دون التهنديس)</td>
+          <td>arXiv:2610.08329</td>
+        </tr>
+        <tr>
+          <td><strong>DifferentialGeometry (v1.0.0)</strong></td>
+          <td>هاميلتون–بيرلمان + Moise PL + F/W وL + تصحيح 2015</td>
+          <td>بوانكاريه كاملة (v0.1.3) + <strong>حدسية التهنديس كاملة</strong> (GC.Endpoint.geometrization، 0 sorry)</td>
+          <td>arXiv:2609.33842v1 · arXiv:2610.13897v1</td>
+        </tr>
+        <tr>
+          <td><strong>poincare-control-lean4 [CONTROL]</strong></td>
+          <td>نماذج جبرية وتفاضلية متقطعة ومنطقية دون Mathlib4</td>
+          <td>37/37 لبنة محقّقة (250 نظرية) + دليل عربي وخريطة اعتماديات</td>
+          <td>exp/poincare-control (CI #181)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>أبرز ثلاث نقاط جدل وبحث رياضي بعد بيرلمان</h2>
+  <div class="debates">
+    <div class="card">
+      <h3>1. لا وحدانية الجراحة (δ &gt; 0) مقابل التدفق الشاذ (δ → 0)</h3>
+      <p>جراحة بيرلمان كافية لبوانكاريه والتهنديس لكنها تعتمد على خيارات القطع. حُسمت الوحدانية بتدفق ريتشي الشاذ القانوني لدى Kleiner–Lott (2017) وBamler–Kleiner (2017–2019) وصولًا إلى حدسية سميل المعمّمة.</p>
+    </div>
+    <div class="card">
+      <h3>2. تصنيف حلول κ القديمة (2020–2021)</h3>
+      <p>لم يحتج بيرلمان إلى التصنيف التام لحلول κ، لكن Brendle (2020) وBrendle–Daskalopoulos–Sesum (2021) أثبتا لاحقًا أنه لا يوجد سوى الأسطوانة وسوليتون براينت والكرة المستديرة وبيضوي بيرلمان.</p>
+    </div>
+    <div class="card">
+      <h3>3. تصحيح Morgan–Tian (2015) القسم 19.2</h3>
+      <p>أصلح الورق arXiv:1512.00699 فجوة تقنية في الليما 19.7 لتطور الانحناء الجيوديسي k² عبر التنظيم الأملس h_ε = √(k²+ε²)، وقد أدرجه كلا التصويلين الكاملين في Lean 4.</p>
+    </div>
+  </div>
+
+  <footer>
+    مشروع الصندوق الزجاجي [CONTROL] — Musab-Banat/poincare-control-lean4 · الجولة R55 · ديسمبر 2026
+  </footer>
+</div>
+</body>
+</html>
