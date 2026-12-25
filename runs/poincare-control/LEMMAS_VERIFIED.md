@@ -529,3 +529,14 @@ u}_{\min}$ يهبط من `-2.852054` إلى `-0.066603` بمقياس $1/\ln Q 	o
   - **التحقق العددي**: على الكرة المستديرة $S^3$ ($r_0=1, R_0=6$) يحقق الإشارة الصحيحة $dA/dt \le -4\pi - \frac{1}{2} R_{\min}(t) A(t)$ مساواة دقيقة ($-16\pi$، $T_{\text{ext}}=0.250000$)، وللانحناء الابتدائي السالب $R_0 < 0$ تتحقق الهوية الكونية لقمة المساحة $(t_{\text{peak}}+c)/(T_{\text{ext}}+c) = (3/4)^4 = 81/256 = 0.3164062500$.
 - **العائق المرفوض المسجّل**:
   - `[DEAD-END | S5-RminSign]` — كتابة $+\frac{1}{2} R_{\min}(t) A(t)$ بدلًا من $-\frac{1}{2} R_{\min}(t) A(t)$ في متباينة مساحة المسح تحوّل الانجراف الابتدائي على $S^3$ إلى $+8\pi > 0$ وتفجّر المساحة إلى $+\infty$ (`677.21` عند `t=0.249`) دون انقراض؛ الحد الموجب $+\frac{3}{4(t+c)} W(t)$ ينشأ فقط عندما $R_{\min}(t) < 0$.
+### 24. الجولات R68–R70 — إغلاق حوكمة-2، المبرهنة 251، وسجل الادعاءات `A–F` (2026-12-25)
+- **المبرهنة الـ 251 الموثّقة في `48a764a` (`CI #184`، `PoincareHamiltonIveyPinchingBridgeR44.lean`)**:
+  - `PoincareControlR44.r22_isS3_iff_r27_allSummandsAreS3 (d : PoincareControlR22.ExtinctDecomp) : PoincareControlR22.isS3 d ↔ PoincareControlR5.allSummandsAreS3 (extinctDecompToR5 d)` — يغلق جسر `R22 ↔ R27` ويرفع الوصولية الحية من الجذر الفريد `PoincareHamiltonIveyPinchingBridgeR44` إلى **`37/37` (100.00%)**.
+- **إغلاق ثغرة حوكمة-2 الدائرية (`48a764a`)**:
+  - حجب إعادة كتابة `MANIFEST.sha256` في `verify_algebra.py` خلف `--write-manifest` مع حارس `size > 100 bytes`، ونقل `sha256sum -c MANIFEST.sha256` إلى الخطوة `1/4` في `verify_poincare_lean.sh`.
+- **الفصل الصارم لبنود Lean 4 الخمسة وتصنيف `research_claims.json` (`A–F` دون دمج)**:
+  - `zero_sorry = true` | `zero_custom_axioms = true` | `standard_axioms_only = true` (`251/251` عامة + `27` خاصة ضمن `{propext, Classical.choice, Quot.sound}`) | `ci_build_verified = true` (`CI #184`, `Lean 4.36.0`, `Init`-only) | `proves_intended_3d_poincare_conjecture = false` (`[CONTROL]` إعادة بناء جزئية فقط).
+  - التوزيع غير المدمج: **الفئة A** (`2` وحدة / `20` مبرهنة عامة: `PoincareA5PerfectR6`, `PoincareS6FreeProductR5`)، **الفئة B** (`35` وحدة / `231` مبرهنة عامة: وكلاء جبرية/بنيوية شرطية)، **الفئة C** (`3` شهادات حتمية في `verify_algebra.py`)، **الفئة D** (`0`)، **الفئة E** (`1` ملاحظة خارج النطاق حول `SPC4` مقابل بوانكاريه 3D المحلولة)، **الفئة F** (`6` فجوات PDE تحليلية غير موثّقة هنا مع إحالة إلى `frenzymath/PoincareConjecture` و`qinz1yang/differential-geometry v1.0.0`).
+- **تجميد التضخيم وملاحظة ملفات البايت الواحد**:
+  - يسري تجميد كامل على إضافة أي ملفات أو مبرهنات `Rxx` شكلية جديدة.
+  - الملفات التاريخية السبعة بحجم بايت واحد (`glassbox_controversies_r9.md`, `hamilton_ivey_3d_vs_4d_audit_r44.md`, `kleiner_lott_vs_morgan_tian_r10.md`, `mathlib4_bridge_and_edge_audit_r11.md`, `s2_entropy_s1_convexity_r12.md`, `s3_s4_surgery_neck_r13.md`, `s5_s6_extinction_prime_r15.md`) مُعلّمة صراحةً كبقايا هيكلية تاريخية قيد الاستبدال أو الإزالة النظيفة عند تحديث `MANIFEST.sha256`.

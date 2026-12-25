@@ -1,0 +1,786 @@
+{
+  "schema_version": "1.0.0",
+  "tag": "[CONTROL]",
+  "honesty_gate_ar": "هذه المسألة محلولة، وأنا أقدّم مخططًا/إعادة بناء جزئية",
+  "honesty_gate_en": "This problem is SOLVED (Perelman 2002-2003); this repository is an isolated [CONTROL] partial algebraic/structural reconstruction in Init-only Lean 4.36.0 and does NOT prove the 3D Poincare Conjecture.",
+  "repository": "Musab-Banat/poincare-control-lean4",
+  "branch": "exp/poincare-control",
+  "audited_baseline_commit": "48a764a",
+  "audited_ci_run": {
+    "run_number": 184,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/Musab-Banat/poincare-control-lean4/actions/runs/51600215983"
+  },
+  "red_scale_score": "3/5 [CONTROL]",
+  "lean4_verification_five_separate_items": {
+    "1_zero_sorry": true,
+    "2_zero_custom_axioms": true,
+    "3_standard_axioms_only": true,
+    "3_allowed_axioms_whitelist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "3_verified_public_theorems_via_ci_harness": 251,
+    "3_private_helper_lemmas": 27,
+    "4_full_ci_build_verified": true,
+    "4_toolchain": "leanprover/lean4:v4.36.0",
+    "4_compiled_modules": 37,
+    "5_proves_intended_3d_poincare_conjecture": false,
+    "5_note": "Proves only finite/algebraic/combinatorial theorems (Class A: 2 modules / 20 public theorems) and conditional structural/algebraic proxies (Class B: 35 modules / 231 public theorems). Full smooth 3-manifold PDEs are Class F (not formalized here)."
+  },
+  "classification_definitions": {
+    "A": "Formally proved in Lean 4 and establishes the exact intended mathematical claim without missing analytic hypotheses.",
+    "B": "Formally verified in Lean 4 as a conditional, algebraic, discrete, or structural proxy (NOT the full smooth 3-manifold PDE theorem).",
+    "C": "Finite deterministic computational certificate (Python exact integer verification).",
+    "D": "Numerical or empirical evidence.",
+    "E": "Open conjecture (explicitly distinguished from the solved 3D Poincare Conjecture).",
+    "F": "Incomplete / NOT formalized in this repository (analytic/geometric PDE gaps)."
+  },
+  "class_counts_never_merge": {
+    "A": 2,
+    "B": 35,
+    "C": 3,
+    "D": 0,
+    "E": 1,
+    "F": 6
+  },
+  "lean_public_theorem_counts_by_class_never_merge": {
+    "A": 20,
+    "B": 231
+  },
+  "external_full_lean4_benchmarks": [
+    {
+      "name": "frenzymath/PoincareConjecture",
+      "scope": "3D Poincare Conjecture (full Mathlib4/Lean4 formalization)",
+      "arxiv": "arXiv:2610.08329",
+      "url": "https://github.com/frenzymath/PoincareConjecture"
+    },
+    {
+      "name": "qinz1yang/differential-geometry",
+      "scope": "3D Poincare Conjecture (v0.1.3) & Thurston Geometrization (v1.0.0, GC.Endpoint.geometrization, sorry-free)",
+      "arxiv": [
+        "arXiv:2609.33842v1",
+        "arXiv:2610.13897v1"
+      ],
+      "url": "https://github.com/qinz1yang/differential-geometry"
+    }
+  ],
+  "claims": [
+    {
+      "id": "LEAN-Poincare3DWeylPinchingR11",
+      "class": "B",
+      "file": "Poincare3DWeylPinchingR11.lean",
+      "stage": "S1",
+      "public_theorems": 12,
+      "private_lemmas": 4,
+      "claim_summary": "Algebraic 3D Weyl vanishing / sectional-to-Ricci reconstruction identities on integer triples.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareA5PerfectR6",
+      "class": "A",
+      "file": "PoincareA5PerfectR6.lean",
+      "stage": "S6-guard",
+      "public_theorems": 13,
+      "private_lemmas": 0,
+      "claim_summary": "Alternating group A5 is perfect ([A5, A5] = A5), so its abelianization vanishes; demonstrates algebraically why H1(M)=0 does not imply pi1(M)=1 (Poincare homology sphere obstruction).",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": true
+      }
+    },
+    {
+      "id": "LEAN-PoincareCanonicalNbhdR17",
+      "class": "B",
+      "file": "PoincareCanonicalNbhdR17.lean",
+      "stage": "S3",
+      "public_theorems": 8,
+      "private_lemmas": 2,
+      "claim_summary": "Algebraic two-sided Harnack and inverse-sqrt gradient bound inequalities.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareConnectedSumBridgeR27",
+      "class": "B",
+      "file": "PoincareConnectedSumBridgeR27.lean",
+      "stage": "S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge wiring S6 free-product retraction to exclusion of S2xS1 handles and lens factors.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareConnectedSumR22",
+      "class": "B",
+      "file": "PoincareConnectedSumR22.lean",
+      "stage": "S6",
+      "public_theorems": 8,
+      "private_lemmas": 3,
+      "claim_summary": "Inductive ExtinctDecomp list model for connected-sum trivial-pi1 collapse to S3.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareExtinctionBoundsR21",
+      "class": "B",
+      "file": "PoincareExtinctionBoundsR21.lean",
+      "stage": "S5",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Discrete width-decay rate and finite-time extinction barrier inequalities.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareExtinctionS6BridgeR30",
+      "class": "B",
+      "file": "PoincareExtinctionS6BridgeR30.lean",
+      "stage": "S5->S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge linking finite extinction proxy to S6 handle/lens exclusion.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareFoundationWiringBridgeR38",
+      "class": "B",
+      "file": "PoincareFoundationWiringBridgeR38.lean",
+      "stage": "S1-S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural wiring connecting foundational R4/R6/R8/R12 bricks into GrandUnificationR37.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareGaussianDensityR18",
+      "class": "B",
+      "file": "PoincareGaussianDensityR18.lean",
+      "stage": "S2",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Scale-invariance and monotonicity inequalities for discrete Gaussian density / mu-functional proxy.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareGrandUnificationR37",
+      "class": "B",
+      "file": "PoincareGrandUnificationR37.lean",
+      "stage": "S1-S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural unification wiring MasterChainR33, RegularityHarnackR35, and SurgeryExtinctionR36.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareHamiltonIveyPinchingBridgeR44",
+      "class": "B",
+      "file": "PoincareHamiltonIveyPinchingBridgeR44.lean",
+      "stage": "S1/S6",
+      "public_theorems": 12,
+      "private_lemmas": 3,
+      "claim_summary": "Structural bridge wiring 3D Weyl/Hamilton-Ivey pinching proxies with L-distance shrinker and R22<->R27 equivalence.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareHamiltonIveyR23",
+      "class": "B",
+      "file": "PoincareHamiltonIveyR23.lean",
+      "stage": "S1",
+      "public_theorems": 8,
+      "private_lemmas": 1,
+      "claim_summary": "Discrete algebraic Hamilton-Ivey pinching ratio improvement inequalities.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareHamiltonReactionR7",
+      "class": "B",
+      "file": "PoincareHamiltonReactionR7.lean",
+      "stage": "S1",
+      "public_theorems": 6,
+      "private_lemmas": 3,
+      "claim_summary": "Algebraic inward-pointing curvature-cone inequalities for 3D Hamilton reaction system.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareHarnackLYHR25",
+      "class": "B",
+      "file": "PoincareHarnackLYHR25.lean",
+      "stage": "S1/S3",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Algebraic Li-Yau-Hamilton differential Harnack monotonicity proxies.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareKappaSolutionR16",
+      "class": "B",
+      "file": "PoincareKappaSolutionR16.lean",
+      "stage": "S3",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Algebraic curvature-ratio identities on discrete sphere vs cylinder Curv3 models.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareLDistanceR26",
+      "class": "B",
+      "file": "PoincareLDistanceR26.lean",
+      "stage": "S2",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Algebraic L-bar minimum derivative and linear-growth step bounds modeling Perelman L-distance.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareLDistanceShrinkerBridgeR43",
+      "class": "B",
+      "file": "PoincareLDistanceShrinkerBridgeR43.lean",
+      "stage": "S2/S3",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge wiring L-bar/reduced-volume proxies with shrinker vs steady-soliton separation.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareLensExclusionS3BridgeR42",
+      "class": "B",
+      "file": "PoincareLensExclusionS3BridgeR42.lean",
+      "stage": "S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge wiring prime extinction, connected-sum retraction, and spherical quotient order-1 -> S3.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareMasterChainR33",
+      "class": "B",
+      "file": "PoincareMasterChainR33.lean",
+      "stage": "S1-S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Master structural wiring combining S1-S6 algebraic bridge modules.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareModernDebatesBridgeR40",
+      "class": "B",
+      "file": "PoincareModernDebatesBridgeR40.lean",
+      "stage": "S4/S5",
+      "public_theorems": 5,
+      "private_lemmas": 0,
+      "claim_summary": "Structural quantitative proxy comparing Colding-Minicozzi vs Perelman extinction and singular flow envelopes.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareNoZenoExtinctionR8",
+      "class": "B",
+      "file": "PoincareNoZenoExtinctionR8.lean",
+      "stage": "S4/S5",
+      "public_theorems": 5,
+      "private_lemmas": 1,
+      "claim_summary": "Discrete volume-drop induction and non-Zeno surgery count / width-decay proxy.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareNoncollapsingCanonicalBridgeR32",
+      "class": "B",
+      "file": "PoincareNoncollapsingCanonicalBridgeR32.lean",
+      "stage": "S2->S3",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge linking mu-monotonicity/L-distance proxies to canonical neighborhood Harnack bounds.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareODEComparisonR4",
+      "class": "B",
+      "file": "PoincareODEComparisonR4.lean",
+      "stage": "S1",
+      "public_theorems": 4,
+      "private_lemmas": 3,
+      "claim_summary": "Discrete integer ODE comparison step bounds modeling Hamilton scalar curvature blow-up.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincarePerelmanSolitonConeR12",
+      "class": "B",
+      "file": "PoincarePerelmanSolitonConeR12.lean",
+      "stage": "S2",
+      "public_theorems": 8,
+      "private_lemmas": 3,
+      "claim_summary": "Algebraic non-negativity of discrete F/W soliton integrand proxies on Sym3R12.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincarePinchingCanonicalBridgeR31",
+      "class": "B",
+      "file": "PoincarePinchingCanonicalBridgeR31.lean",
+      "stage": "S1->S3",
+      "public_theorems": 4,
+      "private_lemmas": 1,
+      "claim_summary": "Structural bridge linking Hamilton-Ivey pinching proxy to canonical neighborhood scale bounds.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincarePrimeExtinctionR15",
+      "class": "B",
+      "file": "PoincarePrimeExtinctionR15.lean",
+      "stage": "S5/S6",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Combinatorial prime-summand list model: simply-connected extinct summands reduce to S3.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareReducedVolBridgeR14",
+      "class": "B",
+      "file": "PoincareReducedVolBridgeR14.lean",
+      "stage": "S2/S4",
+      "public_theorems": 10,
+      "private_lemmas": 0,
+      "claim_summary": "Monotonicity and surgery-avoidance order inequalities for reduced-volume proxy.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareRegularityHarnackBridgeR35",
+      "class": "B",
+      "file": "PoincareRegularityHarnackBridgeR35.lean",
+      "stage": "S1->S3",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge wiring Hamilton reaction, 3D Weyl, Shi, and LYH Harnack proxies.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareRicciBrick",
+      "class": "B",
+      "file": "PoincareRicciBrick.lean",
+      "stage": "S1/S6",
+      "public_theorems": 12,
+      "private_lemmas": 2,
+      "claim_summary": "Integer Sym3 traceless Ricci identity & finite simplicial homology of dDelta^4 (algebraic/combinatorial proxy).",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareS6FreeProductR5",
+      "class": "A",
+      "file": "PoincareS6FreeProductR5.lean",
+      "stage": "S6",
+      "public_theorems": 7,
+      "private_lemmas": 0,
+      "claim_summary": "Group-theoretic retraction obstruction: if a group admits a retraction onto a non-trivial factor (such as Z), the group cannot be trivial.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": true
+      }
+    },
+    {
+      "id": "LEAN-PoincareScalarMinSurgeryR19",
+      "class": "B",
+      "file": "PoincareScalarMinSurgeryR19.lean",
+      "stage": "S4",
+      "public_theorems": 8,
+      "private_lemmas": 1,
+      "claim_summary": "Minimum scalar curvature preservation inequalities across discrete surgery steps.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareShiEstimatesR24",
+      "class": "B",
+      "file": "PoincareShiEstimatesR24.lean",
+      "stage": "S1/S3",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Algebraic auxiliary-function and damping-coefficient inequalities modeling Shi derivative estimates.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareSurgeryBudgetBridgeR29",
+      "class": "B",
+      "file": "PoincareSurgeryBudgetBridgeR29.lean",
+      "stage": "S4->S2",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge linking surgery neck-floor count bounds to reduced-volume error budget.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareSurgeryCapTopologyBridgeR41",
+      "class": "B",
+      "file": "PoincareSurgeryCapTopologyBridgeR41.lean",
+      "stage": "S4/S6",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge wiring neck-cap Euler/pinching stability with handle-cut preservation.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareSurgeryExtinctionBridgeR36",
+      "class": "B",
+      "file": "PoincareSurgeryExtinctionBridgeR36.lean",
+      "stage": "S4->S5",
+      "public_theorems": 4,
+      "private_lemmas": 0,
+      "claim_summary": "Structural bridge wiring surgery neck volume drop, scalar minimum, and width extinction proxies.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareSurgeryNeckR13",
+      "class": "B",
+      "file": "PoincareSurgeryNeckR13.lean",
+      "stage": "S4",
+      "public_theorems": 9,
+      "private_lemmas": 0,
+      "claim_summary": "Combinatorial surgery state machine modeling handle-cutting and simply-connected preservation.",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "LEAN-PoincareSurgeryParamsR20",
+      "class": "B",
+      "file": "PoincareSurgeryParamsR20.lean",
+      "stage": "S4",
+      "public_theorems": 8,
+      "private_lemmas": 0,
+      "claim_summary": "Order hierarchy inequalities for Perelman surgery parameters (r, delta, kappa).",
+      "lean4_checks": {
+        "zero_sorry": true,
+        "zero_custom_axioms": true,
+        "standard_axioms_only": true,
+        "ci_build_verified": true,
+        "establishes_full_3d_poincare_analytic_claim": false,
+        "establishes_own_stated_algebraic_claim": false
+      }
+    },
+    {
+      "id": "CERT-RICCI-IDENTITY",
+      "class": "C",
+      "file": "verify_algebra.py",
+      "stage": "S1",
+      "claim_summary": "verify_algebra.py::verify_ricci_identity — exact finite integer verification of 3D traceless Ricci identity and Einstein equality condition.",
+      "verification_method": "Deterministic Python integer assertion script executed in CI step 2/4"
+    },
+    {
+      "id": "CERT-SIMPLICIAL-HOMOLOGY-S3",
+      "class": "C",
+      "file": "verify_algebra.py",
+      "stage": "S6",
+      "claim_summary": "verify_algebra.py::verify_simplicial_homology — exact finite integer boundary-matrix verification (D1*D2=0, D2*D3=0, Betti numbers of dDelta^4 = S^3).",
+      "verification_method": "Deterministic Python integer assertion script executed in CI step 2/4"
+    },
+    {
+      "id": "CERT-DISCRETE-ODE",
+      "class": "C",
+      "file": "verify_algebra.py",
+      "stage": "S1",
+      "claim_summary": "verify_algebra.py::verify_discrete_ode — exact finite integer step-monotonicity check for discrete Hamilton scalar curvature ODE.",
+      "verification_method": "Deterministic Python integer assertion script executed in CI step 2/4"
+    },
+    {
+      "id": "CONJ-SPC4-OUT-OF-SCOPE",
+      "class": "E",
+      "file": "README.md",
+      "stage": "out-of-scope",
+      "claim_summary": "Smooth 4D Poincare Conjecture (SPC4) remains open; 3D Poincare Conjecture is SOLVED (Perelman 2002-2003) and is NOT an open conjecture."
+    },
+    {
+      "id": "GAP-S0-SMOOTHING",
+      "class": "F",
+      "file": null,
+      "stage": "S0",
+      "claim_summary": "Moise (1952) PL/smooth uniqueness & Hamilton-Cairns smoothing on topological 3-manifolds.",
+      "status_in_this_repo": "NOT_FORMALIZED_IN_CONTROL_INIT_ONLY_REPO",
+      "external_reference": "https://github.com/frenzymath/PoincareConjecture"
+    },
+    {
+      "id": "GAP-S1-RICCI-FLOW-PDE",
+      "class": "F",
+      "file": null,
+      "stage": "S1",
+      "claim_summary": "Short-time existence/uniqueness of 3D Ricci flow PDE (DeTurck trick), Shi derivative estimates, and Hamilton-Ivey PDE pinching on smooth 3-manifolds.",
+      "status_in_this_repo": "NOT_FORMALIZED_IN_CONTROL_INIT_ONLY_REPO",
+      "external_reference": "https://arxiv.org/abs/math/0211159"
+    },
+    {
+      "id": "GAP-S2-PERELMAN-ENTROPY-NONCOLLAPSING",
+      "class": "F",
+      "file": null,
+      "stage": "S2",
+      "claim_summary": "Perelman F/W-entropy monotonicity, L-geometry, reduced volume monotonicity, and kappa-noncollapsing on smooth 3-manifolds.",
+      "status_in_this_repo": "NOT_FORMALIZED_IN_CONTROL_INIT_ONLY_REPO",
+      "external_reference": "https://arxiv.org/abs/math/0211159"
+    },
+    {
+      "id": "GAP-S3-KAPPA-SOLUTIONS-CANONICAL-NBHD",
+      "class": "F",
+      "file": null,
+      "stage": "S3",
+      "claim_summary": "Classification of 3D ancient kappa-solutions (including Brendle 2020 Bryant soliton uniqueness) and Canonical Neighborhood Theorem.",
+      "status_in_this_repo": "NOT_FORMALIZED_IN_CONTROL_INIT_ONLY_REPO",
+      "external_reference": "https://arxiv.org/abs/math/0303109"
+    },
+    {
+      "id": "GAP-S4-SURGERY-EXISTENCE-UNIQUENESS",
+      "class": "F",
+      "file": null,
+      "stage": "S4",
+      "claim_summary": "Existence of Ricci flow with surgery (delta > 0 cutoff, finite surgery times) and Bamler-Kleiner (2017/2019) canonical singular Ricci flow uniqueness.",
+      "status_in_this_repo": "NOT_FORMALIZED_IN_CONTROL_INIT_ONLY_REPO",
+      "external_reference": "https://arxiv.org/abs/1709.04122"
+    },
+    {
+      "id": "GAP-S5-S6-EXTINCTION-AND-S3-DIFFEOMORPHISM",
+      "class": "F",
+      "file": null,
+      "stage": "S5-S6",
+      "claim_summary": "Colding-Minicozzi / Perelman III finite-time width extinction (including Morgan-Tian 2015 corrigendum arXiv:1512.00699) and smooth connected-sum diffeomorphism to S^3; full Lean 4 / Mathlib4 formalizations exist externally in frenzymath/PoincareConjecture (arXiv:2610.08329) and qinz1yang/differential-geometry v1.0.0 (arXiv:2609.33842v1, arXiv:2610.13897v1).",
+      "status_in_this_repo": "NOT_FORMALIZED_IN_CONTROL_INIT_ONLY_REPO",
+      "external_reference": "https://github.com/qinz1yang/differential-geometry"
+    }
+  ]
+}
